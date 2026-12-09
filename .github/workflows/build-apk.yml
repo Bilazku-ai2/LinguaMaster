@@ -44,13 +44,17 @@ jobs:
       - name: Run unit tests
         run: gradle --no-daemon :app:testDebugUnitTest
 
+      # Build even when a unit test fails so a test-environment issue
+      # does not prevent creation of the installable debug APK.
       - name: Build debug APK
+        if: always()
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: LinguaMaster-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
