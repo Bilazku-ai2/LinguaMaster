@@ -16,7 +16,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35])
 class LinguaEngineUnitTest {
 
     @Test
@@ -162,5 +162,24 @@ class LinguaEngineUnitTest {
         assertTrue(DictionaryPackImporter.compareSemanticVersions("1.2.0", "1.1.9") > 0)
         assertEquals(0, DictionaryPackImporter.compareSemanticVersions("1.0.0", "1.0"))
         assertEquals("paalam", DictionaryPackImporter.normalizeSearchTerm("  Paálam  "))
+    }
+
+    @Test
+    fun `firestore error serializer omits user email and tenant PII`() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
+            com.google.firebase.FirebaseApp.initializeApp(context)
+        }
+        val payload = com.example.data.repository.handleFirestoreError(
+            exception = IllegalStateException("PERMISSION_DENIED"),
+            operationType = com.example.data.repository.OperationType.WRITE,
+            path = "users/test_uid/favorites/en_right"
+        )
+        val obj = org.json.JSONObject(payload)
+        assertEquals("write", obj.getString("operationType"))
+        assertEquals("users/test_uid/favorites/en_right", obj.getString("path"))
+        val authInfo = obj.getJSONObject("authInfo")
+        assertFalse("Error payload must not contain email PII", authInfo.has("email"))
+        assertFalse("Error payload must not contain tenantId", authInfo.has("tenantId"))
     }
 }

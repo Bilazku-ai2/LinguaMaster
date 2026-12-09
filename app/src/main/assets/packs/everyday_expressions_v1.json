@@ -1,7 +1,7 @@
 {
   "pack_id": "kwf_everyday_expressions_v1",
-  "name": "Everyday Phrases & Formal Expressions Pack",
-  "version": "1.0.0",
+  "name": "Everyday Phrases, Idioms & Politeness Pack",
+  "version": "1.1.0",
   "language_direction": "Bidirectional (EN ↔ TL)",
   "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Standard Bilingual Phrasebook",
   "license_info": "CC BY-SA 4.0 Educational Reference",
@@ -12,10 +12,12 @@
       "headword": "welcome",
       "language": "en",
       "target_language": "tl",
-      "part_of_speech": "Interjection / Noun / Verb",
+      "part_of_speech": "Interjection / Phrase / Verb",
       "register": "Standard",
       "inflections": "welcomes, welcomed, welcoming",
       "common_phrases": "You are welcome (Walang anuman); Welcome! (Maligayang pagdating!)",
+      "related_words": "greeting, hospitality, pagtanggap, salamat",
+      "searchable_forms": "welcomes, welcomed, welcoming",
       "pronunciation": {
         "ipa": "/ˈwɛlkəm/",
         "syllabication": "wel·come",
@@ -28,6 +30,7 @@
           "part_of_speech": "Interjection",
           "definition": "A warm greeting offered to someone arriving at a place.",
           "primary_translation": "Maligayang pagdating",
+          "context_usage": "Used upon welcoming guests arriving at a home, event, or city.",
           "register": "Formal",
           "examples": [
             {
@@ -41,11 +44,26 @@
           "part_of_speech": "Phrase",
           "definition": "Polite response to 'thank you' ('you are welcome').",
           "primary_translation": "Walang anuman",
+          "context_usage": "Reply after someone says 'Salamat'.",
           "register": "Standard",
           "examples": [
             {
               "source": "Thank you! — You are welcome.",
               "translated": "Salamat! — Walang anuman."
+            }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To greet or receive a guest or newcomer gladly.",
+          "primary_translation": "Tanggapin nang malugod",
+          "alternative_translations": ["Batiin sa pagdating"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "They warmly welcomed the visiting scholars.",
+              "translated": "Malugod nilang tinanggap ang mga bumibisitang iskolar."
             }
           ]
         }
@@ -59,6 +77,8 @@
       "part_of_speech": "Pandamdam / Pandiwa (Interjection / Verb)",
       "register": "Formal / Cultural",
       "inflections": "Root: buhay (life)",
+      "related_words": "buhay, maligayang pagdating, pagdiriwang",
+      "searchable_forms": "nabuhay, mabubuhay, pagkabuhay",
       "pronunciation": {
         "ipa": "/maˈbu.haɪ/",
         "syllabication": "ma·bu·hay",
@@ -89,7 +109,9 @@
       "target_language": "en",
       "part_of_speech": "Pangngalan (Noun)",
       "register": "Standard / Cultural",
-      "inflections": "Root: sama (accompany/join) • Verb: makisama",
+      "inflections": "Root: sama (accompany/join) • Verb: makisama, nakikisama",
+      "related_words": "pakikipagkapuwa, bayanihan, kasama",
+      "searchable_forms": "makisama, nakikisama, nakisama",
       "is_daily_vocab": true,
       "pronunciation": {
         "ipa": "/pa.kɪ.kɪˈsa.ma/",
@@ -112,6 +134,275 @@
             }
           ],
           "synonyms": ["pakikipagkapuwa", "pakikipagkaibigan"]
+        }
+      ]
+    },
+    {
+      "id": "tl_po",
+      "headword": "po",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Kataga / Pang-abay (Politeness Enclitic)",
+      "register": "Formal / Polite",
+      "inflections": "Cognate polite affirmation: opo (yes, polite); hindi po (no, polite)",
+      "common_phrases": "Salamat po (Thank you); Opo (Yes, respectfully); Magandang umaga po",
+      "related_words": "opo, ho, paggalang",
+      "searchable_forms": "opo, ho, oho, hindi po",
+      "pronunciation": {
+        "ipa": "/poʔ/",
+        "syllabication": "po",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Kataga (Polite Particle)",
+          "definition": "Katagang ginagamit upang magpahayag ng paggalang sa nakatatanda, guro, opisyal, o hindi kakilala.",
+          "primary_translation": "Polite honorific particle (shows respect; similar to 'sir/ma'am' tone)",
+          "context_usage": "Placed after the first full word/phrase of a sentence ('Kumusta po kayo?').",
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Magandang araw po, Binibining Reyes.",
+              "translated": "Good day, Ms. Reyes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ingat",
+      "headword": "ingat",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Standard",
+      "inflections": "mag-ingat (be careful), nag-iingat, maingat (careful), pag-iingat (caution)",
+      "common_phrases": "Ingat ka! (Take care!); Mag-ingat sa pagtawid (Be careful crossing)",
+      "related_words": "maingat, pag-iingat, kaligtasan",
+      "searchable_forms": "mag-ingat, nag-iingat, maingat, pag-iingat, ingatan",
+      "pronunciation": {
+        "ipa": "/ˈʔi.ŋat/",
+        "syllabication": "i·ngat",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa / Pagbati (Verb / Farewell)",
+          "definition": "Pagbabantay upang maiwasan ang panganib, sakuna, o pagkakamali.",
+          "primary_translation": "Take care / be careful",
+          "alternative_translations": ["Caution", "Watch out"],
+          "context_usage": "Commonly said as 'Ingat!' or 'Ingat ka!' when parting.",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Mag-ingat ka sa pag-uwi ngayong gabi.",
+              "translated": "Take care going home tonight."
+            }
+          ],
+          "antonyms": ["kapabayaan"]
+        }
+      ]
+    },
+    {
+      "id": "tl_pasensya",
+      "headword": "pasensya",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandamdam (Noun / Interjection)",
+      "register": "Standard",
+      "inflections": "KWF spelling variants: pasensiya (formal), pasensya (common) • pasensiyoso (patient)",
+      "common_phrases": "Pasensya na po (I am sorry / Please excuse me); Habaan ang pasensya (Be patient)",
+      "related_words": "pagtitiyaga, paumanhin, patawad",
+      "searchable_forms": "pasensiya, pasensya na, pasensiyoso, mapagpasensya",
+      "pronunciation": {
+        "ipa": "/paˈsɛn.ʃa/",
+        "syllabication": "pa·sen·sya",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Kakayahang magtiis at manatiling mahinahon sa kabila ng pagkaantala o pagsubok.",
+          "primary_translation": "Patience / forbearance",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Kailangan ng mahabang pasensya sa pagtuturo.",
+              "translated": "Teaching requires great patience."
+            }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandamdam (Interjection)",
+          "definition": "Pahayag ng paghingi ng paumanhin sa munting abala o pagkakamali.",
+          "primary_translation": "Excuse me / I'm sorry",
+          "context_usage": "Everyday polite apology: 'Pasensya na po sa abala.'",
+          "register": "Conversational",
+          "examples": [
+            {
+              "source": "Pasensya na po kung nahuli ako nang kaunti.",
+              "translated": "I am sorry if I arrived a little late."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bahala_na",
+      "headword": "bahala na",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Ekspresyong Idyomatiko (Idiomatic Expression)",
+      "register": "Standard / Cultural",
+      "inflections": "Root: bahala (responsibility / care) • ipagpabahala",
+      "related_words": "tiwala, lakas ng loob, tadhana",
+      "searchable_forms": "bahala, ipagpabahala",
+      "pronunciation": {
+        "ipa": "/baˈha.laʔ na/",
+        "syllabication": "ba·ha·la na",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idyoma (Idiom)",
+          "definition": "Pahayag ng lakas ng loob at pagtanggap sa anumang mangyayari matapos gawin ang makakaya.",
+          "primary_translation": "Come what may / leave it up to fate",
+          "alternative_translations": ["Whatever happens, we will face it", "Up to you / it's in your hands (context-dependent)"],
+          "context_usage": "Philosophical expression of resilient determination; literally stems from 'Bathala na' in folk etymology or 'bahala' (stewardship).",
+          "register": "Conversational",
+          "examples": [
+            {
+              "source": "Nag-aral naman tayo nang mabuti, kaya bahala na bukas.",
+              "translated": "We studied well anyway, so come what may tomorrow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_excuse",
+      "headword": "excuse",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "Verb: excuses, excused, excusing • Noun plural: excuses",
+      "common_phrases": "Excuse me (Makikiraan po / Paumanhin po)",
+      "related_words": "apology, forgive, reason, paumanhin",
+      "searchable_forms": "excuses, excused, excusing, excuse me",
+      "pronunciation": {
+        "syllabication": "ex·cuse (Verb /-z/; Noun /-s/)",
+        "locale_tag": "en-US",
+        "is_ipa_verified": false
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb / Phrase",
+          "definition": "To forgive a minor fault or politely ask for permission to pass or interrupt ('Excuse me').",
+          "primary_translation": "Pagpaumanhinan / Makikiraan po",
+          "context_usage": "Say 'Makikiraan po' when passing through people, and 'Paumanhin po' when apologizing or interrupting.",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Excuse me, may I pass?",
+              "translated": "Makikiraan po, puwede bang dumaan?"
+            }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A reason given to justify or explain a fault or failure.",
+          "primary_translation": "Dahilan / Palusot",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "There is no excuse for dishonesty.",
+              "translated": "Walang dahilan para sa kawalan ng katapatan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_break_a_leg",
+      "headword": "break a leg",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Idiom",
+      "register": "Informal / Idiomatic",
+      "related_words": "good luck, performance, pagbutihin mo",
+      "searchable_forms": "good luck idiom",
+      "pronunciation": {
+        "ipa": "/bɹeɪk ə lɛɡ/",
+        "syllabication": "break a leg",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idiom",
+          "definition": "A theatrical English idiom meaning 'good luck'—never translate literally as injuring one's leg.",
+          "primary_translation": "Pagbutihin mo! / Suwertehin ka nawa!",
+          "alternative_translations": ["Galingan mo!", "Good luck!"],
+          "context_usage": "Used before a performance, speech, or presentation. Never translate word-for-word.",
+          "register": "Informal",
+          "examples": [
+            {
+              "source": "You are ready for the stage tonight—break a leg!",
+              "translated": "Handa ka na para sa entablado ngayong gabi—galingan mo!"
+            }
+          ]
+        }
+      ],
+      "usage_notes": [
+        {
+          "category": "Idiom Translation Rule",
+          "note": "Do NOT translate 'break a leg' literally as 'mabalian ng binti'. Translate its communicative intent: 'Galingan mo!' or 'Pagbutihin mo!'."
+        }
+      ]
+    },
+    {
+      "id": "en_piece_of_cake",
+      "headword": "piece of cake",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Idiom",
+      "register": "Informal / Idiomatic",
+      "related_words": "easy, simple, madali",
+      "searchable_forms": "easy idiom, madali",
+      "pronunciation": {
+        "ipa": "/piːs əv keɪk/",
+        "syllabication": "piece of cake",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idiom",
+          "definition": "Something very easy to accomplish (idiomatic; contrast with literal baked cake slice).",
+          "primary_translation": "Napakadali / Kayang-kaya",
+          "alternative_translations": ["Sisiw lang (colloquial)"],
+          "context_usage": "Used when describing an effortless task.",
+          "register": "Informal",
+          "examples": [
+            {
+              "source": "After practicing all week, the quiz was a piece of cake.",
+              "translated": "Matapos magsanay buong linggo, napakadali na lang ng pagsusulit."
+            }
+          ]
         }
       ]
     }

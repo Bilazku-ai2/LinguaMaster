@@ -94,15 +94,21 @@ fun SettingsScreen(
 
     var isSigningIn by remember { mutableStateOf(false) }
     var authError by remember { mutableStateOf<String?>(null) }
+    var fileReadError by remember { mutableStateOf<String?>(null) }
 
     val openPackDocumentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri != null) {
-            runCatching {
+            fileReadError = null
+            val result = runCatching {
                 context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-            }.getOrNull()?.let { json ->
+            }
+            val json = result.getOrNull()
+            if (json != null) {
                 onImportPackJson(json)
+            } else {
+                fileReadError = "Unable to read the selected dictionary pack file."
             }
         }
     }
@@ -321,19 +327,32 @@ fun SettingsScreen(
 
             // Offline Dictionary Packs Management
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("Offline Dictionary Packs", style = MaterialTheme.typography.titleLarge)
-                    OutlinedButton(
-                        onClick = { openPackDocumentLauncher.launch(arrayOf("application/json", "text/plain")) },
-                        modifier = Modifier.testTag("import_pack_file_btn")
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Import JSON")
+                        Text(
+                            text = "Offline Dictionary Packs",
+                            style = MaterialTheme.typography.titleLarge,
+                            modifier = Modifier.weight(1f).padding(end = 8.dp)
+                        )
+                        OutlinedButton(
+                            onClick = { openPackDocumentLauncher.launch(arrayOf("application/json", "text/plain")) },
+                            modifier = Modifier.testTag("import_pack_file_btn")
+                        ) {
+                            Icon(Icons.Filled.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Import JSON")
+                        }
+                    }
+                    fileReadError?.let { err ->
+                        Text(
+                            text = err,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
                     }
                 }
             }

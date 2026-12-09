@@ -1,0 +1,702 @@
+{
+  "pack_id": "kwf_emotions_relationships_social_v1",
+  "name": "Emotions, Relationships & Filipino Cultural Values Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Filipino Cultural Lexicon",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_love",
+      "headword": "love",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "loves, loved, loving",
+      "related_words": "pag-ibig, pagmamahal, mahal",
+      "searchable_forms": "loves, loved, loving",
+      "pronunciation": { "ipa": "/lʌv/", "syllabication": "love", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Deep affection, care, and devotion toward family, romantic partner, or humanity.",
+          "primary_translation": "Pag-ibig / Pagmamahal",
+          "register": "Standard",
+          "examples": [
+            { "source": "A parent's love knows no limits.", "translated": "Walang hangganan ang pagmamahal ng magulang." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To feel deep affection or fondness for someone or something.",
+          "primary_translation": "Mahalin / Umibig",
+          "register": "Standard",
+          "examples": [
+            { "source": "I love you very much.", "translated": "Mahal na mahal kita." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_trust",
+      "headword": "trust",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "trusts, trusted, trusting",
+      "related_words": "tiwala, pagtitiwala, katapatan",
+      "searchable_forms": "trusts, trusted, trusting",
+      "pronunciation": { "ipa": "/tɹʌst/", "syllabication": "trust", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun / Verb",
+          "definition": "Firm belief in the reliability, honesty, or strength of someone.",
+          "primary_translation": "Tiwala / Magtiwala",
+          "register": "Standard",
+          "examples": [
+            { "source": "Friendship is built on mutual trust.", "translated": "Itinatayo ang pagkakaibigan sa tiwala sa isa't isa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_anger",
+      "headword": "anger",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "angry",
+      "related_words": "galit, poot, inis",
+      "searchable_forms": "angry",
+      "pronunciation": { "syllabication": "an·ger", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A strong feeling of displeasure, hostility, or annoyance.",
+          "primary_translation": "Galit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Speak calmly instead of reacting in anger.", "translated": "Magsalita nang mahinahon sa halip na kumilos nang may galit." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_fear",
+      "headword": "fear",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "fears, feared, fearing, fearful",
+      "related_words": "takot, kaba, pangamba",
+      "searchable_forms": "fears, feared, fearing, fearful",
+      "pronunciation": { "ipa": "/fɪɹ/", "syllabication": "fear", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun / Verb",
+          "definition": "An unpleasant emotion caused by the belief that someone or something is dangerous.",
+          "primary_translation": "Takot / Matakot",
+          "register": "Standard",
+          "examples": [
+            { "source": "Do not let fear stop you from learning.", "translated": "Huwag hayaang pigilan ka ng takot sa pagkatuto." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_pride",
+      "headword": "pride",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "proud",
+      "related_words": "dangal, pagmamalaki, yabang",
+      "searchable_forms": "proud",
+      "pronunciation": { "ipa": "/pɹaɪd/", "syllabication": "pride", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Healthy satisfaction from achievements or dignity ('karangalan / pagmamalaki').",
+          "primary_translation": "Karangalan / Pagmamalaki",
+          "register": "Standard",
+          "examples": [
+            { "source": "She felt deep pride when her daughter graduated.", "translated": "Nakadama siya ng malalim na pagmamalaki nang magtapos ang kaniyang anak." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "Excessive arrogance or stubborn ego ('kayabangan').",
+          "primary_translation": "Kayabangan / Mataas na pagpapahalaga sa sarili",
+          "register": "Standard",
+          "examples": [
+            { "source": "Swallow your pride and apologize sincerely.", "translated": "Ibaba ang iyong kayabangan at humingi ng tapat na paumanhin." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_forgiveness",
+      "headword": "forgiveness",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "forgive, forgave, forgiven",
+      "related_words": "patawad, kapatawaran, paumanhin",
+      "searchable_forms": "forgive, forgave, forgiven",
+      "pronunciation": { "syllabication": "for·give·ness", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The deliberate decision to pardon an offense and let go of resentment.",
+          "primary_translation": "Kapatawaran / Pagpapatawad",
+          "register": "Standard",
+          "examples": [
+            { "source": "Genuine forgiveness brings peace of mind.", "translated": "Nagdadala ng kapanatagan ng isip ang tapat na pagpapatawad." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_neighbor",
+      "headword": "neighbor",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "neighbors, neighborhood",
+      "related_words": "kapitbahay, kapuwa, pamayanan",
+      "searchable_forms": "neighbors, neighborhood",
+      "pronunciation": { "syllabication": "neigh·bor", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A person living next door to or very near one's home.",
+          "primary_translation": "Kapitbahay",
+          "register": "Standard",
+          "examples": [
+            { "source": "Our neighbor shared ripe mangoes from their tree.", "translated": "Nagbahagi ang aming kapitbahay ng hinog na mangga mula sa kanilang puno." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_kindness",
+      "headword": "kindness",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "kind, kindly",
+      "related_words": "kabaitan, mabait, kagandahang-loob",
+      "searchable_forms": "kindly",
+      "pronunciation": { "syllabication": "kind·ness", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The quality of being gentle, considerate, and generous toward others.",
+          "primary_translation": "Kabaitan / Kagandahang-loob",
+          "register": "Standard",
+          "examples": [
+            { "source": "Small acts of kindness brighten someone's day.", "translated": "Ang maliliit na gawa ng kabaitan ay nagpapasaya ng araw ng iba." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_empathy",
+      "headword": "empathy",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "empathetic",
+      "related_words": "malasakit, pakikiramay, unawa",
+      "searchable_forms": "empathetic",
+      "pronunciation": { "syllabication": "em·pa·thy", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The ability to understand and share the feelings of another person.",
+          "primary_translation": "Malasakit / Pakikiisa sa damdamin",
+          "register": "Standard",
+          "examples": [
+            { "source": "Good leaders listen with empathy.", "translated": "Nakikinig nang may malasakit ang mabubuting pinuno." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_jealousy",
+      "headword": "jealousy",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "jealous",
+      "related_words": "selos, inggit, paninibugho",
+      "searchable_forms": "jealous",
+      "pronunciation": { "syllabication": "jeal·ous·y", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Envy of another's success or fear of losing affection in a relationship.",
+          "primary_translation": "Selos / Inggit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Open communication helps overcome jealousy.", "translated": "Nakakatulong ang tapat na pag-uusap upang mapagtagumpayan ang selos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_loneliness",
+      "headword": "loneliness",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "lonely",
+      "related_words": "pangungulila, lungkot, pag-iisa",
+      "searchable_forms": "lonely",
+      "pronunciation": { "syllabication": "lone·li·ness", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Sadness caused by feeling isolated or missing loved ones.",
+          "primary_translation": "Pangungulila / Kalungkutan sa pag-iisa",
+          "register": "Standard",
+          "examples": [
+            { "source": "Weekly video calls ease the loneliness of working abroad.", "translated": "Pinagagaan ng lingguhang video call ang pangungulila sa pagtatrabaho sa ibang bansa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_honesty",
+      "headword": "honesty",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "honest",
+      "related_words": "katapatan, tapat, katotohanan",
+      "searchable_forms": "honest",
+      "pronunciation": { "syllabication": "hon·es·ty", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The virtue of being truthful, sincere, and free of deceit.",
+          "primary_translation": "Katapatan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Everyone respected her honesty about the mistake.", "translated": "Iginalang ng lahat ang kaniyang katapatan tungkol sa pagkakamali." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_loyalty",
+      "headword": "loyalty",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "loyal",
+      "related_words": "katapatan, pagkakaibigan, suporta",
+      "searchable_forms": "loyal",
+      "pronunciation": { "syllabication": "loy·al·ty", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Steadfast faithfulness and devotion to a person, cause, or country.",
+          "primary_translation": "Katapatan / Paninindigan sa pakikipagkaibigan",
+          "register": "Standard",
+          "examples": [
+            { "source": "True friends show loyalty during hard times.", "translated": "Ipinapakita ng tunay na kaibigan ang katapatan sa panahon ng kahirapan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_wedding",
+      "headword": "wedding",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "weddings",
+      "related_words": "kasal, pamilya, pag-ibig",
+      "searchable_forms": "weddings",
+      "pronunciation": { "syllabication": "wed·ding", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A marriage ceremony celebrating the union of two people.",
+          "primary_translation": "Kasal",
+          "register": "Standard",
+          "examples": [
+            { "source": "Relatives traveled far to attend the wedding.", "translated": "Naglakbay nang malayo ang mga kamag-anak upang dumalo sa kasal." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tiwala",
+      "headword": "tiwala",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "magtiwala, nagtitiwala, pagtitiwala",
+      "related_words": "katapatan, pananalig, asa",
+      "searchable_forms": "magtiwala, nagtiwala, nagtitiwala, pagtitiwala",
+      "pronunciation": { "syllabication": "ti·wa·la", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Matibay na paniniwala sa katapatan at kakayahan ng isang tao.",
+          "primary_translation": "Trust / confidence",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ingatan mo ang tiwala ng iyong mga kaibigan.", "translated": "Protect the trust of your friends." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_galit",
+      "headword": "galit",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri / Pandiwa",
+      "register": "Standard",
+      "inflections": "magalit, nagalit, nagagalit",
+      "related_words": "inis, tampo, poot",
+      "searchable_forms": "magalit, nagalit, nagagalit, kagalitan",
+      "pronunciation": { "syllabication": "ga·lit", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pang-uri",
+          "definition": "Matinding pagkainis o sama ng loob dahil sa nakasasakit na pangyayari.",
+          "primary_translation": "Anger / angry",
+          "register": "Standard",
+          "examples": [
+            { "source": "Huminahon siya pagkalipas ng ilang sandali ng galit.", "translated": "He calmed down after a few moments of anger." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_takot",
+      "headword": "takot",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri / Pandiwa",
+      "register": "Standard",
+      "inflections": "matakot, natakot, natatakot, nakakatakot",
+      "related_words": "kaba, pangamba, tapang",
+      "searchable_forms": "matakot, natakot, natatakot, nakakatakot",
+      "pronunciation": { "syllabication": "ta·kot", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pang-uri",
+          "definition": "Damdamin ng pangamba o kaba sa harap ng panganib.",
+          "primary_translation": "Fear / afraid",
+          "register": "Standard",
+          "examples": [
+            { "source": "Huwag kang matakot magtanong sa guro.", "translated": "Do not be afraid to ask the teacher." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_patawad",
+      "headword": "patawad",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandamdam",
+      "register": "Standard",
+      "inflections": "patawarin, pinatawad, magpatawad, kapatawaran",
+      "related_words": "paumanhin, pasensya, kapatawaran",
+      "searchable_forms": "patawarin, pinatawad, magpatawad, kapatawaran",
+      "pronunciation": { "syllabication": "pa·ta·wad", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandamdam",
+          "definition": "Paghingi o pagkakaloob ng kapatawaran sa nagawang kasalanan.",
+          "primary_translation": "Forgiveness / pardon / I'm sorry",
+          "register": "Standard",
+          "examples": [
+            { "source": "Humingi siya ng patawad sa kaniyang kapatid.", "translated": "He asked his sibling for forgiveness." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_lambing",
+      "headword": "lambing",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Cultural / Conversational",
+      "inflections": "malambing, maglambing, paglalambing",
+      "related_words": "pagmamahal, tampo, giliw",
+      "searchable_forms": "malambing, maglambing, naglalambing, paglalambing",
+      "pronunciation": { "syllabication": "lam·bing", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Magiliw at mapagmahal na pagpapakita ng paglalapit o paghingi ng atensiyon sa mahal sa buhay.",
+          "primary_translation": "Tenderness / affectionate fondness / sweet gesture",
+          "register": "Cultural",
+          "examples": [
+            { "source": "Napakamalambing ng anak niya sa kaniyang lola.", "translated": "Her child is very affectionate toward her grandmother." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tampo",
+      "headword": "tampo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Cultural Concept)",
+      "register": "Cultural / Conversational",
+      "inflections": "magtampo, nagtampo, nagtatampo, matampuhin",
+      "related_words": "lambing, galit, hinanakit",
+      "searchable_forms": "magtampo, nagtampo, nagtatampo, matampuhin",
+      "pronunciation": { "syllabication": "tam·po", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandiwa",
+          "definition": "Magiliw o tahimik na pagdaramdam kapag hindi napansin o nabigo ng taong malapit sa puso.",
+          "primary_translation": "Mild sulking / hurt feelings (affectionate withdrawal)",
+          "register": "Cultural",
+          "examples": [
+            { "source": "Nagtatampo siya dahil nakalimutan mong tumawag kahapon.", "translated": "She is feeling mildly hurt because you forgot to call yesterday." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kapuwa",
+      "headword": "kapuwa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Panghalip (Noun / Pronoun)",
+      "register": "Formal / Cultural",
+      "inflections": "KWF standard: kapuwa (common variant: kapwa) • pakikipagkapuwa",
+      "related_words": "bayanihan, pakikisama, malasakit",
+      "searchable_forms": "kapwa, pakikipagkapuwa, pakikipagkapwa",
+      "pronunciation": { "syllabication": "ka·pu·wa", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ibang tao na itinuturing na kapantay at kaisa sa sangkatauhan (ubod ng sikolohiyang Pilipino).",
+          "primary_translation": "Fellow human being / neighbor / shared self",
+          "register": "Cultural",
+          "examples": [
+            { "source": "Tumulong tayo sa ating kapuwa nang buong puso.", "translated": "Let us help our fellow human beings wholeheartedly." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_utang_na_loob",
+      "headword": "utang na loob",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Idyoma / Konseptong Kultural",
+      "register": "Cultural",
+      "related_words": "pasasalamat, malasakit, kapuwa",
+      "searchable_forms": "pagtanaw ng utang na loob",
+      "pronunciation": { "syllabication": "u·tang na lo·ob", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Konseptong Kultural",
+          "definition": "Malalim na pagtanaw ng pasasalamat at pananagutang moral sa kabutihang ipinagkaloob sa panahon ng pangangailangan.",
+          "primary_translation": "Deep debt of gratitude / reciprocal moral obligation",
+          "register": "Cultural",
+          "examples": [
+            { "source": "Hindi niya nalilimutan ang pagtanaw ng utang na loob sa tumulong sa kaniya.", "translated": "He never forgets his deep gratitude toward the person who helped him." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_hiya",
+      "headword": "hiya",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb Root)",
+      "register": "Cultural / Standard",
+      "inflections": "mahiya, nahihiya, mahiyain, kahihiyan",
+      "related_words": "pakikisama, paggalang",
+      "searchable_forms": "mahiya, nahihiya, nahiya, mahiyain, kahihiyan",
+      "pronunciation": { "syllabication": "hi·yaʔ", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Damdamin ng kahinhinan, pag-iwas sa nakakahiyang kilos, o pagpapahalaga sa dignidad at pakikipagkapuwa.",
+          "primary_translation": "Sense of propriety / shyness / shame",
+          "register": "Cultural",
+          "examples": [
+            { "source": "Huwag kang mahiya na magsalita sa harap ng klase.", "translated": "Do not feel shy about speaking in front of the class." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kabaitan",
+      "headword": "kabaitan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "Root: bait (goodness/kindness) • mabait (kind)",
+      "related_words": "mabait, malasakit, pagmamahal",
+      "searchable_forms": "mabait, bait",
+      "pronunciation": { "syllabication": "ka·ba·i·tan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Kagandahan ng ugali at pagiging maalalahanin sa iba.",
+          "primary_translation": "Kindness / goodness of heart",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tatak sa alaala ng bayan ang kaniyang kabaitan.", "translated": "Her kindness left a lasting mark on the town's memory." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_katapatan",
+      "headword": "katapatan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal / Standard",
+      "inflections": "Root: tapat",
+      "related_words": "tapat, tiwala, katotohanan",
+      "searchable_forms": "pagtatapat",
+      "pronunciation": { "syllabication": "ka·ta·pa·tan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Katangian ng pagsasabi ng totoo at pananatiling tapat sa sinumpaang pangako.",
+          "primary_translation": "Honesty / faithfulness / loyalty",
+          "register": "Formal",
+          "examples": [
+            { "source": "Pinuri ang kaniyang katapatan nang ibalik niya ang nawalang pitaka.", "translated": "His honesty was praised when he returned the lost wallet." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_selos",
+      "headword": "selos",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Conversational / Standard",
+      "inflections": "magselos, nagseselos, seloso",
+      "related_words": "tampo, pag-ibig",
+      "searchable_forms": "magselos, nagseselos, nagselos, seloso",
+      "pronunciation": { "syllabication": "se·los", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandiwa",
+          "definition": "Damdamin ng pangamba o paninibugho sa pagmamahal ng kapareha o malapit na tao.",
+          "primary_translation": "Jealousy",
+          "register": "Standard",
+          "examples": [
+            { "source": "Napawi ang kaniyang selos nang magpaliwanag nang maayos.", "translated": "His jealousy faded after a clear explanation." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kasal",
+      "headword": "kasal",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "ikasal, ikinakasal, kasalan",
+      "related_words": "pamilya, pag-ibig, simbahan",
+      "searchable_forms": "ikasal, ikinakasal, kasalan",
+      "pronunciation": { "syllabication": "ka·sal", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Seremonya o legal na pagsasama bilang mag-asawa.",
+          "primary_translation": "Wedding / marriage",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ginanap ang kanilang kasal sa isang makasaysayang simbahan.", "translated": "Their wedding was held in a historic church." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pagmamahal",
+      "headword": "pagmamahal",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "Root: mahal • magmahal, minamahal",
+      "related_words": "pag-ibig, pamilya, lambing",
+      "searchable_forms": "magmahal, minamahal, nagmamahal",
+      "pronunciation": { "syllabication": "pag·ma·ma·hal", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Malalim na pag-aaruga, pagpapahalaga, at pagsinta sa pamilya, bayan, o kapuwa.",
+          "primary_translation": "Love / affection / deep care",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ipinakikita ang pagmamahal sa bayan sa pamamagitan ng paglilingkod.", "translated": "Love of country is shown through service." }
+          ]
+        }
+      ]
+    }
+  ]
+}

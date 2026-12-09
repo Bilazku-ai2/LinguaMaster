@@ -1,0 +1,798 @@
+{
+  "pack_id": "kwf_pronouns_particles_grammar_v1",
+  "name": "Pronouns, Interrogatives & Core Particles Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) Grammar Reference & Core Lexicon",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_i",
+      "headword": "I",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun",
+      "register": "Standard",
+      "inflections": "me (object), my (possessive), mine (possessive pronoun)",
+      "related_words": "ako, ko, akin",
+      "searchable_forms": "me, my, mine",
+      "pronunciation": { "ipa": "/aɪ/", "syllabication": "I", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pronoun",
+          "definition": "First-person singular subject pronoun used by a speaker to refer to themselves.",
+          "primary_translation": "Ako",
+          "alternative_translations": ["Ko (non-focus actor/possessor)"],
+          "context_usage": "Use 'ako' as ang-phrase topic ('Pupunta ako'); use 'ko' as ng-phrase actor or possessor ('Sinabi ko').",
+          "register": "Standard",
+          "examples": [
+            { "source": "I am studying Filipino today.", "translated": "Nag-aaral ako ng Filipino ngayon." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_you",
+      "headword": "you",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun",
+      "register": "Standard",
+      "inflections": "your, yours",
+      "related_words": "ikaw, ka, kayo, mo, inyo",
+      "searchable_forms": "your, yours",
+      "pronunciation": { "ipa": "/juː/", "syllabication": "you", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pronoun",
+          "definition": "Second-person singular pronoun addressing one listener.",
+          "primary_translation": "Ikaw / Ka",
+          "alternative_translations": ["Mo (possessive/agent)"],
+          "context_usage": "Use 'ikaw' before a predicate or alone ('Ikaw ba?'); use enclitic 'ka' after the predicate ('Kumusta ka?').",
+          "register": "Standard",
+          "examples": [
+            { "source": "Are you ready for the class?", "translated": "Handa ka na ba para sa klase?" }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pronoun",
+          "definition": "Second-person plural or polite singular pronoun addressing elders, strangers, or multiple people.",
+          "primary_translation": "Kayo",
+          "alternative_translations": ["Ninyo"],
+          "context_usage": "Always pair with 'po' when showing respect to an elder or official.",
+          "register": "Formal",
+          "examples": [
+            { "source": "Thank you all for coming.", "translated": "Salamat po sa pagdalo ninyong lahat." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_he",
+      "headword": "he",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun",
+      "register": "Standard",
+      "inflections": "him, his",
+      "related_words": "siya, niya, kaniya",
+      "searchable_forms": "him, his",
+      "pronunciation": { "ipa": "/hiː/", "syllabication": "he", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pronoun",
+          "definition": "Third-person singular masculine pronoun (note: Tagalog 'siya' is gender-neutral).",
+          "primary_translation": "Siya",
+          "alternative_translations": ["Niya (agent/possessor)"],
+          "context_usage": "Tagalog does not distinguish grammatical gender in pronouns.",
+          "register": "Standard",
+          "examples": [
+            { "source": "He went to the market early.", "translated": "Maaga siyang pumunta sa palengke." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_she",
+      "headword": "she",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun",
+      "register": "Standard",
+      "inflections": "her, hers",
+      "related_words": "siya, niya, kaniya",
+      "searchable_forms": "her, hers",
+      "pronunciation": { "ipa": "/ʃiː/", "syllabication": "she", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pronoun",
+          "definition": "Third-person singular feminine pronoun (rendered in gender-neutral Filipino as 'siya').",
+          "primary_translation": "Siya",
+          "alternative_translations": ["Niya (agent/possessor)"],
+          "register": "Standard",
+          "examples": [
+            { "source": "She wrote a clear letter.", "translated": "Sumulat siya ng malinaw na liham." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_we",
+      "headword": "we",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun",
+      "register": "Standard",
+      "inflections": "us, our, ours",
+      "related_words": "tayo, kami, natin, namin",
+      "searchable_forms": "us, our, ours",
+      "pronunciation": { "ipa": "/wiː/", "syllabication": "we", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pronoun",
+          "definition": "Inclusive first-person plural pronoun (including the listener).",
+          "primary_translation": "Tayo",
+          "alternative_translations": ["Natin"],
+          "context_usage": "Use 'tayo' when the person spoken to is part of the group.",
+          "register": "Standard",
+          "examples": [
+            { "source": "We will study together tomorrow.", "translated": "Mag-aaral tayo nang magkasama bukas." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pronoun",
+          "definition": "Exclusive first-person plural pronoun (excluding the listener).",
+          "primary_translation": "Kami",
+          "alternative_translations": ["Namin"],
+          "context_usage": "Use 'kami' when speaking to someone outside your group.",
+          "register": "Standard",
+          "examples": [
+            { "source": "We arrived in Manila last night.", "translated": "Dumating kami sa Maynila kagabi." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_they",
+      "headword": "they",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun",
+      "register": "Standard",
+      "inflections": "them, their, theirs",
+      "related_words": "sila, nila, kanila",
+      "searchable_forms": "them, their, theirs",
+      "pronunciation": { "ipa": "/ðeɪ/", "syllabication": "they", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pronoun",
+          "definition": "Third-person plural pronoun referring to two or more people or entities.",
+          "primary_translation": "Sila",
+          "alternative_translations": ["Nila"],
+          "register": "Standard",
+          "examples": [
+            { "source": "They helped their neighbors clean the street.", "translated": "Tinulungan nila ang kanilang mga kapitbahay na maglinis ng daan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_this",
+      "headword": "this",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun / Determiner",
+      "register": "Standard",
+      "inflections": "these (plural)",
+      "related_words": "ito, nito, dito",
+      "searchable_forms": "these",
+      "pronunciation": { "ipa": "/ðɪs/", "syllabication": "this", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Demonstrative",
+          "definition": "Demonstrative referring to something close to the speaker.",
+          "primary_translation": "Ito",
+          "alternative_translations": ["Nito"],
+          "register": "Standard",
+          "examples": [
+            { "source": "This book belongs to the library.", "translated": "Ang aklat na ito ay pag-aari ng aklatan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_that",
+      "headword": "that",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Pronoun / Determiner / Conjunction",
+      "register": "Standard",
+      "inflections": "those (plural)",
+      "related_words": "iyan, iyon, na",
+      "searchable_forms": "those",
+      "pronunciation": { "syllabication": "that", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Demonstrative",
+          "definition": "Demonstrative indicating something near the listener ('iyan') or far from both ('iyon').",
+          "primary_translation": "Iyan / Iyon",
+          "register": "Standard",
+          "examples": [
+            { "source": "That house on the hill is old.", "translated": "Luma na ang bahay na iyon sa burol." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Conjunction",
+          "definition": "Complementizer or relative clause linker.",
+          "primary_translation": "Na",
+          "register": "Standard",
+          "examples": [
+            { "source": "I know that you studied hard.", "translated": "Alam kong nag-aral ka nang mabuti." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_who",
+      "headword": "who",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Interrogative / Relative Pronoun",
+      "register": "Standard",
+      "inflections": "whom, whose, sino-sino (plural)",
+      "related_words": "sino, kanino, nino",
+      "searchable_forms": "whom, whose",
+      "pronunciation": { "ipa": "/huː/", "syllabication": "who", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Interrogative Pronoun",
+          "definition": "Question word asking about a person's identity.",
+          "primary_translation": "Sino",
+          "alternative_translations": ["Sino-sino (plural)"],
+          "register": "Standard",
+          "examples": [
+            { "source": "Who is your Filipino teacher?", "translated": "Sino ang guro mo sa Filipino?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_what",
+      "headword": "what",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Interrogative Pronoun",
+      "register": "Standard",
+      "inflections": "ano-ano (plural in TL)",
+      "related_words": "ano, aling",
+      "searchable_forms": "whatever",
+      "pronunciation": { "syllabication": "what", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Interrogative Pronoun",
+          "definition": "Question word asking for information about things, actions, or concepts.",
+          "primary_translation": "Ano",
+          "alternative_translations": ["Ano-ano (plural)"],
+          "register": "Standard",
+          "examples": [
+            { "source": "What is the meaning of this word?", "translated": "Ano ang kahulugan ng salitang ito?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_where",
+      "headword": "where",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Interrogative Adverb",
+      "register": "Standard",
+      "related_words": "saan, nasaan",
+      "searchable_forms": "whereabouts",
+      "pronunciation": { "syllabication": "where", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adverb",
+          "definition": "Question word asking about place or direction ('saan') or current static location ('nasaan').",
+          "primary_translation": "Saan / Nasaan",
+          "context_usage": "Use 'saan' with action verbs ('Saan ka pupunta?') and 'nasaan' for static location ('Nasaan ang susi?').",
+          "register": "Standard",
+          "examples": [
+            { "source": "Where are you going this afternoon?", "translated": "Saan ka pupunta ngayong hapon?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_when",
+      "headword": "when",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Interrogative Adverb / Conjunction",
+      "register": "Standard",
+      "related_words": "kailan, nang, kapag, noong",
+      "searchable_forms": "whenever",
+      "pronunciation": { "syllabication": "when", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Interrogative Adverb",
+          "definition": "Question word asking about the time of an event.",
+          "primary_translation": "Kailan",
+          "register": "Standard",
+          "examples": [
+            { "source": "When will the meeting start?", "translated": "Kailan magsisimula ang pulong?" }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Conjunction",
+          "definition": "Subordinating conjunction introducing a past ('nang / noong') or habitual/future ('kapag / pag') time clause.",
+          "primary_translation": "Nang / Kapag",
+          "register": "Standard",
+          "examples": [
+            { "source": "Call me when you arrive home.", "translated": "Tawagan mo ako kapag nakauwi ka na." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_why",
+      "headword": "why",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Interrogative Adverb",
+      "register": "Standard",
+      "related_words": "bakit, dahil",
+      "searchable_forms": "reason",
+      "pronunciation": { "ipa": "/waɪ/", "syllabication": "why", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adverb",
+          "definition": "Question word asking for a reason or purpose.",
+          "primary_translation": "Bakit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Why did the train arrive late?", "translated": "Bakit nahuli ang pagdating ng tren?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_how",
+      "headword": "how",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Interrogative Adverb",
+      "register": "Standard",
+      "related_words": "paano, gaano, kumusta",
+      "searchable_forms": "how much, how many",
+      "pronunciation": { "ipa": "/haʊ/", "syllabication": "how", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adverb",
+          "definition": "In what manner, way, or process ('paano'); also degree ('gaano').",
+          "primary_translation": "Paano",
+          "alternative_translations": ["Gaano (degree)", "Magkano (price)", "Ilan (count)"],
+          "register": "Standard",
+          "examples": [
+            { "source": "How do you pronounce this word?", "translated": "Paano binibigkas ang salitang ito?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_because",
+      "headword": "because",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Conjunction",
+      "register": "Standard",
+      "related_words": "dahil, sapagkat, kasi",
+      "searchable_forms": "since, kasi",
+      "pronunciation": { "syllabication": "be·cause", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Conjunction",
+          "definition": "For the reason that; introduces a cause or explanation.",
+          "primary_translation": "Dahil",
+          "alternative_translations": ["Sapagkat (formal)", "Kasi (conversational)"],
+          "register": "Standard",
+          "examples": [
+            { "source": "We stayed indoors because it rained heavily.", "translated": "Nanatili kami sa loob dahil malakas ang ulan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ako",
+      "headword": "ako",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Panao (Personal Pronoun)",
+      "register": "Standard",
+      "inflections": "ko (ng-form), akin (sa-form)",
+      "related_words": "ko, akin, tayo, kami",
+      "searchable_forms": "akin, ko",
+      "pronunciation": { "syllabication": "a·ko", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip (Pronoun)",
+          "definition": "Unang panauhan isahang panghalip sa kaukulang palagyo (focused actor/topic pronoun 'I').",
+          "primary_translation": "I / me (topic/focus)",
+          "context_usage": "Enclitic pronoun following the first word of a predicate: 'Mag-aaral ako.'",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sasama ako sa palengke bukas.", "translated": "I will come along to the market tomorrow." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ikaw",
+      "headword": "ikaw",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Panao (Personal Pronoun)",
+      "register": "Standard",
+      "inflections": "ka (enclitic), mo (ng-form), iyo (sa-form)",
+      "related_words": "ka, mo, iyo, kayo",
+      "searchable_forms": "ka, iyo",
+      "pronunciation": { "syllabication": "i·kaw", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip (Pronoun)",
+          "definition": "Ikalawang panauhan isahang panghalip na ginagamit sa unahan ng pangungusap o bilang panaguri.",
+          "primary_translation": "You (singular, emphatic/initial)",
+          "context_usage": "Use 'ikaw' at sentence start ('Ikaw ang pinili'); use 'ka' after the predicate ('Pinili ka').",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ikaw ba ang bagong guro sa klase?", "translated": "Are you the new teacher in the class?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_siya",
+      "headword": "siya",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Panao (Personal Pronoun)",
+      "register": "Standard",
+      "inflections": "niya (ng-form), kaniya / kanya (sa-form)",
+      "related_words": "niya, kaniya, sila",
+      "searchable_forms": "niya, kaniya, kanya",
+      "pronunciation": { "syllabication": "si·ya", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip (Pronoun)",
+          "definition": "Ikatlong panauhan isahang panghalip panao na walang pagtatangi ng kasarian.",
+          "primary_translation": "He / she (gender-neutral third person)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Mabait at masipag siya sa trabaho.", "translated": "He or she is kind and diligent at work." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tayo",
+      "headword": "tayo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip / Pandiwa (Pronoun / Noun-Verb)",
+      "register": "Standard",
+      "inflections": "Pronoun: natin, atin • Verb 'tayo' (stand): tumayo, tatayo",
+      "related_words": "kami, natin, atin, tindig",
+      "searchable_forms": "natin, atin, tumayo, tatayo",
+      "pronunciation": { "syllabication": "ta·yo (pronoun) / ta·yoʔ (stand)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip (Pronoun)",
+          "definition": "Unang panauhan maramihan na kabilang ang kausap (inclusive 'we').",
+          "primary_translation": "We / us (inclusive of listener)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Magtulungan tayo upang matapos nang maaga.", "translated": "Let us help each other so we can finish early." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa (Verb root)",
+          "definition": "Pagbangon o pagtindig sa mga paa ('tindig').",
+          "primary_translation": "Stand / stand up",
+          "context_usage": "With glottal stop /taˈyoʔ/: 'Tumayo ang lahat para sa pambansang awit.'",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tumayo siya upang batiin ang panauhin.", "translated": "He stood up to greet the guest." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kami",
+      "headword": "kami",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Panao (Personal Pronoun)",
+      "register": "Standard",
+      "inflections": "namin (ng-form), amin (sa-form)",
+      "related_words": "tayo, namin, amin",
+      "searchable_forms": "namin, amin",
+      "pronunciation": { "syllabication": "ka·mi", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip (Pronoun)",
+          "definition": "Unang panauhan maramihan na hindi kabilang ang kinakausap (exclusive 'we').",
+          "primary_translation": "We / us (exclusive of listener)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nag-almusal kami bago umalis ng bahay.", "translated": "We (our group) ate breakfast before leaving the house." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sila",
+      "headword": "sila",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Panao (Personal Pronoun)",
+      "register": "Standard",
+      "inflections": "nila (ng-form), kanila (sa-form)",
+      "related_words": "nila, kanila, sina",
+      "searchable_forms": "nila, kanila",
+      "pronunciation": { "syllabication": "si·la", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip (Pronoun)",
+          "definition": "Ikatlong panauhan maramihang panghalip panao.",
+          "primary_translation": "They / them",
+          "register": "Standard",
+          "examples": [
+            { "source": "Masaya silang nagkukuwentuhan sa beranda.", "translated": "They are happily chatting on the porch." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ito",
+      "headword": "ito",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Pamatlig (Demonstrative Pronoun)",
+      "register": "Standard",
+      "inflections": "nito, dito / rito",
+      "related_words": "iyan, iyon, dito",
+      "searchable_forms": "nito, dito, rito",
+      "pronunciation": { "syllabication": "i·to", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip Pamatlig",
+          "definition": "Tumutukoy sa bagay na malapit sa nagsasalita.",
+          "primary_translation": "This",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ito ang paborito kong pagkain.", "translated": "This is my favorite food." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_iyan",
+      "headword": "iyan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Pamatlig (Demonstrative Pronoun)",
+      "register": "Standard",
+      "inflections": "niyan, diyan / riyan",
+      "related_words": "ito, iyon, diyan",
+      "searchable_forms": "niyan, diyan, riyan",
+      "pronunciation": { "syllabication": "i·yan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip Pamatlig",
+          "definition": "Tumutukoy sa bagay na malapit sa kausap.",
+          "primary_translation": "That (near listener)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Iabot mo nga sa akin ang librong iyan.", "translated": "Please hand me that book near you." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sino",
+      "headword": "sino",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Pananong (Interrogative Pronoun)",
+      "register": "Standard",
+      "inflections": "sino-sino (plural per KWF), kanino, nino",
+      "related_words": "kanino, nino, ano",
+      "searchable_forms": "sino-sino, kanino",
+      "pronunciation": { "syllabication": "si·no", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip Pananong",
+          "definition": "Salitang pananong na tumutukoy sa pangalan o pagkakakilanlan ng tao.",
+          "primary_translation": "Who",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sino ang nanalo sa paligsahan?", "translated": "Who won the contest?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ano",
+      "headword": "ano",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Pananong (Interrogative Pronoun)",
+      "register": "Standard",
+      "inflections": "ano-ano (plural per KWF; avoid 'anu-ano' in formal KWF)",
+      "related_words": "sino, alin, paano",
+      "searchable_forms": "ano-ano, anu-ano",
+      "pronunciation": { "syllabication": "a·no", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Panghalip Pananong",
+          "definition": "Salitang pananong para sa bagay, pangyayari, o diwa.",
+          "primary_translation": "What",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ano ang plano natin para sa linggo?", "translated": "What is our plan for the week?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_saan",
+      "headword": "saan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Panghalip Pananong (Interrogative Adverb)",
+      "register": "Standard",
+      "inflections": "saan-saan (plural places), nasaan (where is)",
+      "related_words": "nasaan, dito, doon",
+      "searchable_forms": "saan-saan, nasaan",
+      "pronunciation": { "syllabication": "sa·an", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-abay na Pananong",
+          "definition": "Nagtatanong ng pook na pinupuntahan, pinanggagalingan, o pinangyayarihan ng kilos.",
+          "primary_translation": "Where",
+          "register": "Standard",
+          "examples": [
+            { "source": "Saan gaganapin ang pulong bukas?", "translated": "Where will the meeting be held tomorrow?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kailan",
+      "headword": "kailan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-abay na Pananong (Interrogative Adverb)",
+      "register": "Standard",
+      "inflections": "kailanman (ever / never with negation)",
+      "related_words": "oras, araw, kailanman",
+      "searchable_forms": "kailanman",
+      "pronunciation": { "syllabication": "ka·i·lan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-abay na Pananong",
+          "definition": "Nagtatanong tungkol sa panahon, petsa, o oras ng isang pangyayari.",
+          "primary_translation": "When",
+          "register": "Standard",
+          "examples": [
+            { "source": "Kailan ang susunod nating pagsusulit?", "translated": "When is our next exam?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bakit",
+      "headword": "bakit",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-abay na Pananong (Interrogative Adverb)",
+      "register": "Standard",
+      "related_words": "dahil, sapagkat",
+      "searchable_forms": "reason question",
+      "pronunciation": { "syllabication": "ba·kit", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-abay na Pananong",
+          "definition": "Nagtatanong ng dahilan o sanhi ng isang pangyayari.",
+          "primary_translation": "Why",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bakit tahimik ang silid-aralan?", "translated": "Why is the classroom quiet?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_paano",
+      "headword": "paano",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-abay na Pananong (Interrogative Adverb)",
+      "register": "Standard",
+      "inflections": "paano-paano",
+      "related_words": "gaano, paraan",
+      "searchable_forms": "papaano",
+      "pronunciation": { "syllabication": "pa·a·no", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-abay na Pananong",
+          "definition": "Nagtatanong ng paraan o proseso ng pagganap sa isang kilos.",
+          "primary_translation": "How (in what manner)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Paano lutuin ang adobo?", "translated": "How is adobo cooked?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_dahil",
+      "headword": "dahil",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangatnig (Conjunction)",
+      "register": "Standard",
+      "inflections": "dahilan (noun: reason/cause)",
+      "related_words": "sapagkat, kasi, dahilan",
+      "searchable_forms": "dahilan, dahil sa",
+      "pronunciation": { "syllabication": "da·hil", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangatnig",
+          "definition": "Nagpapakilala ng sanhi o kadahilanan ('dahil sa' + pangngalan; 'dahil' + sugnay).",
+          "primary_translation": "Because / because of",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nagtagumpay siya dahil sa kaniyang sipag.", "translated": "She succeeded because of her diligence." }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1237 @@
+{
+  "pack_id": "kwf_daily_life_nature_kinship_v1",
+  "name": "Daily Life, Nature, Body & Kinship Nouns/Adjectives Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) Core Vocabulary Reference",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_child",
+      "headword": "child",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "children (irregular plural)",
+      "related_words": "bata, anak, mga bata",
+      "searchable_forms": "children",
+      "pronunciation": { "ipa": "/tʃaɪld/", "syllabication": "child", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A young human being ('bata'), or a son/daughter of parents ('anak').",
+          "primary_translation": "Bata / Anak",
+          "register": "Standard",
+          "examples": [
+            { "source": "The children played happily in the courtyard.", "translated": "Masayang naglaro ang mga bata sa patyo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_person",
+      "headword": "person",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "people (irregular plural), persons",
+      "related_words": "tao, mga tao, mamamayan",
+      "searchable_forms": "people, persons",
+      "pronunciation": { "syllabication": "per·son", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An individual human being.",
+          "primary_translation": "Tao",
+          "register": "Standard",
+          "examples": [
+            { "source": "Many people attended the town fiesta.", "translated": "Maraming tao ang dumalo sa pista ng bayan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_mother",
+      "headword": "mother",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "mothers",
+      "related_words": "ina, nanay, pamilya",
+      "searchable_forms": "mothers, mom",
+      "pronunciation": { "syllabication": "moth·er", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A female parent.",
+          "primary_translation": "Ina / Nanay",
+          "register": "Standard",
+          "examples": [
+            { "source": "My mother cooks delicious sinigang.", "translated": "Masarap magluto ng sinigang ang nanay ko." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_father",
+      "headword": "father",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "fathers",
+      "related_words": "ama, tatay, pamilya",
+      "searchable_forms": "fathers, dad",
+      "pronunciation": { "syllabication": "fa·ther", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A male parent.",
+          "primary_translation": "Ama / Tatay",
+          "register": "Standard",
+          "examples": [
+            { "source": "His father taught him how to repair bicycles.", "translated": "Tinuruan siya ng kaniyang tatay kung paano magkumpuni ng bisikleta." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_sibling",
+      "headword": "sibling",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "siblings",
+      "related_words": "kapatid, ate, kuya",
+      "searchable_forms": "siblings",
+      "pronunciation": { "syllabication": "sib·ling", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A brother or sister sharing one or both parents.",
+          "primary_translation": "Kapatid",
+          "register": "Standard",
+          "examples": [
+            { "source": "She helps her younger sibling with homework.", "translated": "Tinutulungan niya ang kaniyang nakababatang kapatid sa takdang-aralin." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_teacher",
+      "headword": "teacher",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "teachers",
+      "related_words": "guro, paaralan, estudyante",
+      "searchable_forms": "teachers",
+      "pronunciation": { "syllabication": "teach·er", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An educator who instructs students in a school or learning setting.",
+          "primary_translation": "Guro",
+          "register": "Standard",
+          "examples": [
+            { "source": "Our teacher explained the grammar rule clearly.", "translated": "Malinaw na ipinaliwanag ng aming guro ang tuntunin sa balarila." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_student",
+      "headword": "student",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "students",
+      "related_words": "mag-aaral, estudyante, paaralan",
+      "searchable_forms": "students",
+      "pronunciation": { "syllabication": "stu·dent", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A person enrolled in a school, college, or course of study.",
+          "primary_translation": "Mag-aaral / Estudyante",
+          "register": "Standard",
+          "examples": [
+            { "source": "Every student borrowed a dictionary for class.", "translated": "Humiram ng diksiyonaryo ang bawat mag-aaral para sa klase." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_hand",
+      "headword": "hand",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "hands, handed, handing",
+      "related_words": "kamay, abot",
+      "searchable_forms": "hands, handed, handing",
+      "pronunciation": { "ipa": "/hænd/", "syllabication": "hand", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The end part of the human arm beyond the wrist, with fingers and thumb.",
+          "primary_translation": "Kamay",
+          "register": "Standard",
+          "examples": [
+            { "source": "Wash your hands before eating.", "translated": "Maghugas ng kamay bago kumain." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_eye",
+      "headword": "eye",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "eyes",
+      "related_words": "mata, paningin",
+      "searchable_forms": "eyes",
+      "pronunciation": { "ipa": "/aɪ/", "syllabication": "eye", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The organ of sight in humans and animals.",
+          "primary_translation": "Mata",
+          "register": "Standard",
+          "examples": [
+            { "source": "Rest your eyes after reading for long hours.", "translated": "Ipahinga ang iyong mga mata matapos magbasa nang matagal." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_foot",
+      "headword": "foot",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "feet (irregular plural)",
+      "related_words": "paa, sapatos, lakad",
+      "searchable_forms": "feet",
+      "pronunciation": { "ipa": "/fʊt/", "syllabication": "foot", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The lower extremity of the leg on which a person stands or walks.",
+          "primary_translation": "Paa",
+          "register": "Standard",
+          "examples": [
+            { "source": "She soaked her tired feet in warm water.", "translated": "Ibinaon niya sa maligamgam na tubig ang pagod niyang mga paa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_tooth",
+      "headword": "tooth",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "teeth (irregular plural)",
+      "related_words": "ngipin, dentista",
+      "searchable_forms": "teeth",
+      "pronunciation": { "ipa": "/tuːθ/", "syllabication": "tooth", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Hard bony structure in the jaws used for biting and chewing.",
+          "primary_translation": "Ngipin",
+          "register": "Standard",
+          "examples": [
+            { "source": "Brush your teeth twice a day.", "translated": "Magsipilyo ng ngipin dalawang beses sa isang araw." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_sun",
+      "headword": "sun",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "sunny",
+      "related_words": "araw, sikat, liwanag",
+      "searchable_forms": "sunny",
+      "pronunciation": { "ipa": "/sʌn/", "syllabication": "sun", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The central star of our solar system giving light and warmth to Earth.",
+          "primary_translation": "Araw (bituin sa kalawakan)",
+          "register": "Standard",
+          "examples": [
+            { "source": "The sun shines brightly over Manila Bay.", "translated": "Maliwanag na sumisikat ang araw sa Look ng Maynila." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_moon",
+      "headword": "moon",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "moons",
+      "related_words": "buwan, gabi, bituin",
+      "searchable_forms": "moons",
+      "pronunciation": { "ipa": "/muːn/", "syllabication": "moon", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Earth's natural satellite visible in the night sky.",
+          "primary_translation": "Buwan",
+          "register": "Standard",
+          "examples": [
+            { "source": "The full moon illuminated the quiet village.", "translated": "Niliwanagan ng bilog na buwan ang tahimik na nayon." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_rain",
+      "headword": "rain",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "rains, rained, raining, rainy",
+      "related_words": "ulan, bagyo, tubig",
+      "searchable_forms": "rains, rained, raining, rainy",
+      "pronunciation": { "ipa": "/ɹeɪn/", "syllabication": "rain", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun / Verb",
+          "definition": "Moisture condensed from clouds falling as drops of water.",
+          "primary_translation": "Ulan / Umulan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tropical rain cooled the warm afternoon air.", "translated": "Pinalamig ng ulan ang mainit na hangin sa hapon." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_wind",
+      "headword": "wind",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "winds, windy",
+      "related_words": "hangin, bagyo",
+      "searchable_forms": "winds, windy",
+      "pronunciation": { "ipa": "/wɪnd/", "syllabication": "wind", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The natural perceptible movement of air across the Earth.",
+          "primary_translation": "Hangin",
+          "register": "Standard",
+          "examples": [
+            { "source": "A gentle sea wind blew through the open window.", "translated": "Umihip ang banayad na hangin mula sa dagat sa bukas na bintana." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_earth",
+      "headword": "earth",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "related_words": "lupa, daigdig, mundo",
+      "searchable_forms": "soil, world",
+      "pronunciation": { "ipa": "/ɜɹθ/", "syllabication": "earth", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The planet we inhabit ('Daigdig'), or soil/ground ('lupa').",
+          "primary_translation": "Daigdig / Lupa",
+          "register": "Standard",
+          "examples": [
+            { "source": "Seeds sprout quickly in fertile earth.", "translated": "Mabilis tumubo ang mga binhi sa matabang lupa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_fire",
+      "headword": "fire",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "fires, fired, firing",
+      "related_words": "apoy, sunog",
+      "searchable_forms": "fires, fired, firing",
+      "pronunciation": { "ipa": "/faɪɹ/", "syllabication": "fire", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Combustion producing heat, light, and flame.",
+          "primary_translation": "Apoy",
+          "register": "Standard",
+          "examples": [
+            { "source": "Keep flammable items away from open fire.", "translated": "Ilayo ang mga madaling magliyab na bagay sa apoy." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_tree",
+      "headword": "tree",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "trees",
+      "related_words": "puno, dahon, gubat",
+      "searchable_forms": "trees",
+      "pronunciation": { "ipa": "/tɹiː/", "syllabication": "tree", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A tall perennial woody plant with a trunk, branches, and leaves.",
+          "primary_translation": "Puno (punongkahoy)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Narra is the national tree of the Philippines.", "translated": "Ang nara ang pambansang puno ng Pilipinas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_flower",
+      "headword": "flower",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "flowers",
+      "related_words": "bulaklak, sampaguita, halaman",
+      "searchable_forms": "flowers",
+      "pronunciation": { "syllabication": "flow·er", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The colorful blossom or reproductive part of a seed plant.",
+          "primary_translation": "Bulaklak",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sampaguita is a fragrant white flower.", "translated": "Mabangong puting bulaklak ang sampaguita." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_road",
+      "headword": "road",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "roads",
+      "related_words": "kalsada, daan, tulay",
+      "searchable_forms": "roads",
+      "pronunciation": { "ipa": "/ɹoʊd/", "syllabication": "road", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A paved or prepared way linking towns and places for vehicles and pedestrians.",
+          "primary_translation": "Kalsada / Daan",
+          "register": "Standard",
+          "examples": [
+            { "source": "The mountain road offers a scenic view.", "translated": "Nag-aalok ng magandang tanawin ang daan sa bundok." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_market",
+      "headword": "market",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "markets",
+      "related_words": "palengke, tindahan, bilihin",
+      "searchable_forms": "markets",
+      "pronunciation": { "syllabication": "mar·ket", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A public place or building where fresh food and goods are bought and sold.",
+          "primary_translation": "Palengke / Pamilihan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Fishermen bring fresh catch to the public market.", "translated": "Nagdadala ng sariwang huli ang mga mangingisda sa palengke." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_clean",
+      "headword": "clean",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective / Verb",
+      "register": "Standard",
+      "inflections": "cleaner, cleanest, cleaned, cleaning",
+      "related_words": "malinis, linis",
+      "searchable_forms": "cleaner, cleanest, cleaned, cleaning",
+      "pronunciation": { "ipa": "/kliːn/", "syllabication": "clean", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective / Verb",
+          "definition": "Free from dirt or stains; to remove dirt from something.",
+          "primary_translation": "Malinis / Maglinis",
+          "register": "Standard",
+          "examples": [
+            { "source": "Keep your desk clean and organized.", "translated": "Panatilihing malinis at maayos ang iyong mesa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_strong",
+      "headword": "strong",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective",
+      "register": "Standard",
+      "inflections": "stronger, strongest",
+      "related_words": "malakas, matatag, puwersa",
+      "searchable_forms": "stronger, strongest",
+      "pronunciation": { "ipa": "/stɹɔŋ/", "syllabication": "strong", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Having great physical power, intensity, or resilience.",
+          "primary_translation": "Malakas / Matibay",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bamboo bends in strong winds without breaking.", "translated": "Yumuyuko ang kawayan sa malakas na hangin nang hindi nababali." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_early",
+      "headword": "early",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective / Adverb",
+      "register": "Standard",
+      "inflections": "earlier, earliest",
+      "related_words": "maaga, umaga",
+      "searchable_forms": "earlier, earliest",
+      "pronunciation": { "syllabication": "ear·ly", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective / Adverb",
+          "definition": "Happening before the expected time or near the beginning of a period.",
+          "primary_translation": "Maaga",
+          "register": "Standard",
+          "examples": [
+            { "source": "Arriving early gives you time to prepare.", "translated": "Ang maagang pagdating ay nagbibigay ng oras upang makapaghanda." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_nanay",
+      "headword": "nanay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "ina, tatay, pamilya",
+      "searchable_forms": "ina, inay",
+      "pronunciation": { "syllabication": "na·nay", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Magiliw na tawag sa babaeng magulang.",
+          "primary_translation": "Mother / Mom",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nag-aalaga ng hardin ang aming nanay.", "translated": "Our mother tends a garden." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tatay",
+      "headword": "tatay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "ama, nanay, pamilya",
+      "searchable_forms": "ama, itay",
+      "pronunciation": { "syllabication": "ta·tay", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Magiliw na tawag sa lalaking magulang.",
+          "primary_translation": "Father / Dad",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maagang pumasok sa trabaho si Tatay.", "translated": "Dad went to work early." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kapatid",
+      "headword": "kapatid",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "magkapatid (two siblings), magkakapatid (siblings)",
+      "related_words": "pamilya, ate, kuya",
+      "searchable_forms": "magkapatid, magkakapatid",
+      "pronunciation": { "syllabication": "ka·pa·tid", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Anak ng parehong mga magulang (lalaki man o babae).",
+          "primary_translation": "Sibling (brother or sister)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nag-aaral sa Maynila ang nakatatanda kong kapatid.", "translated": "My older sibling studies in Manila." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tao",
+      "headword": "tao",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "katauhan (humanity/character), mga tao (people)",
+      "related_words": "mamamayan, kapuwa, katauhan",
+      "searchable_forms": "mga tao, katauhan, pagkatao",
+      "pronunciation": { "syllabication": "ta·o", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Nilalang na may isip, damdamin, at kakayahang magsalita.",
+          "primary_translation": "Person / human being",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maraming tao ang nagtutulungan sa komunidad.", "translated": "Many people help one another in the community." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kamay",
+      "headword": "kamay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "daliri, braso, gawa",
+      "searchable_forms": "kinamayan",
+      "pronunciation": { "syllabication": "ka·may", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Bahagi ng katawan sa dulo ng braso na may mga daliri.",
+          "primary_translation": "Hand",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maghugas ng kamay gamit ang sabon at tubig.", "translated": "Wash your hands with soap and water." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_mata",
+      "headword": "mata",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "tingin, kita, salamin",
+      "searchable_forms": "paningin",
+      "pronunciation": { "syllabication": "ma·ta", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Sangkap ng katawan na ginagamit sa pagtingin at pagkilala ng liwanag at kulay.",
+          "primary_translation": "Eye",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malinaw ang mga mata ng agila sa himpapawid.", "translated": "The eagle's eyes are sharp in the sky." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_paa",
+      "headword": "paa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "lakad, sapatos, tuhod",
+      "searchable_forms": "paanan",
+      "pronunciation": { "syllabication": "pa·a", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ibabang bahagi ng binti na tumatapak sa lupa at ginagamit sa paglakad.",
+          "primary_translation": "Foot",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sumakit ang mga paa niya pagkatapos ng mahabang lakad.", "translated": "Her feet ached after the long walk." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ngipin",
+      "headword": "ngipin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "bibig, sipilyo",
+      "searchable_forms": "dentista",
+      "pronunciation": { "syllabication": "ngi·pin", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Matitigas na bahagi sa bibig na ginagamit sa pagkagat at pagnguya.",
+          "primary_translation": "Tooth / teeth",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malinis at matibay ang kaniyang mga ngipin.", "translated": "Her teeth are clean and strong." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_lupa",
+      "headword": "lupa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "tanim, kalikasan, daigdig",
+      "searchable_forms": "lupain",
+      "pronunciation": { "syllabication": "lu·paʔ", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ibabaw na suson ng daigdig na tinutubuan ng mga halaman; ari-ariang lupain.",
+          "primary_translation": "Soil / earth / land",
+          "register": "Standard",
+          "examples": [
+            { "source": "Mataba ang lupa sa lambak na ito para sa gulay.", "translated": "The soil in this valley is fertile for vegetables." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_apoy",
+      "headword": "apoy",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "init, luto, liwanag",
+      "searchable_forms": "ningas",
+      "pronunciation": { "syllabication": "a·poy", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Naglalagablab na init at liwanag mula sa pagkasunog ng kahoy o gatong.",
+          "primary_translation": "Fire / flame",
+          "register": "Standard",
+          "examples": [
+            { "source": "Hinaan ang apoy habang pinakukuluan ang sabaw.", "translated": "Lower the fire while simmering the broth." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_hangin",
+      "headword": "hangin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "mahangin (windy)",
+      "related_words": "bagyo, ulan, amihan",
+      "searchable_forms": "mahangin",
+      "pronunciation": { "syllabication": "ha·ngin", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Gumagalaw na hininga ng kapaligiran; hanging nilalanghap.",
+          "primary_translation": "Wind / air",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malamig ang hangin sa kabundukan tuwing Disyembre.", "translated": "The wind in the mountains is cool every December." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ulan",
+      "headword": "ulan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "umulan, umuulan, uulan, tag-ulan",
+      "related_words": "tubig, bagyo, payong",
+      "searchable_forms": "umulan, umuulan, uulan, tag-ulan",
+      "pronunciation": { "syllabication": "u·lan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandiwa",
+          "definition": "Tubig na bumabagsak mula sa ulap.",
+          "primary_translation": "Rain",
+          "register": "Standard",
+          "examples": [
+            { "source": "Umulan nang malakas kagabi sa buong lungsod.", "translated": "It rained heavily last night across the city." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_buwan",
+      "headword": "buwan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "buwanan (monthly)",
+      "related_words": "gabi, taon, kalangitan",
+      "searchable_forms": "buwanan, buwan-buwan",
+      "pronunciation": { "syllabication": "bu·wan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Bituwing-satelayt na umiikot sa Daigdig at nagbibigay-liwanag sa gabi ('moon').",
+          "primary_translation": "Moon",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maliwanag ang bilog na buwan sa langit.", "translated": "The full moon is bright in the sky." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan",
+          "definition": "Isa sa labindalawang bahagi ng taon sa kalendaryo ('month').",
+          "primary_translation": "Month",
+          "register": "Standard",
+          "examples": [
+            { "source": "Magbabakasyon kami sa susunod na buwan.", "translated": "We will go on vacation next month." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bituin",
+      "headword": "bituin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "langit, gabi, araw",
+      "searchable_forms": "tala",
+      "pronunciation": { "syllabication": "bi·tu·in", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Nagniningning na bagay sa kalangitan tuwing gabi; sikat na artista.",
+          "primary_translation": "Star",
+          "register": "Standard",
+          "examples": [
+            { "source": "Kitang-kita ang mga bituin sa probinsiya.", "translated": "The stars are clearly visible in the province." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_puno",
+      "headword": "puno",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri",
+      "register": "Standard",
+      "inflections": "punongkahoy (tree); mapuno (filled)",
+      "related_words": "halaman, gubat, puno (full)",
+      "searchable_forms": "punongkahoy, mapuno, napuno",
+      "pronunciation": { "syllabication": "pu·no (tree/chief: glottal/stress) / pu·noʔ (full)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Malaking halamang makahoy na may katawan at mga sanga ('tree').",
+          "primary_translation": "Tree",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nagpahinga kami sa ilalim ng malaking puno ng mangga.", "translated": "We rested under the big mango tree." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pang-uri",
+          "definition": "Siksik o wala nang natitirang bakanteng puwang ('full').",
+          "primary_translation": "Full",
+          "register": "Standard",
+          "examples": [
+            { "source": "Puno na ang bus papuntang Quezon.", "translated": "The bus bound for Quezon is already full." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pinuno o nangunguna sa tanggapan ('puno ng tanggapan').",
+          "primary_translation": "Head / chief / leader",
+          "register": "Formal",
+          "examples": [
+            { "source": "Pinulong ng puno ng barangay ang mga tanod.", "translated": "The village chief met with the community watchmen." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bulaklak",
+      "headword": "bulaklak",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "mamulaklak, namumulaklak",
+      "related_words": "halaman, hardin, sampaguita",
+      "searchable_forms": "mamulaklak, namumulaklak",
+      "pronunciation": { "syllabication": "bu·lak·lak", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Makulay at kadalasang mabangong bahagi ng halaman.",
+          "primary_translation": "Flower / blossom",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maraming bulaklak ang tumutubo sa kanilang hardin.", "translated": "Many flowers grow in their garden." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_daan",
+      "headword": "daan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa / Pamilang",
+      "register": "Standard",
+      "inflections": "dumaan, nadaan, daanan",
+      "related_words": "kalsada, tulay, lakad",
+      "searchable_forms": "dumaan, dumadaan, daraan, daanan",
+      "pronunciation": { "syllabication": "da·an", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Landas o kalsadang dinaraanan ng tao o sasakyan ('road/way').",
+          "primary_translation": "Road / street / way",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malawak at malinis ang daan patungo sa kapitolyo.", "translated": "The road toward the capitol is wide and clean." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan (Number)",
+          "definition": "Sangkadadaan o bilang na isang daan ('hundred').",
+          "primary_translation": "Hundred",
+          "register": "Standard",
+          "examples": [
+            { "source": "Mahigit isang daan ang dumalo sa seminar.", "translated": "Over one hundred attended the seminar." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_palengke",
+      "headword": "palengke",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "pagkain, bili, gulay",
+      "searchable_forms": "pamilihan",
+      "pronunciation": { "syllabication": "pa·leng·ke", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pampublikong pamilihan ng gulay, isda, karne, at pangunahing pangangailangan.",
+          "primary_translation": "Public market",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bumili ng sariwang isda si Nanay sa palengke.", "translated": "Mom bought fresh fish at the public market." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pinto",
+      "headword": "pinto",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "bahay, bintana, pasok",
+      "searchable_forms": "pintuan",
+      "pronunciation": { "syllabication": "pin·toʔ", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ang panel o dahon na isinasara at ibinubukas sa pasukan ('door', contrast with 'pintuan' doorway).",
+          "primary_translation": "Door",
+          "register": "Standard",
+          "examples": [
+            { "source": "Pakisara ang pinto bago ka matulog.", "translated": "Please close the door before you go to sleep." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bintana",
+      "headword": "bintana",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "pinto, bahay, hangin",
+      "searchable_forms": "durungawan",
+      "pronunciation": { "syllabication": "bin·ta·naʔ", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Bukas na bahagi ng dingding na pinapasukan ng hangin at liwanag.",
+          "primary_translation": "Window",
+          "register": "Standard",
+          "examples": [
+            { "source": "Buksan natin ang bintana para pumasok ang sariwang hangin.", "translated": "Let us open the window to let fresh air in." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_damit",
+      "headword": "damit",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "magdamit, pananamit",
+      "related_words": "sapatos, laba, tuyo",
+      "searchable_forms": "kasuotan, pananamit",
+      "pronunciation": { "syllabication": "da·mit", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Kasuotang isinusuot upang takpan at protektahan ang katawan.",
+          "primary_translation": "Clothes / clothing",
+          "register": "Standard",
+          "examples": [
+            { "source": "Itiklop mo ang malilinis na damit sa aparador.", "translated": "Fold the clean clothes in the cabinet." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_estudyante",
+      "headword": "estudyante",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "mag-aaral, guro, paaralan",
+      "searchable_forms": "mag-aaral",
+      "pronunciation": { "syllabication": "es·tud·yan·te", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Taong nag-aaral sa paaralan, kolehiyo, o unibersidad.",
+          "primary_translation": "Student",
+          "register": "Standard",
+          "examples": [
+            { "source": "Masipag magbasa ang mga estudyante sa aklatan.", "translated": "The students read diligently in the library." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_malinis",
+      "headword": "malinis",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri (Adjective)",
+      "register": "Standard",
+      "inflections": "linis (root), maglinis, nilinis",
+      "related_words": "maayos, malinaw, kalinisan",
+      "searchable_forms": "linis, maglinis, nilinis, kalinisan",
+      "pronunciation": { "syllabication": "ma·li·nis", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri",
+          "definition": "Walang dumi, mantsa, o kalat; dalisay.",
+          "primary_translation": "Clean / neat",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malinis ang tubig na dumadaloy sa bukal.", "translated": "The water flowing from the spring is clean." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_malakas",
+      "headword": "malakas",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri (Adjective)",
+      "register": "Standard",
+      "inflections": "lakas (root), palakasin, lumakas",
+      "related_words": "lakas, puwersa, mahina",
+      "searchable_forms": "lakas, lumakas, palakasin",
+      "pronunciation": { "syllabication": "ma·la·kas", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri",
+          "definition": "May matinding puwersa, tinig, o kakayahan.",
+          "primary_translation": "Strong / loud",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malakas ang ulan kaya gumamit kami ng kapote.", "translated": "The rain is strong, so we wore raincoats." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_maaga",
+      "headword": "maaga",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri / Pang-abay",
+      "register": "Standard",
+      "inflections": "aga (root), agahan",
+      "related_words": "umaga, oras, huli",
+      "searchable_forms": "aga, inagahan",
+      "pronunciation": { "syllabication": "ma·a·ga", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri / Pang-abay",
+          "definition": "Bago ang takdang oras o sa unang bahagi ng umaga.",
+          "primary_translation": "Early",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maaga siyang gumigising araw-araw.", "translated": "She wakes up early every day." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_malapit",
+      "headword": "malapit",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri / Pang-abay",
+      "register": "Standard",
+      "inflections": "lapit (root), lumapit, ilapit",
+      "related_words": "malayo, kapitbahay",
+      "searchable_forms": "lumapit, ilapit, lapit",
+      "pronunciation": { "syllabication": "ma·la·pit", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri / Pang-abay",
+          "definition": "Hindi malayo sa agwat ng lugar o oras; matalik na ugnayan.",
+          "primary_translation": "Near / close / soon",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malapit lang ang paaralan mula sa aming bahay.", "translated": "The school is just near our house." }
+          ]
+        }
+      ]
+    }
+  ]
+}

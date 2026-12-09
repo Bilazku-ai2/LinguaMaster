@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowNetworkCapabilities
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [35])
 class LinguaDatabaseRobolectricTest {
 
     private lateinit var context: Context
@@ -72,7 +72,7 @@ class LinguaDatabaseRobolectricTest {
 
         val batEntry = repository.searchOfflineOnce("bat", LanguageDirection.EN_TO_TL)
             .first { it.entry.headword == "bat" }
-        assertEquals(listOf("Paniki", "Pamalo"), batEntry.definitions.sortedBy { it.senseNumber }.map { it.primaryTranslation })
+        assertEquals(listOf("Paniki", "Pamalo", "Pumalo"), batEntry.definitions.sortedBy { it.senseNumber }.map { it.primaryTranslation })
 
         // Tagalog polysemous words: bata, buhay
         val bataEntry = repository.searchOfflineOnce("bata", LanguageDirection.TL_TO_EN)
@@ -88,11 +88,12 @@ class LinguaDatabaseRobolectricTest {
     @Test
     fun `every bundled starter and expansion entry has valid definitions and bilingual examples`() = runTest {
         repository.ensureInitialized()
-        repository.importBundledPack(context, "filipino_verb_aspects_v1.json").getOrThrow()
-        repository.importBundledPack(context, "everyday_expressions_v1.json").getOrThrow()
+        repository.listAvailableAssetPacks(context).forEach { pack ->
+            repository.importBundledPack(context, pack.assetFileName).getOrThrow()
+        }
 
         val all = repository.observeAllEntries().first()
-        assertTrue("Expected at least 40 entries across starter + packs", all.size >= 40)
+        assertTrue("Expected at least 120 entries across starter + 6 packs", all.size >= 120)
 
         all.forEach { item ->
             assertTrue("Entry ${item.entry.id} missing definitions", item.definitions.isNotEmpty())
@@ -291,5 +292,51 @@ class LinguaDatabaseRobolectricTest {
         assertEquals(1, customRes.importedCount)
         assertEquals(1, customRes.skippedDuplicates)
         assertTrue(repository.searchOfflineOnce("solitude", LanguageDirection.EN_TO_TL).isNotEmpty())
+
+        // Regression test: failed v1.1.0 update must NOT delete previously installed v1.0.0 pack entries
+        val malformedUpdateEntries = """
+            [
+              {
+                "id": "custom_unique_1",
+                "headword": "solitude",
+                "language": "en",
+                "target_language": "tl",
+                "part_of_speech": "Noun",
+                "senses": []
+              }
+            ]
+        """.trimIndent()
+        val updateDigest = DictionaryPackImporter.sha256Hex(org.json.JSONArray(malformedUpdateEntries).toString())
+        val malformedUpdatePack = """
+            {
+              "pack_id": "custom_verified_v1",
+              "name": "Verified Custom Pack",
+              "version": "1.1.0",
+              "language_direction": "EN -> TL",
+              "source_attribution": "Curated Community Reference",
+              "license_info": "CC BY-SA 4.0",
+              "checksum_sha256": "$updateDigest",
+              "entries": $malformedUpdateEntries
+            }
+        """.trimIndent()
+        assertTrue(repository.importPackFromJson(malformedUpdatePack).isFailure)
+        assertTrue(
+            "Existing v1.0.0 entry 'solitude' must survive failed v1.1.0 pack update",
+            repository.searchOfflineOnce("solitude", LanguageDirection.EN_TO_TL).isNotEmpty()
+        )
+        assertEquals(
+            "1.0.0",
+            database.dictionaryDao().getPackById("custom_verified_v1")?.version
+        )
+    }
+
+    @Test
+    fun `live searchOffline flow matches inflected forms with same recall as searchOfflineOnce`() = runTest {
+        repository.ensureInitialized()
+        val liveResults = repository.searchOffline("nagmalasakit", LanguageDirection.TL_TO_EN).first()
+        assertTrue(
+            "Expected live Flow searchOffline to match root 'malasakit' for 'nagmalasakit'",
+            liveResults.any { it.entry.headword.equals("malasakit", ignoreCase = true) }
+        )
     }
 }

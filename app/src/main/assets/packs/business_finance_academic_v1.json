@@ -1,0 +1,675 @@
+{
+  "pack_id": "kwf_business_finance_academic_v1",
+  "name": "Business, Finance & Academic Expansion Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Professional Bilingual Glossary",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_budget",
+      "headword": "budget",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard / Business",
+      "inflections": "budgets, budgeted, budgeting",
+      "related_words": "badyet, pondo, gastos",
+      "searchable_forms": "budgets, budgeted, budgeting",
+      "pronunciation": { "syllabication": "bud·get", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An estimate of expected income and planned expenditure over a period.",
+          "primary_translation": "Badyet / Laang-gugulin",
+          "register": "Business",
+          "examples": [
+            { "source": "The family planned a monthly budget for groceries.", "translated": "Nagplano ang pamilya ng buwanang badyet para sa bilihin." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_invoice",
+      "headword": "invoice",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Business",
+      "inflections": "invoices",
+      "related_words": "resibo, singilin, bayarin",
+      "searchable_forms": "invoices",
+      "pronunciation": { "syllabication": "in·voice", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An itemized commercial bill listing goods or services supplied and the amount due.",
+          "primary_translation": "Talaan ng singilin / Resibo ng bayarin",
+          "register": "Business",
+          "examples": [
+            { "source": "Please attach the signed invoice to the payment request.", "translated": "Pakilakip ang nilagdaang talaan ng singilin sa kahilingan sa pagbabayad." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_profit",
+      "headword": "profit",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Business",
+      "inflections": "profits, profitable",
+      "related_words": "kita, tubo, pakinabang",
+      "searchable_forms": "profits, profitable",
+      "pronunciation": { "syllabication": "prof·it", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Financial gain remaining after subtracting expenses from revenue.",
+          "primary_translation": "Tubo / Kita / Pakinabang",
+          "register": "Business",
+          "examples": [
+            { "source": "The cooperative reinvested its profit into new equipment.", "translated": "Ibinalik ng kooperatiba ang tubo nito sa pagbili ng bagong kagamitan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_investment",
+      "headword": "investment",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Business",
+      "inflections": "investments, invest",
+      "related_words": "puhunan, pamumuhunan",
+      "searchable_forms": "investments, invest",
+      "pronunciation": { "syllabication": "in·vest·ment", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The commitment of money, time, or capital expecting future return or benefit.",
+          "primary_translation": "Pamumuhunan / Puhunan",
+          "register": "Business",
+          "examples": [
+            { "source": "Education is one of the best long-term investments.", "translated": "Ang edukasyon ay isa sa pinakamainam na pangmatagalang pamumuhunan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_schedule",
+      "headword": "schedule",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard / Business",
+      "inflections": "schedules, scheduled, scheduling",
+      "related_words": "iskedyul, takdang-oras, talaorasan",
+      "searchable_forms": "schedules, scheduled, scheduling",
+      "pronunciation": { "syllabication": "sched·ule", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A planned timetable listing dates and times for tasks or events.",
+          "primary_translation": "Iskedyul / Talaorasan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Check your class schedule before Monday morning.", "translated": "Suriin ang iyong iskedyul ng klase bago mag-Lunes ng umaga." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_manager",
+      "headword": "manager",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Business",
+      "inflections": "managers, manage, management",
+      "related_words": "tagapamahala, pamamahala",
+      "searchable_forms": "managers, manage, management",
+      "pronunciation": { "syllabication": "man·ag·er", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A person responsible for directing staff, operations, or a department.",
+          "primary_translation": "Tagapamahala / Tagapangasiwa",
+          "register": "Business",
+          "examples": [
+            { "source": "The project manager reviewed the weekly milestones.", "translated": "Sinuri ng tagapamahala ng proyekto ang mga lingguhang tunguhin." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_employee",
+      "headword": "employee",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Business",
+      "inflections": "employees",
+      "related_words": "empleyado, manggagawa, trabaho",
+      "searchable_forms": "employees",
+      "pronunciation": { "syllabication": "em·ploy·ee", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A person hired to work for a company or organization for wages or salary.",
+          "primary_translation": "Empleyado / Manggagawa",
+          "register": "Business",
+          "examples": [
+            { "source": "Every employee received safety training.", "translated": "Nakatanggap ng pagsasanay sa kaligtasan ang bawat empleyado." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_salary",
+      "headword": "salary",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Business",
+      "inflections": "salaries",
+      "related_words": "sahod, suweldo, kita",
+      "searchable_forms": "salaries",
+      "pronunciation": { "syllabication": "sal·a·ry", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Fixed regular compensation paid to an employee, usually monthly or biweekly.",
+          "primary_translation": "Suweldo / Sahod",
+          "register": "Business",
+          "examples": [
+            { "source": "Teachers deserve a fair and timely salary.", "translated": "Nararapat ang patas at nasa oras na sahod para sa mga guro." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_receipt",
+      "headword": "receipt",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "receipts",
+      "related_words": "resibo, bayad",
+      "searchable_forms": "receipts",
+      "pronunciation": { "syllabication": "re·ceipt", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A written or digital acknowledgment proving payment was received.",
+          "primary_translation": "Resibo",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ask the cashier for an official receipt.", "translated": "Humingi ng opisyal na resibo sa kahera." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_curriculum",
+      "headword": "curriculum",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "curricula, curriculums",
+      "related_words": "kurikulum, paaralan, aralin",
+      "searchable_forms": "curricula",
+      "pronunciation": { "syllabication": "cur·ric·u·lum", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The structured set of subjects and coursework offered by a school or program.",
+          "primary_translation": "Kurikulum",
+          "register": "Academic",
+          "examples": [
+            { "source": "The revised curriculum emphasizes critical reading.", "translated": "Binibigyang-diin ng binagong kurikulum ang mapanuring pagbabasa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_scholarship",
+      "headword": "scholarship",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "scholarships, scholar",
+      "related_words": "iskolarsyip, iskolar, edukasyon",
+      "searchable_forms": "scholarships, scholar",
+      "pronunciation": { "syllabication": "schol·ar·ship", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A financial grant awarded to support a student's education based on merit or need.",
+          "primary_translation": "Iskolarsyip / Tulong-pang-edukasyon",
+          "register": "Academic",
+          "examples": [
+            { "source": "She earned a full scholarship for university.", "translated": "Nakakuha siya ng buong iskolarsyip para sa unibersidad." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_thesis",
+      "headword": "thesis",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "theses",
+      "related_words": "tesis, pananaliksik, argumento",
+      "searchable_forms": "theses",
+      "pronunciation": { "syllabication": "the·sis", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A formal academic dissertation or central proposition supported by research.",
+          "primary_translation": "Tesis / Pangunahing paninindigan",
+          "register": "Academic",
+          "examples": [
+            { "source": "He defended his graduate thesis successfully.", "translated": "Matagumpay niyang naipagtanggol ang kaniyang tesis." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_lecture",
+      "headword": "lecture",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Academic",
+      "inflections": "lectures, lectured, lecturing",
+      "related_words": "panayam, lektura, guro",
+      "searchable_forms": "lectures, lectured, lecturing",
+      "pronunciation": { "syllabication": "lec·ture", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An educational talk delivered to students or an audience on a subject.",
+          "primary_translation": "Lektura / Panayam",
+          "register": "Academic",
+          "examples": [
+            { "source": "Professor Santos delivered an engaging lecture on history.", "translated": "Nagbigay si Propesor Santos ng kawili-wiling lektura tungkol sa kasaysayan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_report",
+      "headword": "report",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard / Formal",
+      "inflections": "reports, reported, reporting",
+      "related_words": "ulat, ulat-pananaliksik",
+      "searchable_forms": "reports, reported, reporting",
+      "pronunciation": { "syllabication": "re·port", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun / Verb",
+          "definition": "A structured spoken or written account of observations, research, or events.",
+          "primary_translation": "Ulat / Mag-ulat",
+          "register": "Formal",
+          "examples": [
+            { "source": "Submit the quarterly financial report by Friday.", "translated": "Isumite ang ulat pampananalapi ng sangkapat na taon bago mag-Biyernes." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_badyet",
+      "headword": "badyet",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Business",
+      "related_words": "pondo, sahod, gastos",
+      "searchable_forms": "laang-gugulin",
+      "pronunciation": { "syllabication": "bad·yet", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Nakatakdang talaan ng kikitain at gagastusin para sa isang takdang panahon.",
+          "primary_translation": "Budget",
+          "register": "Business",
+          "examples": [
+            { "source": "Inilaan ang malaking bahagi ng badyet para sa edukasyon.", "translated": "A large portion of the budget was allocated for education." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_puhunan",
+      "headword": "puhunan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Business",
+      "inflections": "mamuhunan, pamumuhunan",
+      "related_words": "negosyo, kita, kapital",
+      "searchable_forms": "mamuhunan, pamumuhunan",
+      "pronunciation": { "syllabication": "pu·hu·nan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Salapi o ari-ariang inilalagak sa pagsisimula o pagpapalago ng negosyo.",
+          "primary_translation": "Capital / investment",
+          "register": "Business",
+          "examples": [
+            { "source": "Nag-ipon siya ng sapat na puhunan bago magbukas ng tindahan.", "translated": "She saved enough capital before opening a store." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_negosyo",
+      "headword": "negosyo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Business",
+      "inflections": "magnegosyo, negosyante",
+      "related_words": "puhunan, kita, tindahan",
+      "searchable_forms": "magnegosyo, negosyante",
+      "pronunciation": { "syllabication": "ne·gos·yo", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Gawain o hanapbuhay ng pagbebenta ng kalakal o pagbibigay ng serbisyo upang kumita.",
+          "primary_translation": "Business / commerce / enterprise",
+          "register": "Business",
+          "examples": [
+            { "source": "Lumago ang kanilang negosyo dahil sa tapat na serbisyo.", "translated": "Their business grew because of honest service." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sahod",
+      "headword": "sahod",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "sumahod, pasahod",
+      "related_words": "suweldo, kita, empleyado",
+      "searchable_forms": "sumahod, pasahod",
+      "pronunciation": { "syllabication": "sa·hod", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Bayad na tinatanggap ng manggagawa kapalit ng kaniyang pagtatrabaho.",
+          "primary_translation": "Salary / wage",
+          "register": "Standard",
+          "examples": [
+            { "source": "Natanggap na nila ang buwanang sahod kahapon.", "translated": "They received their monthly salary yesterday." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_empleyado",
+      "headword": "empleyado",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Business",
+      "related_words": "manggagawa, sahod, trabaho",
+      "searchable_forms": "empleyada",
+      "pronunciation": { "syllabication": "em·ple·ya·do", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Taong nagtatrabaho sa isang kompanya o tanggapan kapalit ng suweldo.",
+          "primary_translation": "Employee",
+          "register": "Business",
+          "examples": [
+            { "source": "Masipag ang lahat ng empleyado sa sangay na ito.", "translated": "All employees in this branch are diligent." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_resibo",
+      "headword": "resibo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "bayad, kuwenta, tindahan",
+      "searchable_forms": "opisyal na resibo",
+      "pronunciation": { "syllabication": "re·si·bo", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Papel o elektronikong patunay na nabayaran na ang isang bilihin o serbisyo.",
+          "primary_translation": "Receipt",
+          "register": "Standard",
+          "examples": [
+            { "source": "Huwag kalimutang kunin ang resibo pagkatapos magbayad.", "translated": "Do not forget to take the receipt after paying." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_iskedyul",
+      "headword": "iskedyul",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "oras, pulong, klase",
+      "searchable_forms": "talaorasan",
+      "pronunciation": { "syllabication": "is·ked·yul", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Itinakdang oras at araw para sa mga gawain, klase, o pagpupulong.",
+          "primary_translation": "Schedule / timetable",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nakaayon sa bagong iskedyul ang biyahe ng tren.", "translated": "The train trips follow the new schedule." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tagapamahala",
+      "headword": "tagapamahala",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal / Business",
+      "inflections": "Root: bahala",
+      "related_words": "pamahalaan, pinuno, opisina",
+      "searchable_forms": "pamamahala",
+      "pronunciation": { "syllabication": "ta·ga·pa·ma·ha·la", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Taong namumuno at nangangasiwa sa operasyon ng isang grupo o negosyo.",
+          "primary_translation": "Manager / administrator",
+          "register": "Business",
+          "examples": [
+            { "source": "Kinausap ng tagapamahala ang bagong koponan.", "translated": "The manager spoke with the new team." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kurikulum",
+      "headword": "kurikulum",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "related_words": "paaralan, aralin, guro",
+      "searchable_forms": "kurso ng pag-aaral",
+      "pronunciation": { "syllabication": "ku·ri·ku·lum", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Kabuuan ng mga asignatura at balangkas ng pag-aaral sa isang paaralan.",
+          "primary_translation": "Curriculum",
+          "register": "Academic",
+          "examples": [
+            { "source": "Bahagi ng kurikulum ang pag-aaral ng panitikang Filipino.", "translated": "Studying Philippine literature is part of the curriculum." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_iskolarsyip",
+      "headword": "iskolarsyip",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "related_words": "iskolar, paaralan, edukasyon",
+      "searchable_forms": "iskolar",
+      "pronunciation": { "syllabication": "is·ko·lar·syip", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Tulong-pinansiyal na iginagawad sa karapat-dapat na mag-aaral.",
+          "primary_translation": "Scholarship",
+          "register": "Academic",
+          "examples": [
+            { "source": "Nag-aplay siya para sa pambansang iskolarsyip sa agham.", "translated": "He applied for the national science scholarship." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tesis",
+      "headword": "tesis",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "related_words": "pananaliksik, pagsulat",
+      "searchable_forms": "disertasyon",
+      "pronunciation": { "syllabication": "te·sis", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Mahaba at sistematikong akdang pananaliksik na kinakailangan sa pagtatapos sa unibersidad.",
+          "primary_translation": "Thesis",
+          "register": "Academic",
+          "examples": [
+            { "source": "Tungkol sa wika ang tesis na isinusulat niya.", "translated": "The thesis she is writing is about language." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_panayam",
+      "headword": "panayam",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "kapanayamin, nakipanayam",
+      "related_words": "lektura, tanong, ulat",
+      "searchable_forms": "kapanayamin, pakikipanayam",
+      "pronunciation": { "syllabication": "pa·na·yam", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pormal na pag-uusap ng nagtatanong at kinakausap ('interview') o pormal na talakayan ('lecture').",
+          "primary_translation": "Interview / academic lecture",
+          "register": "Formal",
+          "examples": [
+            { "source": "Naghanda siya para sa panayam sa trabaho bukas.", "translated": "She prepared for the job interview tomorrow." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pagsusulit",
+      "headword": "pagsusulit",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "inflections": "Root: sulit • magsulit",
+      "related_words": "eksamen, paaralan, marka",
+      "searchable_forms": "eksamen",
+      "pronunciation": { "syllabication": "pag·su·su·lit", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pormal na pagsubok sa kaalaman o kasanayan ng mag-aaral.",
+          "primary_translation": "Examination / test / quiz",
+          "register": "Academic",
+          "examples": [
+            { "source": "Nag-aral nang maaga ang mga bata para sa pagsusulit.", "translated": "The children studied early for the exam." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_silid_aralan",
+      "headword": "silid-aralan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Compound Noun)",
+      "register": "Standard / Academic",
+      "related_words": "paaralan, guro, estudyante",
+      "searchable_forms": "klase",
+      "pronunciation": { "syllabication": "si·lid-a·ra·lan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Silid sa paaralan kung saan nagtuturo ang guro at nag-aaral ang mga estudyante.",
+          "primary_translation": "Classroom",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malinis at maayos ang aming silid-aralan.", "translated": "Our classroom is clean and tidy." }
+          ]
+        }
+      ]
+    }
+  ]
+}

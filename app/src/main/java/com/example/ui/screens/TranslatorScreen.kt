@@ -1,7 +1,9 @@
 package com.example.ui.screens
 
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,10 +24,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -37,6 +43,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -48,11 +55,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.data.preferences.LanguageDirection
+import com.example.domain.search.DictionaryWordComparison
 import com.example.domain.translation.StructuredTranslationResult
 import com.example.domain.translation.TranslationRegister
 import com.example.ui.AsyncUiState
@@ -71,12 +83,17 @@ fun TranslatorScreen(
     register: TranslationRegister,
     translationState: AsyncUiState<StructuredTranslationResult>,
     isOnline: Boolean,
+    comparisons: List<DictionaryWordComparison> = emptyList(),
+    activeHistoryId: Long? = null,
+    isActiveSaved: Boolean = false,
     onInputChange: (String) -> Unit,
     onContextHintChange: (String) -> Unit,
     onFlipDirection: () -> Unit,
     onRegisterChange: (TranslationRegister) -> Unit,
     onTranslate: () -> Unit,
     onSpeak: (String, String) -> Unit,
+    onToggleSaved: (Long, Boolean) -> Unit = { _, _ -> },
+    onOpenDictionaryEntry: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val semantic = LocalLinguaSemanticColors.current
@@ -111,7 +128,7 @@ fun TranslatorScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                         Text(
                             text = "AI Contextual Translator",
                             style = MaterialTheme.typography.headlineMedium,
@@ -250,7 +267,13 @@ fun TranslatorScreen(
                             result = translationState.data,
                             modelNote = translationState.note,
                             targetLangCode = direction.targetLang,
-                            onSpeak = onSpeak
+                            directionLabel = direction.label,
+                            comparisons = comparisons,
+                            activeHistoryId = activeHistoryId,
+                            isSaved = isActiveSaved,
+                            onSpeak = onSpeak,
+                            onToggleSaved = onToggleSaved,
+                            onOpenDictionaryEntry = onOpenDictionaryEntry
                         )
                     }
                 }
@@ -266,15 +289,25 @@ fun TranslatorScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TranslationResultCard(
     result: StructuredTranslationResult,
     modelNote: String?,
     targetLangCode: String,
-    onSpeak: (String, String) -> Unit
+    directionLabel: String,
+    comparisons: List<DictionaryWordComparison>,
+    activeHistoryId: Long?,
+    isSaved: Boolean,
+    onSpeak: (String, String) -> Unit,
+    onToggleSaved: (Long, Boolean) -> Unit,
+    onOpenDictionaryEntry: (String) -> Unit
 ) {
     val semantic = LocalLinguaSemanticColors.current
+    val clipboardManager = LocalClipboardManager.current
+    val context = LocalContext.current
     var showPipelineDetails by remember { mutableStateOf(false) }
+    var copiedFeedback by remember(result.translatedText) { mutableStateOf(false) }
 
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -285,20 +318,25 @@ private fun TranslationResultCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                SourceProvenanceBadge(isVerifiedDictionary = false)
+                SourceProvenanceBadge(isVerifiedDictionary = false, label = "AI-Generated Translation")
+                val isUncertain = !result.confidenceLevel.equals("High", ignoreCase = true)
                 Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    color = if (isUncertain) semantic.warningContainer else MaterialTheme.colorScheme.secondaryContainer,
                     shape = MaterialTheme.shapes.extraSmall
                 ) {
                     Text(
-                        text = "Confidence: ${result.confidenceLevel}",
+                        text = if (isUncertain) {
+                            "Needs Context • ${result.confidenceLevel}"
+                        } else {
+                            "Confidence: ${result.confidenceLevel}"
+                        },
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        color = if (isUncertain) semantic.warningText else MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 }
@@ -352,11 +390,117 @@ private fun TranslationResultCard(
                 }
             }
 
-            // Ambiguity warning
-            if (!result.ambiguityWarning.isNullOrBlank()) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        clipboardManager.setText(AnnotatedString(result.translatedText))
+                        copiedFeedback = true
+                    },
+                    modifier = Modifier.testTag("translator_copy_btn")
+                ) {
+                    Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(if (copiedFeedback) "Copied" else "Copy")
+                }
+                OutlinedButton(
+                    onClick = {
+                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(
+                                Intent.EXTRA_TEXT,
+                                "${result.originalText}\n\nTranslation ($directionLabel):\n${result.translatedText}"
+                            )
+                        }
+                        runCatching {
+                            context.startActivity(Intent.createChooser(shareIntent, "Share Translation"))
+                        }
+                    },
+                    modifier = Modifier.testTag("translator_share_btn")
+                ) {
+                    Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("Share")
+                }
+                if (activeHistoryId != null) {
+                    OutlinedButton(
+                        onClick = { onToggleSaved(activeHistoryId, !isSaved) },
+                        modifier = Modifier.testTag("translator_save_btn")
+                    ) {
+                        Icon(
+                            imageVector = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(if (isSaved) "Saved" else "Save")
+                    }
+                }
+            }
+
+            if (comparisons.isNotEmpty()) {
+                Surface(
+                    color = semantic.verifiedContainer.copy(alpha = 0.55f),
+                    shape = MaterialTheme.shapes.medium,
+                    border = BorderStroke(1.dp, semantic.verifiedText.copy(alpha = 0.35f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("translator_dictionary_comparison")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "Verified Offline Dictionary Word Comparison",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = semantic.verifiedText
+                        )
+                        comparisons.forEach { cmp ->
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        if (cmp.entryId.isNotBlank()) onOpenDictionaryEntry(cmp.entryId)
+                                    }
+                                    .padding(vertical = 2.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "${cmp.headword} (${cmp.partOfSpeech})",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    text = cmp.verifiedMeaning,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = TextAlign.End,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Context & ambiguity warning
+            val contextWarningText = result.ambiguityWarning ?: if (!result.confidenceLevel.equals("High", ignoreCase = true)) {
+                "This translation needs more context; compare alternative translations and register notes below."
+            } else {
+                null
+            }
+            if (!contextWarningText.isNullOrBlank()) {
                 Surface(
                     color = semantic.warningContainer,
-                    shape = MaterialTheme.shapes.small
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("translator_ambiguity_warning")
                 ) {
                     Row(
                         modifier = Modifier.padding(10.dp),
@@ -365,12 +509,12 @@ private fun TranslationResultCard(
                     ) {
                         Icon(
                             Icons.Filled.Warning,
-                            contentDescription = "Ambiguity warning",
+                            contentDescription = "Context and ambiguity warning",
                             tint = semantic.warningText,
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "Ambiguity Note: ${result.ambiguityWarning}",
+                            text = "Context / Ambiguity Note: $contextWarningText",
                             style = MaterialTheme.typography.bodySmall,
                             color = semantic.warningText
                         )

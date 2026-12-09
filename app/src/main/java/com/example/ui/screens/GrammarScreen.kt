@@ -104,7 +104,7 @@ fun GrammarScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                         Text(
                             text = "Grammar Checker",
                             style = MaterialTheme.typography.headlineMedium,
@@ -282,6 +282,7 @@ fun GrammarScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun GrammarResultCard(
     result: GrammarCheckResult,
@@ -303,10 +304,10 @@ private fun GrammarResultCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 SourceProvenanceBadge(
                     isVerifiedDictionary = result.isOfflineHeuristicOnly,

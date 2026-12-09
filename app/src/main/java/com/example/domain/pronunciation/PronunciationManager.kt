@@ -17,6 +17,8 @@ data class PronunciationState(
     val lastLanguageCode: String = "en",
     val englishVoiceAvailable: Boolean = false,
     val filipinoVoiceAvailable: Boolean = false,
+    val englishVoiceOfflineReady: Boolean = false,
+    val filipinoVoiceOfflineReady: Boolean = false,
     val speechRate: Float = 1.0f,
     val statusMessage: String? = null
 )
@@ -38,6 +40,19 @@ class PronunciationManager(context: Context) {
                 val tlLocale = Locale.forLanguageTag("tl-PH")
                 val filAvail = (engine?.isLanguageAvailable(filLocale) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
                 val tlAvail = (engine?.isLanguageAvailable(tlLocale) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
+
+                val installedVoices = runCatching { engine?.voices.orEmpty() }.getOrDefault(emptySet())
+                val enOffline = (enStatus >= TextToSpeech.LANG_AVAILABLE) && (
+                    installedVoices.isEmpty() || installedVoices.any {
+                        it.locale.language.equals("en", ignoreCase = true) && !it.isNetworkConnectionRequired
+                    }
+                    )
+                val filOffline = (filAvail || tlAvail) && (
+                    installedVoices.isEmpty() || installedVoices.any {
+                        val lang = it.locale.language.lowercase()
+                        (lang == "fil" || lang == "tl") && !it.isNetworkConnectionRequired
+                    }
+                    )
 
                 engine?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                     override fun onStart(utteranceId: String?) {
@@ -62,6 +77,8 @@ class PronunciationManager(context: Context) {
                     isReady = true,
                     englishVoiceAvailable = enStatus >= TextToSpeech.LANG_AVAILABLE,
                     filipinoVoiceAvailable = filAvail || tlAvail,
+                    englishVoiceOfflineReady = enOffline,
+                    filipinoVoiceOfflineReady = filOffline,
                     statusMessage = if (!(filAvail || tlAvail)) {
                         "Filipino/Tagalog TTS voice pack is not installed on this device; English pronunciation is ready."
                     } else null
@@ -92,7 +109,12 @@ class PronunciationManager(context: Context) {
             return
         }
 
-        val isFilipino = languageCode.lowercase() in listOf("tl", "fil", "fil-ph", "tl-ph")
+        val normLang = languageCode.trim().lowercase()
+        val isFilipino = normLang in listOf("tl", "fil", "fil-ph", "tl-ph") ||
+            normLang.startsWith("fil-") ||
+            normLang.startsWith("tl-") ||
+            "filipino" in normLang ||
+            "tagalog" in normLang
         if (isFilipino && !_state.value.filipinoVoiceAvailable) {
             _state.value = _state.value.copy(
                 isSpeaking = false,

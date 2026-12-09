@@ -3,6 +3,7 @@ package com.example.data.repository
 import android.content.Context
 import android.util.Log
 import androidx.annotation.Keep
+import com.example.BuildConfig
 import com.example.R
 import com.example.data.database.entities.FavoriteWordEntity
 import com.example.data.database.entities.VocabularyProgressEntity
@@ -37,25 +38,28 @@ enum class OperationType(val value: String) {
     WRITE("write")
 }
 
-fun handleFirestoreError(exception: Throwable, operationType: OperationType, path: String?): String {
+fun handleFirestoreError(
+    exception: Throwable,
+    operationType: OperationType,
+    path: String?,
+    auth: FirebaseAuth = Firebase.auth
+): String {
     val causes = generateSequence(exception) { it.cause }
     val rootError = causes.firstOrNull { it is FirebaseFirestoreException }
         ?: causes.firstOrNull { it !is CancellationException }
         ?: exception
 
-    val currentUser = Firebase.auth.currentUser
+    val currentUser = auth.currentUser
     val providerInfoList = currentUser?.providerData?.map { provider ->
         JSONObject().apply {
             put("providerId", provider.providerId)
-            put("email", provider.email)
         }
     } ?: emptyList()
 
     val authInfoJson = JSONObject().apply {
+        put("isSignedIn", currentUser != null)
         put("userId", currentUser?.uid)
-        put("email", currentUser?.email)
         put("emailVerified", currentUser?.isEmailVerified)
-        put("tenantId", currentUser?.tenantId)
         put("providerInfo", JSONArray(providerInfoList))
     }
 
@@ -67,7 +71,9 @@ fun handleFirestoreError(exception: Throwable, operationType: OperationType, pat
     }
 
     val jsonString = errorInfoJson.toString()
-    Log.e("FirestoreError", "Firestore Error: $jsonString")
+    if (BuildConfig.DEBUG) {
+        Log.e("FirestoreError", "Firestore Error: $jsonString")
+    }
     return jsonString
 }
 
@@ -158,6 +164,10 @@ class CloudSyncRepository(
 
             for (local in localFavorites) {
                 val docId = sanitizeDocId(local.entryId)
+                val safeHeadword = local.headword.trim().ifBlank { docId }.take(120)
+                val safePrimary = local.primaryTranslation.trim().ifBlank { safeHeadword }.take(240)
+                val safeLang = if (local.language in listOf("en", "tl")) local.language else "en"
+                val safeFolder = local.folderTag.trim().ifBlank { "General" }.take(40)
                 currentPath = "${favCol.path}/$docId"
                 val existingRemote = remoteFavMap[docId]
                 if (existingRemote == null) {
@@ -165,22 +175,22 @@ class CloudSyncRepository(
                         mapOf(
                             "userId" to uid,
                             "entryId" to docId,
-                            "headword" to local.headword.take(120),
-                            "primaryTranslation" to local.primaryTranslation.take(240),
-                            "language" to if (local.language in listOf("en", "tl")) local.language else "en",
-                            "folderTag" to local.folderTag.ifBlank { "General" }.take(40),
+                            "headword" to safeHeadword,
+                            "primaryTranslation" to safePrimary,
+                            "language" to safeLang,
+                            "folderTag" to safeFolder,
                             "createdAt" to FieldValue.serverTimestamp(),
                             "updatedAt" to FieldValue.serverTimestamp()
                         )
                     ).await()
                     syncedCount++
-                } else if (existingRemote.folderTag != local.folderTag) {
+                } else if (existingRemote.folderTag != safeFolder) {
                     favCol.document(docId).update(
                         mapOf(
-                            "headword" to local.headword.take(120),
-                            "primaryTranslation" to local.primaryTranslation.take(240),
-                            "language" to if (local.language in listOf("en", "tl")) local.language else "en",
-                            "folderTag" to local.folderTag.ifBlank { "General" }.take(40),
+                            "headword" to safeHeadword,
+                            "primaryTranslation" to safePrimary,
+                            "language" to safeLang,
+                            "folderTag" to safeFolder,
                             "updatedAt" to FieldValue.serverTimestamp()
                         )
                     ).await()

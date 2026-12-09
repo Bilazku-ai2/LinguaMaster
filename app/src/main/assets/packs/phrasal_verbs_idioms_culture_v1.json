@@ -1,0 +1,772 @@
+{
+  "pack_id": "kwf_phrasal_verbs_idioms_culture_v1",
+  "name": "Phrasal Verbs, Idioms & Essential Domain Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Idiomatic Bilingual Reference",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_give_up",
+      "headword": "give up",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Phrasal Verb",
+      "register": "Standard",
+      "inflections": "gives up, gave up, given up, giving up",
+      "related_words": "suko, tigil, pag-asa",
+      "searchable_forms": "gave up, given up, giving up",
+      "pronunciation": { "syllabication": "give up", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To stop trying because a task feels too difficult; to surrender.",
+          "primary_translation": "Sumuko / Magbitiw",
+          "register": "Standard",
+          "examples": [
+            { "source": "Never give up on your dreams even when it is hard.", "translated": "Huwag sumuko sa iyong mga pangarap kahit mahirap." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_look_after",
+      "headword": "look after",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Phrasal Verb",
+      "register": "Standard",
+      "inflections": "looks after, looked after, looking after",
+      "related_words": "alaga, bantay, malasakit",
+      "searchable_forms": "looked after, looking after",
+      "pronunciation": { "syllabication": "look af·ter", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To take care of or keep someone/something safe.",
+          "primary_translation": "Alagaan / Bantayan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Could you look after my younger brother while I buy rice?", "translated": "Puwede mo bang bantayan ang nakababata kong kapatid habang bibili ako ng bigas?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_put_off",
+      "headword": "put off",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Phrasal Verb",
+      "register": "Standard",
+      "inflections": "puts off, put off, putting off",
+      "related_words": "ipagpaliban, antala",
+      "searchable_forms": "puts off, put off, putting off",
+      "pronunciation": { "syllabication": "put off", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To postpone or delay an event or task to a later time.",
+          "primary_translation": "Ipagpaliban",
+          "register": "Standard",
+          "examples": [
+            { "source": "They put off the outdoor trip due to the typhoon.", "translated": "Ipinagpaliban nila ang paglalakbay dahil sa bagyo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_find_out",
+      "headword": "find out",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Phrasal Verb",
+      "register": "Standard",
+      "inflections": "finds out, found out, finding out",
+      "related_words": "malaman, matuklasan",
+      "searchable_forms": "found out, finding out",
+      "pronunciation": { "syllabication": "find out", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To discover a fact or piece of information.",
+          "primary_translation": "Malaman / Matuklasan",
+          "register": "Standard",
+          "examples": [
+            { "source": "We will find out the exam results on Friday.", "translated": "Malalaman natin ang resulta ng pagsusulit sa Biyernes." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_carry_on",
+      "headword": "carry on",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Phrasal Verb",
+      "register": "Standard",
+      "inflections": "carries on, carried on, carrying on",
+      "related_words": "magpatuloy, ituloy",
+      "searchable_forms": "carried on, carrying on",
+      "pronunciation": { "syllabication": "car·ry on", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To continue doing an activity or task despite difficulty.",
+          "primary_translation": "Magpatuloy / Ituloy",
+          "register": "Standard",
+          "examples": [
+            { "source": "Please carry on with your reading.", "translated": "Mangyaring magpatuloy sa iyong pagbabasa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_get_along",
+      "headword": "get along",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Phrasal Verb",
+      "register": "Standard",
+      "inflections": "gets along, got along",
+      "related_words": "pakikisama, magkasundo",
+      "searchable_forms": "got along, getting along",
+      "pronunciation": { "syllabication": "get a·long", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To have a harmonious, friendly relationship with someone.",
+          "primary_translation": "Magkasundo / Makisama nang maayos",
+          "register": "Standard",
+          "examples": [
+            { "source": "The two classmates get along very well.", "translated": "Magkasundong-magkasundo ang dalawang magkaklase." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_turn_down",
+      "headword": "turn down",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Phrasal Verb",
+      "register": "Standard",
+      "inflections": "turns down, turned down",
+      "related_words": "tanggihan, hinaan",
+      "searchable_forms": "turned down, turning down",
+      "pronunciation": { "syllabication": "turn down", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To politely refuse or reject an offer or request.",
+          "primary_translation": "Tanggihan",
+          "register": "Standard",
+          "examples": [
+            { "source": "He turned down the job offer to finish his degree.", "translated": "Tinanggihan niya ang alok na trabaho upang tapusin ang kaniyang kurso." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Phrasal Verb",
+          "definition": "To lower the volume, heat, or intensity of a device.",
+          "primary_translation": "Hinaan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Please turn down the radio volume at night.", "translated": "Pakihinaan ang bolyum ng radyo sa gabi." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_under_the_weather",
+      "headword": "under the weather",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Idiom",
+      "register": "Conversational / Idiomatic",
+      "related_words": "masama ang pakiramdam, sakit",
+      "searchable_forms": "feeling unwell",
+      "pronunciation": { "syllabication": "un·der the weath·er", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idiom",
+          "definition": "Idiomatic expression meaning feeling slightly ill or unwell (never translate literally as 'nasa ilalim ng panahon').",
+          "primary_translation": "Masama ang pakiramdam / Medyo may sakit",
+          "register": "Conversational",
+          "examples": [
+            { "source": "I stayed home because I felt a bit under the weather.", "translated": "Nanatili ako sa bahay dahil medyo masama ang pakiramdam ko." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_once_in_a_blue_moon",
+      "headword": "once in a blue moon",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Idiom",
+      "register": "Conversational / Idiomatic",
+      "related_words": "bihira, paminsan-minsan",
+      "searchable_forms": "very rarely",
+      "pronunciation": { "syllabication": "once in a blue moon", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idiom",
+          "definition": "Idiomatic phrase meaning very rarely (do not translate literally as 'asul na buwan').",
+          "primary_translation": "Napakabihira / Paminsan-minsan lamang",
+          "register": "Conversational",
+          "examples": [
+            { "source": "We see our cousins from abroad once in a blue moon.", "translated": "Napakabihira naming makita ang aming mga pinsan mula sa ibang bansa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_break_the_ice",
+      "headword": "break the ice",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Idiom",
+      "register": "Conversational / Idiomatic",
+      "related_words": "pakikisama, usapan, simula",
+      "searchable_forms": "start conversation",
+      "pronunciation": { "syllabication": "break the ice", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idiom",
+          "definition": "To relieve initial awkwardness or shyness when meeting new people.",
+          "primary_translation": "Pawiin ang hiya o tensiyon / Simulan ang masayang usapan",
+          "register": "Conversational",
+          "examples": [
+            { "source": "She told a warm story to break the ice at the workshop.", "translated": "Nagkuwento siya nang magiliw upang mapawi ang hiya sa palihan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_ambulance",
+      "headword": "ambulance",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Medical / Standard",
+      "inflections": "ambulances",
+      "related_words": "ambulansya, ospital, lunas",
+      "searchable_forms": "ambulances",
+      "pronunciation": { "syllabication": "am·bu·lance", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An emergency medical vehicle equipped to transport patients to hospital.",
+          "primary_translation": "Ambulansya / Ambulansiya",
+          "register": "Standard",
+          "examples": [
+            { "source": "Call an ambulance immediately for medical emergencies.", "translated": "Tumawag agad ng ambulansya kapag may emerhensiyang medikal." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_hospital",
+      "headword": "hospital",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Medical",
+      "inflections": "hospitals",
+      "related_words": "ospital, pagamutan, doktor",
+      "searchable_forms": "hospitals",
+      "pronunciation": { "syllabication": "hos·pi·tal", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A medical institution providing inpatient and outpatient healthcare.",
+          "primary_translation": "Ospital / Pagamutan",
+          "register": "Standard",
+          "examples": [
+            { "source": "The regional hospital operates twenty-four hours a day.", "translated": "Bukas ang panrehiyong ospital nang dalawampu't apat na oras bawat araw." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_fever",
+      "headword": "fever",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Medical / Standard",
+      "inflections": "fevers",
+      "related_words": "lagnat, temperatura, sakit",
+      "searchable_forms": "fevers",
+      "pronunciation": { "syllabication": "fe·ver", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Abnormally high body temperature usually indicating infection or illness.",
+          "primary_translation": "Lagnat",
+          "register": "Standard",
+          "examples": [
+            { "source": "Drink plenty of water when you have a fever.", "translated": "Uminom ng maraming tubig kapag may lagnat ka." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_software",
+      "headword": "software",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Technical",
+      "related_words": "programa, kompyuter, database",
+      "searchable_forms": "application, program",
+      "pronunciation": { "syllabication": "soft·ware", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Computer programs and operating instructions used to perform tasks.",
+          "primary_translation": "Software / Programa sa kompyuter",
+          "register": "Technical",
+          "examples": [
+            { "source": "Update your software to receive security fixes.", "translated": "I-update ang iyong software upang makuha ang mga pag-aayos sa seguridad." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_password",
+      "headword": "password",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Technical / Standard",
+      "inflections": "passwords",
+      "related_words": "hudyat-salita, seguridad",
+      "searchable_forms": "passwords",
+      "pronunciation": { "syllabication": "pass·word", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A secret string of characters used to authenticate access to an account or device.",
+          "primary_translation": "Password / Lihim na hudyat",
+          "register": "Technical",
+          "examples": [
+            { "source": "Never share your password with strangers.", "translated": "Huwag kailanman ibahagi ang iyong password sa mga hindi kakilala." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_station",
+      "headword": "station",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "stations",
+      "related_words": "estasyon, biyahe, tren",
+      "searchable_forms": "stations",
+      "pronunciation": { "syllabication": "sta·tion", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A regular stopping place where trains or buses pick up and drop off passengers.",
+          "primary_translation": "Estasyon / Himpilan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Meet me outside the central train station.", "translated": "Magkita tayo sa labas ng pangunahing estasyon ng tren." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_matigas_ang_ulo",
+      "headword": "matigas ang ulo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Ekspresyong Idyomatiko (Idiom)",
+      "register": "Conversational / Idiomatic",
+      "related_words": "suwail, sutil",
+      "searchable_forms": "tigas ng ulo",
+      "pronunciation": { "syllabication": "ma·ti·gas ang u·lo", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idyoma",
+          "definition": "Hindi nakikinig sa payo at ayaw sumunod sa tagubilin (hindi literal na matigas ang bungo).",
+          "primary_translation": "Stubborn / hard-headed / disobedient",
+          "register": "Conversational",
+          "examples": [
+            { "source": "Matigas ang ulo ng batang iyon kaya paulit-ulit na pinagsasabihan.", "translated": "That child is stubborn, so he is repeatedly reminded." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bukas_ang_palad",
+      "headword": "bukas ang palad",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Ekspresyong Idyomatiko (Idiom)",
+      "register": "Standard / Idiomatic",
+      "related_words": "mapagbigay, kabaitan, tulong",
+      "searchable_forms": "pagkabukas-palad, bukas-palad",
+      "pronunciation": { "syllabication": "bu·kas ang pa·lad", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idyoma",
+          "definition": "Laging handang magbigay at tumulong sa nangangailangan.",
+          "primary_translation": "Generous / open-handed",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bukas ang palad ng kanilang pamilya sa mga nangangailangan.", "translated": "Their family is generous to those in need." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_magaan_ang_kamay",
+      "headword": "magaan ang kamay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Ekspresyong Idyomatiko (Idiom)",
+      "register": "Conversational / Idiomatic",
+      "related_words": "kamay, galit, gawain",
+      "searchable_forms": "magaan ang loob",
+      "pronunciation": { "syllabication": "ma·ga·an ang ka·may", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idyoma",
+          "definition": "Madaling manakit o manampal kapag nagagalit (may konteksto ring madaling gumawa ng mabuting trabaho).",
+          "primary_translation": "Quick to strike / physically harsh (context-dependent)",
+          "register": "Conversational",
+          "examples": [
+            { "source": "Pinayuhan siyang huwag maging magaan ang kamay sa pagdidisiplina.", "translated": "He was advised not to be quick to hit when disciplining." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_maaliwalas_ang_mukha",
+      "headword": "maaliwalas ang mukha",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Ekspresyong Idyomatiko (Idiom)",
+      "register": "Standard / Idiomatic",
+      "related_words": "masaya, palakaibigan",
+      "searchable_forms": "maaliwalas",
+      "pronunciation": { "syllabication": "ma·a·li·wa·las ang muk·haʔ", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idyoma",
+          "definition": "Palangiti, magiliw, at nakapagbibigay ng ginhawa ang presensya.",
+          "primary_translation": "Cheerful / welcoming / approachable",
+          "register": "Standard",
+          "examples": [
+            { "source": "Laging maaliwalas ang mukha ng guro kapag bumabati sa umaga.", "translated": "The teacher always has a cheerful and welcoming face when greeting in the morning." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_mabuting_loob",
+      "headword": "mabuting loob",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Ekspresyong Idyomatiko (Idiom)",
+      "register": "Standard",
+      "related_words": "kabaitan, malasakit, bukas ang palad",
+      "searchable_forms": "kagandahang-loob",
+      "pronunciation": { "syllabication": "ma·bu·ting lo·ob", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idyoma",
+          "definition": "May dalisay, mapagbigay, at marangal na kalooban.",
+          "primary_translation": "Kind-hearted / good-natured",
+          "register": "Standard",
+          "examples": [
+            { "source": "Isang taong may mabuting loob ang nagbalik ng nawalang bag.", "translated": "A kind-hearted person returned the lost bag." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_magdilang_anghel",
+      "headword": "magdilang-anghel",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Ekspresyong Idyomatiko (Idiom)",
+      "register": "Conversational / Cultural",
+      "related_words": "sana, biyaya, hiling",
+      "searchable_forms": "magdilang anghel",
+      "pronunciation": { "syllabication": "mag·di·lang-ang·hel", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Idyoma",
+          "definition": "Magkatotoo nawa ang mabuting bagay na sinabi ng isang tao.",
+          "primary_translation": "May your words come true / from your lips to God's ears",
+          "register": "Conversational",
+          "examples": [
+            { "source": "Sabi mo papasa ako? Magdilang-anghel ka sana!", "translated": "You said I'll pass? May your words come true!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ospital",
+      "headword": "ospital",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "doktor, gamot, lagnat, ambulansya",
+      "searchable_forms": "pagamutan",
+      "pronunciation": { "syllabication": "os·pi·tal", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Gusali o institusyon na gumagamot sa mga maysakit at nasugatan.",
+          "primary_translation": "Hospital",
+          "register": "Standard",
+          "examples": [
+            { "source": "Dinala agad sa ospital ang pasyente.", "translated": "The patient was taken immediately to the hospital." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_lagnat",
+      "headword": "lagnat",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "nilalagnat, lagnatin",
+      "related_words": "temperatura, sakit, gamot",
+      "searchable_forms": "nilalagnat, lagnatin",
+      "pronunciation": { "syllabication": "lag·nat", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pagtaas ng init ng katawan higit sa karaniwang antas.",
+          "primary_translation": "Fever",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bumaba na ang lagnat ng bata matapos uminom ng gamot.", "translated": "The child's fever went down after taking medicine." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_doktor",
+      "headword": "doktor",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "manggagamot, ospital, lunas",
+      "searchable_forms": "manggagamot",
+      "pronunciation": { "syllabication": "dok·tor", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Lisensiyadong manggagamot na sumusuri at gumagamot ng karamdaman.",
+          "primary_translation": "Doctor / physician",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sinuri ng doktor ang presyon ng dugo ng pasyente.", "translated": "The doctor checked the patient's blood pressure." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kanin",
+      "headword": "kanin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "bigas (uncooked rice), palay (rice plant)",
+      "related_words": "bigas, ulam, pagkain",
+      "searchable_forms": "sinangag, bigas",
+      "pronunciation": { "syllabication": "ka·nin", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Nilutong bigas na pangunahing pagkain sa hapag-kainan ng mga Pilipino.",
+          "primary_translation": "Cooked rice",
+          "register": "Standard",
+          "examples": [
+            { "source": "Mainit pang kanin ang bagong hain sa mesa.", "translated": "The freshly served rice on the table is still hot." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kape",
+      "headword": "kape",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "almusal, umaga, mainit",
+      "searchable_forms": "kapeng barako",
+      "pronunciation": { "syllabication": "ka·pe", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Inuming gawa sa giniling at inihaw na butil ng kape.",
+          "primary_translation": "Coffee",
+          "register": "Standard",
+          "examples": [
+            { "source": "Uminom siya ng mainit na kapeng barako sa almusal.", "translated": "He drank hot barako coffee for breakfast." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tinapay",
+      "headword": "tinapay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "pandesal, almusal, pagkain",
+      "searchable_forms": "pandesal",
+      "pronunciation": { "syllabication": "ti·na·pay", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pagkaing hinurno mula sa harina at tubig gaya ng pandesal.",
+          "primary_translation": "Bread",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bumili siya ng bagong lutong tinapay sa panaderya.", "translated": "She bought freshly baked bread from the bakery." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_eroplano",
+      "headword": "eroplano",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "paliparan, biyahe",
+      "searchable_forms": "sasakyang panghimpapawid",
+      "pronunciation": { "syllabication": "e·ro·pla·no", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Sasakyang panghimpapawid na may mga pakpak at makina.",
+          "primary_translation": "Airplane",
+          "register": "Standard",
+          "examples": [
+            { "source": "Lumapag nang ligtas ang eroplano sa paliparan.", "translated": "The airplane landed safely at the airport." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_barko",
+      "headword": "barko",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "daungan, dagat, biyahe",
+      "searchable_forms": "bapor",
+      "pronunciation": { "syllabication": "bar·ko", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Malaking sasakyang pandagat na naghahatid ng pasahero o kargamento.",
+          "primary_translation": "Ship / vessel",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sumakay sila ng barko patungong Cebu.", "translated": "They boarded a ship bound for Cebu." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_estasyon",
+      "headword": "estasyon",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "KWF variant: istasyon",
+      "related_words": "tren, sakay, biyahe",
+      "searchable_forms": "istasyon, himpilan",
+      "pronunciation": { "syllabication": "es·tas·yon", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Takdang himpilan o sakayan ng tren o bus.",
+          "primary_translation": "Station (transit / broadcast)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maraming pasahero sa estasyon tuwing umaga.", "translated": "There are many passengers at the station every morning." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_traysikel",
+      "headword": "traysikel",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Cultural",
+      "related_words": "sasakyan, sakay, biyahe",
+      "searchable_forms": "tricycle",
+      "pronunciation": { "syllabication": "tray·si·kel", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Karaniwang pampasaherong motorsiklo na may nakakabit na sidecar sa Pilipinas.",
+          "primary_translation": "Motorized tricycle (Philippine sidecar taxi)",
+          "register": "Cultural",
+          "examples": [
+            { "source": "Sumakay kami ng traysikel mula sa kanto hanggang sa palengke.", "translated": "We rode a tricycle from the street corner to the market." }
+          ]
+        }
+      ]
+    }
+  ]
+}

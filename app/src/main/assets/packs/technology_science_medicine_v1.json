@@ -1,0 +1,392 @@
+{
+  "pack_id": "kwf_tech_science_medicine_v1",
+  "name": "Technology, Science & Health Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & UP Diksiyonaryong Filipino Scientific Core",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_algorithm",
+      "headword": "algorithm",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Technical / Academic",
+      "inflections": "Plural: algorithms • Adj: algorithmic",
+      "related_words": "program, logic, computation, algoritmo",
+      "searchable_forms": "algorithms, algorithmic",
+      "pronunciation": {
+        "ipa": "/ˈælɡəɹɪðəm/",
+        "syllabication": "al·go·rithm",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A finite, step-by-step set of rules or instructions followed to solve a problem or perform a computation.",
+          "primary_translation": "Algoritmo",
+          "alternative_translations": ["Hakbang-hakbang na panuntunan sa pagtutuos"],
+          "register": "Technical",
+          "examples": [
+            {
+              "source": "The search engine uses an algorithm to rank exact words first.",
+              "translated": "Gumagamit ng algoritmo ang search engine upang iuna ang mga eksaktong salita."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_database",
+      "headword": "database",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Technical",
+      "inflections": "Plural: databases",
+      "related_words": "data, table, storage, datos",
+      "searchable_forms": "databases",
+      "pronunciation": {
+        "ipa": "/ˈdeɪtəbeɪs/",
+        "syllabication": "da·ta·base",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A structured collection of data stored electronically for rapid search and retrieval.",
+          "primary_translation": "Kalipunan ng datos (Database)",
+          "alternative_translations": ["Imbakan ng datos"],
+          "register": "Technical",
+          "examples": [
+            {
+              "source": "The offline dictionary stores verified entries in a local database.",
+              "translated": "Iniimbak ng offline na diksyonaryo ang mga beripikadong lahok sa isang lokal na database."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_network",
+      "headword": "network",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard / Technical",
+      "inflections": "Plural: networks • Verb: networks, networked, networking",
+      "related_words": "internet, connection, ugnayan",
+      "searchable_forms": "networks, networked, networking",
+      "pronunciation": {
+        "ipa": "/ˈnɛtwɜːɹk/",
+        "syllabication": "net·work",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A group of interconnected computers, devices, or people sharing information.",
+          "primary_translation": "Kalipunan ng magkakaugnay na sistema (Network)",
+          "alternative_translations": ["Ugnayan", "Koneksiyon"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Check your network connection before using online features.",
+              "translated": "Suriin ang iyong koneksiyon sa network bago gamitin ang mga online feature."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_symptom",
+      "headword": "symptom",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Medical / Standard",
+      "inflections": "Plural: symptoms",
+      "related_words": "illness, sign, medicine, sintomas",
+      "searchable_forms": "symptoms",
+      "pronunciation": {
+        "ipa": "/ˈsɪmptəm/",
+        "syllabication": "symp·tom",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A physical or mental feature felt by a patient indicating a medical condition.",
+          "primary_translation": "Sintomas",
+          "alternative_translations": ["Palatandaan ng sakit"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Fever is a common symptom of infection.",
+              "translated": "Isang karaniwang sintomas ng impeksiyon ang lagnat."
+            }
+          ],
+          "synonyms": ["sign", "indication"]
+        }
+      ]
+    },
+    {
+      "id": "en_medicine",
+      "headword": "medicine",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Medical",
+      "inflections": "Plural: medicines • Adj: medical",
+      "related_words": "doctor, cure, pharmacy, gamot",
+      "searchable_forms": "medicines, medical",
+      "pronunciation": {
+        "ipa": "/ˈmɛdɪsən/",
+        "syllabication": "med·i·cine",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A drug or preparation used to treat or prevent disease.",
+          "primary_translation": "Gamot",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Take your medicine after meals as prescribed.",
+              "translated": "Uminom ng gamot pagkatapos kumain ayon sa reseta."
+            }
+          ],
+          "synonyms": ["remedy", "medication"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "The science and practice of diagnosing, treating, and preventing illness.",
+          "primary_translation": "Medisina",
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "She plans to study medicine after college.",
+              "translated": "Balak niyang mag-aral ng medisina pagkatapos ng kolehiyo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_health",
+      "headword": "health",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "Adj: healthy",
+      "related_words": "wellness, medicine, kalusugan",
+      "searchable_forms": "healthy",
+      "pronunciation": {
+        "ipa": "/hɛlθ/",
+        "syllabication": "health",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The state of being free from illness or injury; overall physical and mental well-being.",
+          "primary_translation": "Kalusugan",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Mental health is just as important as physical strength.",
+              "translated": "Kasinghalaga ng pisikal na lakas ang kalusugang pangkaisipan."
+            }
+          ],
+          "synonyms": ["well-being", "fitness"],
+          "antonyms": ["illness", "sickness"]
+        }
+      ]
+    },
+    {
+      "id": "tl_agham",
+      "headword": "agham",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Academic",
+      "inflections": "siyentipiko (scientific); makaagham (scientific)",
+      "related_words": "pananaliksik, makaagham, teknolohiya",
+      "searchable_forms": "makaagham, siyensiya",
+      "pronunciation": {
+        "ipa": "/ʔaɡˈham/",
+        "syllabication": "ag·ham",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Sistematikong pag-aaral sa estruktura at gawi ng pisikal at likas na mundo sa pamamagitan ng pagmamasid at eksperimento.",
+          "primary_translation": "Science",
+          "alternative_translations": ["Siyensiya"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Pinauunlad ng agham at teknolohiya ang medisina.",
+              "translated": "Science and technology advance medicine."
+            }
+          ],
+          "synonyms": ["siyensiya"]
+        }
+      ]
+    },
+    {
+      "id": "tl_kalusugan",
+      "headword": "kalusugan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "Root: lusog • malusog (healthy)",
+      "related_words": "malusog, gamot, ospital",
+      "searchable_forms": "malusog, lusog",
+      "pronunciation": {
+        "ipa": "/ka.lʊˈsu.ɡan/",
+        "syllabication": "ka·lu·su·gan",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Mabuting kalagayan ng katawan at pag-iisip na malaya sa karamdaman.",
+          "primary_translation": "Health",
+          "alternative_translations": ["Wellness"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Ingatan ang ating kalusugan sa pamamagitan ng wastong nutrisyon.",
+              "translated": "Protect our health through proper nutrition."
+            }
+          ],
+          "antonyms": ["sakit", "karamdaman"]
+        }
+      ]
+    },
+    {
+      "id": "tl_gamot",
+      "headword": "gamot",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Standard",
+      "inflections": "gamutin (to treat/cure), ginagamot, manggagamot (physician/doctor)",
+      "related_words": "lunas, doktor, parmasya, manggagamot",
+      "searchable_forms": "gamutin, ginagamot, manggagamot, paggamot",
+      "pronunciation": {
+        "ipa": "/ɡaˈmot/",
+        "syllabication": "ga·mot",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Kemikal o halamang sangkap na iniinom o ipinapahid upang gumaling ang sakit.",
+          "primary_translation": "Medicine / medication",
+          "alternative_translations": ["Drug", "Remedy"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Bumili kami ng gamot sa parmasya.",
+              "translated": "We bought medicine at the pharmacy."
+            }
+          ],
+          "synonyms": ["lunas", "medisina"]
+        }
+      ]
+    },
+    {
+      "id": "tl_lunas",
+      "headword": "lunas",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Formal",
+      "inflections": "malunasan (to be cured/solved), paglunas",
+      "related_words": "gamot, solusyon, kagalingan",
+      "searchable_forms": "malunasan, nalunasan, paglunas",
+      "pronunciation": {
+        "ipa": "/ˈlu.nas/",
+        "syllabication": "lu·nas",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Bagay o paraan na nagpapagaling sa karamdaman o lumulutas sa suliranin.",
+          "primary_translation": "Cure / remedy / solution",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "May lunas ang karamihang sakit kapag naagapan.",
+              "translated": "Most illnesses have a cure when caught early."
+            }
+          ],
+          "synonyms": ["gamot", "solusyon"]
+        }
+      ]
+    },
+    {
+      "id": "tl_sintomas",
+      "headword": "sintomas",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Medical",
+      "inflections": "mga sintomas (symptoms)",
+      "related_words": "kalusugan, lagnat, ubo, doktor",
+      "searchable_forms": "mga sintomas",
+      "pronunciation": {
+        "ipa": "/sɪnˈto.mas/",
+        "syllabication": "sin·to·mas",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Palatandaang nararamdaman ng katawan na nagpapahiwatig ng pagkakaroon ng sakit.",
+          "primary_translation": "Symptom",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Magpakonsulta sa doktor kung nagpapatuloy ang mga sintomas.",
+              "translated": "Consult a doctor if the symptoms continue."
+            }
+          ],
+          "synonyms": ["palatandaan", "senyales"]
+        }
+      ]
+    }
+  ]
+}

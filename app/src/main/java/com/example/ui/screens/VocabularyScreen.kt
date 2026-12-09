@@ -58,9 +58,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.FilterChip
 import com.example.data.database.entities.DictionaryEntryWithDetails
 import com.example.data.database.entities.FavoriteWordEntity
 import com.example.data.database.entities.VocabularyProgressEntity
+import com.example.domain.vocabulary.VocabularyStudyEngine
 import com.example.ui.components.EditorialEmptyState
 import com.example.ui.theme.LocalLinguaSemanticColors
 
@@ -88,6 +94,9 @@ fun VocabularyScreen(
     val progressMap = remember(progressList) { progressList.associateBy { it.entryId } }
 
     val masteredCount = progressList.count { it.masteryLevel >= 3 }
+    val dueCount = remember(progressList) {
+        progressList.count { VocabularyStudyEngine.isDueForReview(it) }
+    }
     val reviewEntries = remember(allEntries, progressList) {
         val reviewIds = progressList.filter { it.needsReview || it.incorrectCount > it.correctCount }
             .map { it.entryId }.toSet()
@@ -97,7 +106,8 @@ fun VocabularyScreen(
     val flashcardDeck = remember(dailyVocabulary, favorites, allEntries) {
         val favIds = favorites.map { it.entryId }.toSet()
         val prioritized = allEntries.filter { it.entry.isDailyVocab || it.entry.id in favIds }
-        if (prioritized.isNotEmpty()) prioritized else allEntries.take(15)
+        val base = if (prioritized.isNotEmpty()) prioritized else allEntries.take(20)
+        VocabularyStudyEngine.prioritizeDeckBySpacedRepetition(base, progressMap)
     }
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -135,7 +145,7 @@ fun VocabularyScreen(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Offline study • ${allEntries.size} words • $masteredCount mastered • ${reviewEntries.size} to review",
+                            text = "Offline study • ${allEntries.size} words • $masteredCount mastered • $dueCount due now",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -335,6 +345,7 @@ private fun VocabEntryRowCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FlashcardsTab(
     deck: List<DictionaryEntryWithDetails>,
@@ -354,28 +365,41 @@ private fun FlashcardsTab(
 
     var index by remember(deck.size) { mutableIntStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
+    var reverseCardFace by remember { mutableStateOf(false) }
     val cardEntry = deck[index % deck.size]
     val primaryDef = cardEntry.definitions.sortedBy { it.senseNumber }.firstOrNull()
     val example = cardEntry.examples.firstOrNull()
-    val mastery = progressMap[cardEntry.entry.id]?.masteryLevel ?: 0
+    val progress = progressMap[cardEntry.entry.id]
+    val mastery = progress?.masteryLevel ?: 0
+    val isDue = VocabularyStudyEngine.isDueForReview(progress)
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
                 text = "Card ${(index % deck.size) + 1} of ${deck.size}",
                 style = MaterialTheme.typography.labelLarge
             )
+            AssistChip(
+                onClick = {
+                    reverseCardFace = !reverseCardFace
+                    isFlipped = false
+                },
+                leadingIcon = { Icon(Icons.Filled.SwapHoriz, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                label = { Text(if (reverseCardFace) "Meaning → Word" else "Word → Meaning") },
+                modifier = Modifier.testTag("flashcard_direction_toggle")
+            )
             Text(
-                text = "Mastery $mastery/5",
+                text = if (isDue) "Due • M$mastery/5" else "M$mastery/5 • ${progress?.intervalDays ?: 1}d",
                 style = MaterialTheme.typography.labelLarge,
                 color = semantic.accentGold
             )
@@ -404,7 +428,8 @@ private fun FlashcardsTab(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    if (!isFlipped) {
+                    val showMeaningFace = (reverseCardFace && !isFlipped) || (!reverseCardFace && isFlipped)
+                    if (!showMeaningFace) {
                         Text(
                             text = if (cardEntry.entry.language == "en") "ENGLISH" else "FILIPINO / TAGALOG",
                             style = MaterialTheme.typography.labelSmall,
@@ -434,7 +459,10 @@ private fun FlashcardsTab(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.Flip, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Tap card to reveal translation", style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                if (!isFlipped) "Tap card to reveal" else "Word: ${cardEntry.entry.headword}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
                         }
                     } else {
                         Text(
@@ -449,7 +477,7 @@ private fun FlashcardsTab(
                             style = MaterialTheme.typography.bodyLarge,
                             textAlign = TextAlign.Center
                         )
-                        if (example != null) {
+                        if (isFlipped && example != null) {
                             Spacer(Modifier.height(14.dp))
                             Surface(
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
@@ -463,6 +491,13 @@ private fun FlashcardsTab(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
+                            }
+                        } else if (!isFlipped) {
+                            Spacer(Modifier.height(12.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Filled.Flip, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Tap card to reveal word", style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }
@@ -506,6 +541,14 @@ private fun FlashcardsTab(
     }
 }
 
+private enum class QuizSubMode(val label: String) {
+    MULTIPLE_CHOICE("Multiple Choice"),
+    FILL_BLANK("Fill in Blank"),
+    MEANING_CONTEXT("Meaning Context"),
+    SPELLING("Spelling")
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuizModeTab(
     entries: List<DictionaryEntryWithDetails>,
@@ -517,11 +560,12 @@ private fun QuizModeTab(
         EditorialEmptyState(
             icon = Icons.Filled.Quiz,
             title = "Need More Words for Quiz",
-            subtitle = "At least 4 dictionary entries are required to generate multiple-choice questions."
+            subtitle = "At least 4 dictionary entries are required to generate practice questions."
         )
         return
     }
 
+    var subMode by remember { mutableStateOf(QuizSubMode.MULTIPLE_CHOICE) }
     var questionSeed by remember { mutableIntStateOf(0) }
     var selectedAnswer by remember(questionSeed) { mutableStateOf<String?>(null) }
     var score by remember { mutableIntStateOf(0) }
@@ -536,9 +580,10 @@ private fun QuizModeTab(
     val options = remember(targetEntry, entries, questionSeed) {
         val distractors = entries
             .filter { it.entry.id != targetEntry.entry.id && it.entry.language == targetEntry.entry.language }
-            .mapNotNull { it.definitions.firstOrNull()?.primaryTranslation }
+            .mapNotNull { it.definitions.sortedBy { d -> d.senseNumber }.firstOrNull()?.primaryTranslation }
             .filter { it.isNotBlank() && it != correctTranslation }
             .distinct()
+            .shuffled(java.util.Random(questionSeed.toLong() + 31L))
             .take(3)
         (distractors + correctTranslation).shuffled(java.util.Random(questionSeed.toLong()))
     }
@@ -548,7 +593,7 @@ private fun QuizModeTab(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -556,7 +601,7 @@ private fun QuizModeTab(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Offline Vocabulary Quiz",
+                text = "Offline Study Modes",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -570,92 +615,143 @@ private fun QuizModeTab(
             }
         }
 
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = MaterialTheme.shapes.large,
-            border = BorderStroke(1.dp, semantic.divider),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(18.dp)) {
-                Text(
-                    text = if (targetEntry.entry.language == "en")
-                        "Select the primary Tagalog meaning for:"
-                    else
-                        "Piliin ang pangunahing kahulugan sa Ingles para sa:",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuizSubMode.entries.forEach { mode ->
+                FilterChip(
+                    selected = subMode == mode,
+                    onClick = { subMode = mode },
+                    label = { Text(mode.label) },
+                    modifier = Modifier.testTag("quiz_mode_${mode.name.lowercase()}")
                 )
-                Spacer(Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+            }
+        }
+
+        when (subMode) {
+            QuizSubMode.MULTIPLE_CHOICE -> {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = MaterialTheme.shapes.large,
+                    border = BorderStroke(1.dp, semantic.divider),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(
-                        text = targetEntry.entry.headword,
-                        style = MaterialTheme.typography.displaySmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    IconButton(
-                        onClick = { onSpeak(targetEntry.entry.headword, targetEntry.entry.language) },
-                        modifier = Modifier.size(48.dp)
+                    Column(modifier = Modifier.padding(18.dp)) {
+                        Text(
+                            text = if (targetEntry.entry.language == "en")
+                                "Select the primary Tagalog meaning for:"
+                            else
+                                "Piliin ang pangunahing kahulugan sa Ingles para sa:",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = targetEntry.entry.headword,
+                                style = MaterialTheme.typography.displaySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            IconButton(
+                                onClick = { onSpeak(targetEntry.entry.headword, targetEntry.entry.language) },
+                                modifier = Modifier.size(48.dp)
+                            ) {
+                                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Speak prompt word")
+                            }
+                        }
+                    }
+                }
+
+                options.forEachIndexed { idx, option ->
+                    val isAnswered = selectedAnswer != null
+                    val isCorrectOption = option == correctTranslation
+                    val isChosen = selectedAnswer == option
+                    val containerColor = when {
+                        !isAnswered -> MaterialTheme.colorScheme.surface
+                        isCorrectOption -> semantic.verifiedContainer
+                        isChosen && !isCorrectOption -> MaterialTheme.colorScheme.errorContainer
+                        else -> MaterialTheme.colorScheme.surface
+                    }
+
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(enabled = !isAnswered) {
+                                selectedAnswer = option
+                                attempted++
+                                val ok = option == correctTranslation
+                                if (ok) score++
+                                onRecordAnswer(targetEntry.entry.id, ok)
+                            }
+                            .testTag("quiz_option_$idx"),
+                        colors = CardDefaults.cardColors(containerColor = containerColor),
+                        shape = MaterialTheme.shapes.medium,
+                        border = BorderStroke(1.dp, semantic.divider)
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Speak prompt word")
+                        Text(
+                            text = option,
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.padding(16.dp)
+                        )
+                    }
+                }
+
+                if (selectedAnswer != null) {
+                    val isCorrect = selectedAnswer == correctTranslation
+                    Text(
+                        text = if (isCorrect) "Correct! Added to your spaced repetition progress."
+                        else "Incorrect — '$correctTranslation' is the primary meaning. Added to Review Mistakes.",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = if (isCorrect) semantic.verifiedText else MaterialTheme.colorScheme.error
+                    )
+                    Button(
+                        onClick = { questionSeed++ },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("quiz_next_button")
+                    ) {
+                        Text("Next Question")
                     }
                 }
             }
-        }
 
-        options.forEachIndexed { idx, option ->
-            val isAnswered = selectedAnswer != null
-            val isCorrectOption = option == correctTranslation
-            val isChosen = selectedAnswer == option
-            val containerColor = when {
-                !isAnswered -> MaterialTheme.colorScheme.surface
-                isCorrectOption -> semantic.verifiedContainer
-                isChosen && !isCorrectOption -> MaterialTheme.colorScheme.errorContainer
-                else -> MaterialTheme.colorScheme.surface
-            }
-
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(enabled = !isAnswered) {
-                        selectedAnswer = option
+            QuizSubMode.FILL_BLANK -> {
+                FillInBlankPracticeSection(
+                    entries = entries,
+                    onRecordAnswer = onRecordAnswer,
+                    onSpeak = onSpeak,
+                    onScoreUpdate = { ok ->
                         attempted++
-                        val ok = option == correctTranslation
                         if (ok) score++
-                        onRecordAnswer(targetEntry.entry.id, ok)
                     }
-                    .testTag("quiz_option_$idx"),
-                colors = CardDefaults.cardColors(containerColor = containerColor),
-                shape = MaterialTheme.shapes.medium,
-                border = BorderStroke(1.dp, semantic.divider)
-            ) {
-                Text(
-                    text = option,
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(16.dp)
                 )
             }
-        }
 
-        if (selectedAnswer != null) {
-            val isCorrect = selectedAnswer == correctTranslation
-            Text(
-                text = if (isCorrect) "Correct! Added to your mastery progress."
-                else "Incorrect — '$correctTranslation' is the primary meaning. Added to Review Mistakes.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                color = if (isCorrect) semantic.verifiedText else MaterialTheme.colorScheme.error
-            )
-            Button(
-                onClick = { questionSeed++ },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("quiz_next_button")
-            ) {
-                Text("Next Question")
+            QuizSubMode.MEANING_CONTEXT -> {
+                MeaningRecognitionSection(
+                    entries = entries,
+                    onRecordAnswer = onRecordAnswer,
+                    onSpeak = onSpeak,
+                    onScoreUpdate = { ok ->
+                        attempted++
+                        if (ok) score++
+                    }
+                )
+            }
+
+            QuizSubMode.SPELLING -> {
+                SpellingPracticeSection(
+                    entries = entries,
+                    onRecordAnswer = onRecordAnswer,
+                    onSpeak = onSpeak,
+                    onScoreUpdate = { ok ->
+                        attempted++
+                        if (ok) score++
+                    }
+                )
             }
         }
     }

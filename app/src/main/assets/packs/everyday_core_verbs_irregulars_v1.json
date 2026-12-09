@@ -1,0 +1,937 @@
+{
+  "pack_id": "kwf_everyday_core_verbs_irregulars_v1",
+  "name": "Everyday Core Verbs & Irregular Forms Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) Verb Aspect Reference & Core English Verbs",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_go",
+      "headword": "go",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "goes, went, gone, going",
+      "related_words": "punta, alis, lakad",
+      "searchable_forms": "goes, went, gone, going",
+      "pronunciation": { "ipa": "/ɡoʊ/", "syllabication": "go", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To move or travel from one place to another.",
+          "primary_translation": "Pumunta",
+          "alternative_translations": ["Umalis", "Magtungo"],
+          "register": "Standard",
+          "examples": [
+            { "source": "We went to the library after lunch.", "translated": "Pumunta kami sa aklatan pagkatapos ng tanghalian." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_come",
+      "headword": "come",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "comes, came, come, coming",
+      "related_words": "punta, dating, halika",
+      "searchable_forms": "comes, came, come, coming",
+      "pronunciation": { "ipa": "/kʌm/", "syllabication": "come", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To move toward the speaker or arrive at a specified place.",
+          "primary_translation": "Pumarito / Dumating",
+          "alternative_translations": ["Pumunta rito", "Halika (come here)"],
+          "register": "Standard",
+          "examples": [
+            { "source": "She came early to help set up the room.", "translated": "Maaga siyang dumating upang tumulong sa pag-aayos ng silid." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_see",
+      "headword": "see",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "sees, saw, seen, seeing",
+      "related_words": "kita, tingin, unawa",
+      "searchable_forms": "sees, saw, seen, seeing",
+      "pronunciation": { "ipa": "/siː/", "syllabication": "see", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To perceive with the eyes.",
+          "primary_translation": "Makita",
+          "alternative_translations": ["Tumingin", "Panoorin"],
+          "register": "Standard",
+          "examples": [
+            { "source": "I saw a bright rainbow after the rain.", "translated": "Nakita ko ang matingkad na bahaghari pagkatapos ng ulan." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To understand or grasp an idea.",
+          "primary_translation": "Maunawaan / Makita",
+          "register": "Standard",
+          "examples": [
+            { "source": "Now I see what you mean.", "translated": "Ngayon ay nauunawaan ko na ang ibig mong sabihin." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_make",
+      "headword": "make",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "makes, made, making",
+      "related_words": "gawa, likha, luto",
+      "searchable_forms": "makes, made, making",
+      "pronunciation": { "ipa": "/meɪk/", "syllabication": "make", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To form, build, or create something.",
+          "primary_translation": "Gumawa / Gawin",
+          "alternative_translations": ["Lumikha", "Maghanda"],
+          "register": "Standard",
+          "examples": [
+            { "source": "She made a warm cup of ginger tea.", "translated": "Gumawa siya ng mainit na salabat." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_know",
+      "headword": "know",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "knows, knew, known, knowing",
+      "related_words": "alam, kilala",
+      "searchable_forms": "knows, knew, known, knowing",
+      "pronunciation": { "ipa": "/noʊ/", "syllabication": "know", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To possess information or be aware of a fact.",
+          "primary_translation": "Alam / Malaman",
+          "context_usage": "Use 'alam' for facts ('Alam ko ang sagot'); use 'kilala' for knowing people or places ('Kilala ko siya').",
+          "register": "Standard",
+          "examples": [
+            { "source": "Do you know the correct answer?", "translated": "Alam mo ba ang tamang sagot?" }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To be acquainted or familiar with a person or place.",
+          "primary_translation": "Kilala / Makilala",
+          "register": "Standard",
+          "examples": [
+            { "source": "I know the neighborhood well.", "translated": "Kilala kong mabuti ang pamayanang iyon." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_think",
+      "headword": "think",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "thinks, thought, thinking",
+      "related_words": "isip, akala, palagay",
+      "searchable_forms": "thinks, thought, thinking",
+      "pronunciation": { "ipa": "/θɪŋk/", "syllabication": "think", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To direct one's mind toward reasoning or reflecting.",
+          "primary_translation": "Mag-isip",
+          "alternative_translations": ["Isipin", "Akalain"],
+          "register": "Standard",
+          "examples": [
+            { "source": "Think carefully before signing the contract.", "translated": "Mag-isip nang mabuti bago pumirma sa kontrata." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_say",
+      "headword": "say",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "says, said, saying",
+      "related_words": "sabi, wika, bigkas",
+      "searchable_forms": "says, said, saying",
+      "pronunciation": { "ipa": "/seɪ/", "syllabication": "say", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To utter words so as to convey information or a feeling.",
+          "primary_translation": "Sabihin / Magsabi",
+          "register": "Standard",
+          "examples": [
+            { "source": "She said the train arrives at seven.", "translated": "Sinabi niyang darating ang tren nang ikapito." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_tell",
+      "headword": "tell",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "tells, told, telling",
+      "related_words": "sabi, kuwento, pabatid",
+      "searchable_forms": "tells, told, telling",
+      "pronunciation": { "ipa": "/tɛl/", "syllabication": "tell", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To communicate information, a story, or an instruction to someone.",
+          "primary_translation": "Ikuwento / Sabihin sa",
+          "alternative_translations": ["Ipagbigay-alam"],
+          "register": "Standard",
+          "examples": [
+            { "source": "Please tell me what happened.", "translated": "Pakikuwento sa akin ang nangyari." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_run",
+      "headword": "run",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "runs, ran, running",
+      "related_words": "takbo, pamamahala, daloy",
+      "searchable_forms": "runs, ran, running",
+      "pronunciation": { "ipa": "/ɹʌn/", "syllabication": "run", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To move swiftly on foot faster than walking.",
+          "primary_translation": "Tumakbo",
+          "register": "Standard",
+          "examples": [
+            { "source": "The athletes run around the track every morning.", "translated": "Tumatakbo ang mga atleta sa paligid ng pista tuwing umaga." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To manage, operate, or direct an organization or program.",
+          "primary_translation": "Mamahala / Patakbuhin",
+          "context_usage": "Used for businesses, campaigns, and software processes.",
+          "register": "Standard",
+          "examples": [
+            { "source": "She runs a small community bakery.", "translated": "Siya ang nagpapatakbo ng isang maliit na panaderya sa pamayanan." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To seek public office as a candidate.",
+          "primary_translation": "Kumandidato",
+          "register": "Formal",
+          "examples": [
+            { "source": "He decided to run for city councilor.", "translated": "Nagpasya siyang kumandidato bilang konsehal ng lungsod." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_find",
+      "headword": "find",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "finds, found, finding",
+      "related_words": "hanap, tuklas, kita",
+      "searchable_forms": "finds, found, finding",
+      "pronunciation": { "ipa": "/faɪnd/", "syllabication": "find", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To discover or locate something lost or sought.",
+          "primary_translation": "Matagpuan / Makita",
+          "alternative_translations": ["Mahanap"],
+          "register": "Standard",
+          "examples": [
+            { "source": "I finally found my missing keys.", "translated": "Sa wakas ay nahanap ko na ang nawawala kong susi." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_keep",
+      "headword": "keep",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "keeps, kept, keeping",
+      "related_words": "tago, panatilihin, tupad",
+      "searchable_forms": "keeps, kept, keeping",
+      "pronunciation": { "ipa": "/kiːp/", "syllabication": "keep", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To retain possession of or store safely.",
+          "primary_translation": "Itago / Panatilihin",
+          "register": "Standard",
+          "examples": [
+            { "source": "Keep your receipt for warranty service.", "translated": "Itago ang iyong resibo para sa serbisyo ng garantiya." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To fulfill or remain faithful to a promise or schedule.",
+          "primary_translation": "Tuparin",
+          "register": "Standard",
+          "examples": [
+            { "source": "Always keep your promises.", "translated": "Laging tuparin ang iyong mga pangako." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_bring",
+      "headword": "bring",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "brings, brought, bringing",
+      "related_words": "dala, magdala",
+      "searchable_forms": "brings, brought, bringing",
+      "pronunciation": { "ipa": "/bɹɪŋ/", "syllabication": "bring", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To carry or take something/someone to the speaker's or destination's location.",
+          "primary_translation": "Magdala / Dalhin",
+          "register": "Standard",
+          "examples": [
+            { "source": "Please bring an umbrella in case it rains.", "translated": "Magdala ka ng payong kung sakaling umulan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_buy",
+      "headword": "buy",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "buys, bought, buying",
+      "related_words": "bili, bumili",
+      "searchable_forms": "buys, bought, buying",
+      "pronunciation": { "ipa": "/baɪ/", "syllabication": "buy", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To obtain something in exchange for money.",
+          "primary_translation": "Bumili / Bilhin",
+          "register": "Standard",
+          "examples": [
+            { "source": "She bought fresh mangoes at the market.", "translated": "Bumili siya ng sariwang mangga sa palengke." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_hear",
+      "headword": "hear",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "hears, heard, hearing",
+      "related_words": "dinig, kinig",
+      "searchable_forms": "hears, heard, hearing",
+      "pronunciation": { "ipa": "/hɪɹ/", "syllabication": "hear", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To perceive sound with the ear.",
+          "primary_translation": "Marinig / Makarinig",
+          "register": "Standard",
+          "examples": [
+            { "source": "Did you hear the bell ring?", "translated": "Narinig mo ba ang pagtunog ng kampana?" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_feel",
+      "headword": "feel",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "feels, felt, feeling",
+      "related_words": "damdam, pakiramdam",
+      "searchable_forms": "feels, felt, feeling",
+      "pronunciation": { "ipa": "/fiːl/", "syllabication": "feel", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To experience an emotion, physical sensation, or touch.",
+          "primary_translation": "Makaramdam / Maramdaman",
+          "register": "Standard",
+          "examples": [
+            { "source": "I feel grateful for your help.", "translated": "Nakadarama ako ng pasasalamat sa tulong mo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_leave",
+      "headword": "leave",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "leaves, left, leaving",
+      "related_words": "alis, iwan, bakasyon",
+      "searchable_forms": "leaves, left, leaving",
+      "pronunciation": { "ipa": "/liːv/", "syllabication": "leave", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To go away from a place (intransitive).",
+          "primary_translation": "Umalis",
+          "register": "Standard",
+          "examples": [
+            { "source": "The bus leaves at six in the morning.", "translated": "Aalis ang bus nang alas-sais ng umaga." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To allow something or someone to remain behind (transitive).",
+          "primary_translation": "Iwan / Iwanan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Don't leave your bag unattended.", "translated": "Huwag iwanang walang bantay ang iyong bag." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_stand",
+      "headword": "stand",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "stands, stood, standing",
+      "related_words": "tayo, tindig, paninindigan",
+      "searchable_forms": "stands, stood, standing",
+      "pronunciation": { "ipa": "/stænd/", "syllabication": "stand", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To be in an upright position supported by one's feet.",
+          "primary_translation": "Tumayo / Tumindig",
+          "register": "Standard",
+          "examples": [
+            { "source": "Please stand when your name is called.", "translated": "Mangyaring tumayo kapag tinawag ang inyong pangalan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_punta",
+      "headword": "punta",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa (Verb Root)",
+      "register": "Standard",
+      "inflections": "pumunta, pumupunta, pupunta (Actor); puntahan (Direction)",
+      "related_words": "tungo, lakad, alis",
+      "searchable_forms": "pumunta, pumupunta, pupunta, puntahan, pinuntahan",
+      "pronunciation": { "syllabication": "pun·ta", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Paglipat o pagtungo patungo sa isang tiyak na pook.",
+          "primary_translation": "Go / head to",
+          "register": "Standard",
+          "examples": [
+            { "source": "Pupunta kami sa Baguio sa susunod na buwan.", "translated": "We will go to Baguio next month." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_dating",
+      "headword": "dating",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "dumating, dumarating, darating (arrive) • pagdating (arrival)",
+      "related_words": "pagdating, datnan, dati",
+      "searchable_forms": "dumating, dumarating, darating, pagdating, dinatnan",
+      "pronunciation": { "syllabication": "da·ting (arrive) / da·ting (former poise)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagsapit sa lugar na pinaroroonan.",
+          "primary_translation": "Arrive / reach",
+          "register": "Standard",
+          "examples": [
+            { "source": "Darating ang bisita bago magtanghali.", "translated": "The visitor will arrive before noon." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan",
+          "definition": "Kaanyuan, impresyon, o ugali ng isang tao ('may dating').",
+          "primary_translation": "Presence / impression / charm",
+          "register": "Conversational",
+          "examples": [
+            { "source": "Malakas ang dating ng kaniyang talumpati.", "translated": "Her speech had strong presence and impact." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_alam",
+      "headword": "alam",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Pseudo-verb / Noun)",
+      "register": "Standard",
+      "inflections": "malaman, nalalaman, malalaman, kaalaman (knowledge)",
+      "related_words": "kaalaman, unawa, batid",
+      "searchable_forms": "malaman, nalaman, nalalaman, malalaman, kaalaman",
+      "pronunciation": { "syllabication": "a·lam", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagkakaroon ng kabatiran o impormasyon tungkol sa isang bagay.",
+          "primary_translation": "Know (a fact or skill)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Alam nila ang tamang daan papunta sa museo.", "translated": "They know the right way to the museum." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sabi",
+      "headword": "sabi",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "magsabi, nagsabi, nagsasabi; sabihin, sinabi, sasabihin",
+      "related_words": "salita, wika, pahayag",
+      "searchable_forms": "sinabi, sabihin, nagsabi, magsabi, nagsasabi, sasabihin",
+      "pronunciation": { "syllabication": "sa·bi", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagpapahayag ng saloobin o impormasyon sa pamamagitan ng pananalita.",
+          "primary_translation": "Say / tell / state",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sinabi ng doktor na magpahinga siya nang sapat.", "translated": "The doctor said he should get enough rest." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_hanap",
+      "headword": "hanap",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "maghanap, naghanap, naghahanap; hanapin, hinahanap",
+      "related_words": "hanapbuhay, saliksik, kita",
+      "searchable_forms": "naghanap, naghahanap, maghanap, hanapin, hinanap, hinahanap",
+      "pronunciation": { "syllabication": "ha·nap", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagsisikap na matagpuan ang nawawala o ninanais.",
+          "primary_translation": "Search / look for",
+          "register": "Standard",
+          "examples": [
+            { "source": "Naghahanap ako ng tahimik na lugar para mag-aral.", "translated": "I am looking for a quiet place to study." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_dala",
+      "headword": "dala",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "magdala, nagdala, nagdadala; dalhin, dinala, dadalhin",
+      "related_words": "bitbit, hatid, padala",
+      "searchable_forms": "magdala, nagdala, nagdadala, dalhin, dinala, dadalhin",
+      "pronunciation": { "syllabication": "da·la", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagbitbit o paghatid ng bagay o tao mula sa isang pook.",
+          "primary_translation": "Bring / carry",
+          "register": "Standard",
+          "examples": [
+            { "source": "Dinala niya ang mga dokumento sa opisina.", "translated": "He brought the documents to the office." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_balik",
+      "headword": "balik",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root)",
+      "register": "Standard",
+      "inflections": "bumalik, bumabalik, babalik; ibalik, binalik, ibabalik",
+      "related_words": "uwi, pagbabalik",
+      "searchable_forms": "bumalik, bumabalik, babalik, ibalik, ibinalik, ibabalik",
+      "pronunciation": { "syllabication": "ba·lik", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagpunta muli sa pinanggalingan o pagsasauli ng hiniram.",
+          "primary_translation": "Return / come back / give back",
+          "register": "Standard",
+          "examples": [
+            { "source": "Babalik kami sa bayan pagkatapos ng Pasko.", "translated": "We will return to town after Christmas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tingin",
+      "headword": "tingin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "tumingin, tumitingin, titingin; tingnan, tiningnan",
+      "related_words": "tanaw, sulyap, pananaw",
+      "searchable_forms": "tumingin, tumitingin, titingin, tingnan, tiningnan",
+      "pronunciation": { "syllabication": "ti·ngin", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagtuon ng paningin sa isang tao o bagay.",
+          "primary_translation": "Look / gaze at",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tumingin siya sa bintana upang tingnan ang ulan.", "translated": "She looked out the window to check the rain." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pananaw o palagay tungkol sa isang usapin ('sa tingin ko').",
+          "primary_translation": "Opinion / view / impression",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sa tingin ko, tama ang iyong pagsusuri.", "translated": "In my opinion, your analysis is right." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_hintay",
+      "headword": "hintay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa (Verb Root)",
+      "register": "Standard",
+      "inflections": "maghintay, naghintay, naghihintay; hintayin, hinintay",
+      "related_words": "antay, tiyaga",
+      "searchable_forms": "maghintay, naghintay, naghihintay, maghihintay, hintayin, hinihintay",
+      "pronunciation": { "syllabication": "hin·tay", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagtigil o pananatili hanggang sa pagdating o pagkatupad ng isang bagay.",
+          "primary_translation": "Wait / await",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maghintay ka lamang sa labas ng estasyon.", "translated": "Just wait outside the station." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pasok",
+      "headword": "pasok",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "pumasok, pumapasok, papasok; ipasok",
+      "related_words": "pinto, klase, trabaho",
+      "searchable_forms": "pumasok, pumapasok, papasok, ipasok, pinasok",
+      "pronunciation": { "syllabication": "pa·sok", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagtungo sa loob ng silid, gusali, paaralan, o opisina.",
+          "primary_translation": "Enter / attend (school or work)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Pumasok na sa silid ang mga mag-aaral.", "translated": "The students have already entered the room." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_labas",
+      "headword": "labas",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "lumabas, lumalabas, lalabas; ilabas",
+      "related_words": "loob, pasok, palabas",
+      "searchable_forms": "lumabas, lumalabas, lalabas, ilabas, nilabas",
+      "pronunciation": { "syllabication": "la·bas", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pag-alis mula sa loob patungo sa labas.",
+          "primary_translation": "Go outside / exit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Lumabas kami upang magpahangin sa parke.", "translated": "We went outside to get fresh air in the park." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ang panlabas na bahagi o espasyo.",
+          "primary_translation": "Outside / exterior",
+          "register": "Standard",
+          "examples": [
+            { "source": "Naghihintay ang sasakyan sa labas ng gusali.", "translated": "The vehicle is waiting outside the building." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sakay",
+      "headword": "sakay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "sumakay, sumasakay, sasakay; pasahero (passenger)",
+      "related_words": "sasakyan, pasahero, biyahe",
+      "searchable_forms": "sumakay, sumasakay, sasakay, nakasakay",
+      "pronunciation": { "syllabication": "sa·kay", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagpasok o pag-upo sa sasakyan upang maglakbay.",
+          "primary_translation": "Ride / board (a vehicle)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sumakay kami ng dyip patungong unibersidad.", "translated": "We rode a jeepney to the university." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_baba",
+      "headword": "baba",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "bumaba, bumababa, bababa; ibaba",
+      "related_words": "akyat, itaas, baba (chin)",
+      "searchable_forms": "bumaba, bumababa, bababa, ibaba, binaba",
+      "pronunciation": { "syllabication": "ba·ba (down) / ba·baʔ (chin)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagtungo mula sa mataas tungo sa mababang dako o paglabas sa sasakyan.",
+          "primary_translation": "Go down / get off (a vehicle)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bumaba kami sa tapat ng munisipyo.", "translated": "We got off in front of the town hall." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan",
+          "definition": "Bahagi ng mukha sa ilalim ng ibabang labi ('chin').",
+          "primary_translation": "Chin",
+          "context_usage": "Pronounced with a final glottal stop /baˈbaʔ/.",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nasugatan ang kaniyang baba nang madapa siya.", "translated": "His chin was scratched when he tripped." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tawag",
+      "headword": "tawag",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "tumawag, tumatawag, tatawag; tawagan, tinawagan",
+      "related_words": "telepono, pangalan, sigaw",
+      "searchable_forms": "tumawag, tumatawag, tatawag, tawagan, tinawagan, tawagin",
+      "pronunciation": { "syllabication": "ta·wag", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagbanggit sa pangalan ng iba upang lumapit o pagtawag sa telepono.",
+          "primary_translation": "Call / telephone",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tinawagan niya ang kaniyang ina pagdating sa paliparan.", "translated": "She called her mother upon arriving at the airport." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tawa",
+      "headword": "tawa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "tumawa, tumatawa, tatawa; tawanan",
+      "related_words": "ngiti, saya, halakhak",
+      "searchable_forms": "tumawa, tumatawa, tatawa, tawanan",
+      "pronunciation": { "syllabication": "ta·wa", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagpapakita ng galak sa pamamagitan ng tunog at pagngiti.",
+          "primary_translation": "Laugh",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sabay-sabay kaming tumawa sa kuwento ng lolo.", "translated": "We all laughed together at grandfather's story." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_iyak",
+      "headword": "iyak",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "umiyak, umiiyak, iiyak; iyakan",
+      "related_words": "luha, lungkot, tangis",
+      "searchable_forms": "umiyak, umiiyak, iiyak, pag-iyak",
+      "pronunciation": { "syllabication": "i·yak", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagpatak ng luha dahil sa lungkot, sakit, o matinding damdamin.",
+          "primary_translation": "Cry / weep",
+          "register": "Standard",
+          "examples": [
+            { "source": "Umiyak ang sanggol nang magutom.", "translated": "The baby cried when it got hungry." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tigil",
+      "headword": "tigil",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb Root / Noun)",
+      "register": "Standard",
+      "inflections": "tumigil, tumitigil, titigil; itigil, itinigil",
+      "related_words": "hinto, pahinga, tuloy",
+      "searchable_forms": "tumigil, tumitigil, titigil, itigil, itinigil",
+      "pronunciation": { "syllabication": "ti·gil", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa",
+          "definition": "Paghinto ng pagkilos, galaw, o gawain.",
+          "primary_translation": "Stop / cease / pause",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tumigil ang ulan bago sumikat ang araw.", "translated": "The rain stopped before the sun rose." }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+{
+  "pack_id": "kwf_law_government_civic_v1",
+  "name": "Law, Government & Civic Terminology Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Philippine Civic Lexicon",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_law",
+      "headword": "law",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal / Legal",
+      "inflections": "laws, lawful, lawyer",
+      "related_words": "batas, hukuman, karapatan",
+      "searchable_forms": "laws, lawful",
+      "pronunciation": { "ipa": "/lɔ/", "syllabication": "law", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A system of binding rules enacted by a legislature or recognized by a community.",
+          "primary_translation": "Batas",
+          "register": "Formal",
+          "examples": [
+            { "source": "Every citizen is equal under the law.", "translated": "Pantay-pantay ang bawat mamamayan sa ilalim ng batas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_court",
+      "headword": "court",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Legal",
+      "inflections": "courts",
+      "related_words": "hukuman, korte, hukom",
+      "searchable_forms": "courts",
+      "pronunciation": { "ipa": "/kɔɹt/", "syllabication": "court", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A legal tribunal presided over by a judge to decide disputes or offenses.",
+          "primary_translation": "Hukuman / Korte",
+          "register": "Legal",
+          "examples": [
+            { "source": "The Supreme Court issued its final decision.", "translated": "Naglabas na ng pinal na desisyon ang Korte Suprema." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A marked enclosed area for sports such as basketball or tennis.",
+          "primary_translation": "Palaruan / Korte (pang-isports)",
+          "register": "Standard",
+          "examples": [
+            { "source": "The barangay basketball court is brightly lit.", "translated": "Maliwanag ang ilaw sa basketball court ng barangay." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_constitution",
+      "headword": "constitution",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal / Legal",
+      "inflections": "constitutions, constitutional",
+      "related_words": "saligang batas, republika, karapatan",
+      "searchable_forms": "constitutions, constitutional",
+      "pronunciation": { "syllabication": "con·sti·tu·tion", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The supreme fundamental law establishing a nation's government and citizens' rights.",
+          "primary_translation": "Saligang Batas",
+          "alternative_translations": ["Konstitusyon"],
+          "register": "Formal",
+          "examples": [
+            { "source": "The constitution guarantees freedom of expression.", "translated": "Tinitiyak ng Saligang Batas ang kalayaan sa pagpapahayag." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_government",
+      "headword": "government",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "governments, governmental",
+      "related_words": "pamahalaan, gobyerno, estado",
+      "searchable_forms": "governments, governmental",
+      "pronunciation": { "syllabication": "gov·ern·ment", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The governing body and institutions that administer a state or community.",
+          "primary_translation": "Pamahalaan",
+          "alternative_translations": ["Gobyerno"],
+          "register": "Formal",
+          "examples": [
+            { "source": "Local government units coordinate disaster relief.", "translated": "Ang mga lokal na pamahalaan ang nakikipag-ugnayan para sa tulong sa sakuna." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_citizen",
+      "headword": "citizen",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal",
+      "inflections": "citizens, citizenship",
+      "related_words": "mamamayan, bayan, pagkamamamayan",
+      "searchable_forms": "citizens, citizenship",
+      "pronunciation": { "syllabication": "cit·i·zen", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A legally recognized member or inhabitant of a country or city.",
+          "primary_translation": "Mamamayan",
+          "register": "Formal",
+          "examples": [
+            { "source": "Responsible citizens participate in civic elections.", "translated": "Nakikilahok sa halalang sibiko ang mga responsableng mamamayan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_election",
+      "headword": "election",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal",
+      "inflections": "elections",
+      "related_words": "halalan, boto, kandidato",
+      "searchable_forms": "elections",
+      "pronunciation": { "syllabication": "e·lec·tion", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A formal process by which voters choose public officials by ballot.",
+          "primary_translation": "Halalan",
+          "alternative_translations": ["Eleksiyon"],
+          "register": "Formal",
+          "examples": [
+            { "source": "The national election will be held in May.", "translated": "Gaganapin ang pambansang halalan sa Mayo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_judge",
+      "headword": "judge",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard / Legal",
+      "inflections": "judges, judged, judging",
+      "related_words": "hukom, hatol, husga",
+      "searchable_forms": "judges, judged, judging",
+      "pronunciation": { "ipa": "/dʒʌdʒ/", "syllabication": "judge", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A public official appointed or elected to hear and decide legal cases.",
+          "primary_translation": "Hukom",
+          "register": "Legal",
+          "examples": [
+            { "source": "The judge listened carefully to both testimonies.", "translated": "Nakinig nang mabuti ang hukom sa magkabilang testimonya." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To form a careful opinion or evaluation about someone or something.",
+          "primary_translation": "Humusga / Hatulan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Do not judge a person by appearance alone.", "translated": "Huwag humusga ng tao batay sa panlabas na anyo lamang." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_evidence",
+      "headword": "evidence",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal",
+      "related_words": "ebidensya, katibayan, patunay",
+      "searchable_forms": "proof",
+      "pronunciation": { "syllabication": "ev·i·dence", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Facts, documents, or objects showing whether a claim is true.",
+          "primary_translation": "Katibayan / Ebidensya",
+          "register": "Formal",
+          "examples": [
+            { "source": "The lawyer presented clear documentary evidence.", "translated": "Nagharap ang abogado ng malinaw na dokumentaryong ebidensya." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_tax",
+      "headword": "tax",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Formal",
+      "inflections": "taxes, taxed, taxing",
+      "related_words": "buwis, kita, pamahalaan",
+      "searchable_forms": "taxes, taxed, taxing",
+      "pronunciation": { "ipa": "/tæks/", "syllabication": "tax", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A compulsory financial contribution levied by government on income, property, or sales.",
+          "primary_translation": "Buwis",
+          "register": "Formal",
+          "examples": [
+            { "source": "Public roads are funded through taxpayers' contributions.", "translated": "Pinopondohan ang mga pampublikong kalsada sa pamamagitan ng buwis." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_policy",
+      "headword": "policy",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal",
+      "inflections": "policies",
+      "related_words": "patakaran, alituntunin, polisiya",
+      "searchable_forms": "policies",
+      "pronunciation": { "syllabication": "pol·i·cy", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A formal guiding principle or course of action adopted by an institution.",
+          "primary_translation": "Patakaran",
+          "register": "Formal",
+          "examples": [
+            { "source": "The school updated its library borrowing policy.", "translated": "Binago ng paaralan ang patakaran nito sa paghiram sa aklatan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_crime",
+      "headword": "crime",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Legal",
+      "inflections": "crimes, criminal",
+      "related_words": "krimen, paglabag, parusa",
+      "searchable_forms": "crimes, criminal",
+      "pronunciation": { "ipa": "/kɹaɪm/", "syllabication": "crime", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An unlawful act punishable by the state.",
+          "primary_translation": "Krimen / Paglabag sa batas",
+          "register": "Legal",
+          "examples": [
+            { "source": "Community policing helps prevent crime.", "translated": "Nakakatulong ang pagbabantay ng pamayanan upang maiwasan ang krimen." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_witness",
+      "headword": "witness",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Legal",
+      "inflections": "witnesses, witnessed, witnessing",
+      "related_words": "saksi, patotoo",
+      "searchable_forms": "witnesses, witnessed, witnessing",
+      "pronunciation": { "syllabication": "wit·ness", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A person who sees an event or testifies under oath in court.",
+          "primary_translation": "Saksi",
+          "register": "Legal",
+          "examples": [
+            { "source": "The witness described what happened at the intersection.", "translated": "Inilarawan ng saksi ang nangyari sa sangandaan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_vote",
+      "headword": "vote",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "votes, voted, voting, voter",
+      "related_words": "boto, halalan, balota",
+      "searchable_forms": "votes, voted, voting, voter",
+      "pronunciation": { "ipa": "/voʊt/", "syllabication": "vote", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb / Noun",
+          "definition": "To express a formal choice in an election or decision.",
+          "primary_translation": "Bumoto / Boto",
+          "register": "Standard",
+          "examples": [
+            { "source": "Registered voters cast their votes peacefully.", "translated": "Mapayapang bumoto ang mga rehistradong botante." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_mayor",
+      "headword": "mayor",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal",
+      "inflections": "mayors",
+      "related_words": "alkalde, punong-bayan, lungsod",
+      "searchable_forms": "mayors",
+      "pronunciation": { "syllabication": "may·or", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The elected chief executive officer of a city or municipality.",
+          "primary_translation": "Alkalde / Punong-lungsod",
+          "register": "Formal",
+          "examples": [
+            { "source": "The mayor opened the new public health center.", "translated": "Pinasinayaan ng alkalde ang bagong pampublikong sentrong pangkalusugan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_batas",
+      "headword": "batas",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "tagapagbatas, mambabatas",
+      "related_words": "patakaran, saligang batas, hukuman",
+      "searchable_forms": "mambabatas, pagbabatas",
+      "pronunciation": { "syllabication": "ba·tas", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Tuntuning pinagtibay ng estado na dapat sundin ng lahat ng mamamayan.",
+          "primary_translation": "Law / statute / legislation",
+          "register": "Formal",
+          "examples": [
+            { "source": "Pinagtibay ng Kongreso ang bagong batas sa proteksiyon ng kalikasan.", "translated": "Congress enacted the new environmental protection law." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_hukuman",
+      "headword": "hukuman",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Legal",
+      "inflections": "Root: hukom (judge)",
+      "related_words": "korte, hukom, kaso",
+      "searchable_forms": "korte, paghukom",
+      "pronunciation": { "syllabication": "hu·ku·man", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Institusyong tagapaglitis at tagapagpasya ng mga kaso ayon sa batas.",
+          "primary_translation": "Court of law / tribunal",
+          "register": "Legal",
+          "examples": [
+            { "source": "Dininig sa hukuman ang petisyon ng mga manggagawa.", "translated": "The workers' petition was heard in court." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_saligang_batas",
+      "headword": "saligang batas",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Compound Noun)",
+      "register": "Formal",
+      "related_words": "batas, karapatan, republika",
+      "searchable_forms": "konstitusyon",
+      "pronunciation": { "syllabication": "sa·li·gang ba·tas", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pinakamataas na batas ng bansa na nagtatakda ng balangkas ng pamahalaan at mga karapatan.",
+          "primary_translation": "Constitution",
+          "register": "Formal",
+          "examples": [
+            { "source": "Nakasaad sa Saligang Batas ang karapatan sa edukasyon.", "translated": "The right to education is enshrined in the Constitution." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pamahalaan",
+      "headword": "pamahalaan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Formal",
+      "inflections": "namamahala, mamahala, pinamamahalaan",
+      "related_words": "gobyerno, pangulo, alkalde",
+      "searchable_forms": "namamahala, mamahala, pinamamahalaan",
+      "pronunciation": { "syllabication": "pa·ma·ha·la·an", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ang pormal na sistemang pampolitika na namumuno at naglilingkod sa bansa.",
+          "primary_translation": "Government",
+          "register": "Formal",
+          "examples": [
+            { "source": "Naglunsad ng programa ang pamahalaan para sa mga magsasaka.", "translated": "The government launched a program for farmers." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pangangasiwa o pagpapatakbo ng isang tanggapan o proyekto.",
+          "primary_translation": "Manage / govern / administer",
+          "register": "Standard",
+          "examples": [
+            { "source": "Siya ang inatasang mamahala sa pondo ng proyekto.", "translated": "She was tasked to manage the project funds." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_mamamayan",
+      "headword": "mamamayan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "Root: bayan (town/nation) • pagkamamamayan (citizenship)",
+      "related_words": "bayan, botante, pagkamamamayan",
+      "searchable_forms": "pagkamamamayan",
+      "pronunciation": { "syllabication": "ma·ma·ma·yan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Taong kabilang sa isang estado o pamayanan na may mga karapatan at tungkulin.",
+          "primary_translation": "Citizen / resident",
+          "register": "Formal",
+          "examples": [
+            { "source": "Nagkaisa ang mga mamamayan sa paglilinis ng ilog.", "translated": "The citizens united to clean up the river." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_halalan",
+      "headword": "halalan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "Root: halal (elect) • ihalal, nahalal",
+      "related_words": "boto, kandidato, eleksiyon",
+      "searchable_forms": "ihalal, nahalal, paghahalal",
+      "pronunciation": { "syllabication": "ha·la·lan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pampublikong pagboto upang pumili ng mga pinuno.",
+          "primary_translation": "Election",
+          "register": "Formal",
+          "examples": [
+            { "source": "Maayos at mapayapa ang naging halalan sa aming lalawigan.", "translated": "The election in our province was orderly and peaceful." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_hukom",
+      "headword": "hukom",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Legal",
+      "related_words": "hukuman, hatol",
+      "searchable_forms": "tagapaghukom",
+      "pronunciation": { "syllabication": "hu·kom", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Opisyal ng hukuman na lumilitis at nagpapasya sa mga kasong legal.",
+          "primary_translation": "Judge / magistrate",
+          "register": "Legal",
+          "examples": [
+            { "source": "Nagbigay ng makatarungang hatol ang hukom.", "translated": "The judge rendered a fair verdict." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ebidensya",
+      "headword": "ebidensya",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "KWF variant: ebidensiya",
+      "related_words": "katibayan, patunay, saksi",
+      "searchable_forms": "ebidensiya, katibayan",
+      "pronunciation": { "syllabication": "e·bi·den·sya", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Anumang dokumento, bagay, o patotoong nagpapatunay sa katotohanan ng isang usapin.",
+          "primary_translation": "Evidence / proof",
+          "register": "Formal",
+          "examples": [
+            { "source": "Sinuri nang mabuti ang lahat ng ebidensya.", "translated": "All of the evidence was carefully examined." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_buwis",
+      "headword": "buwis",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "buwisan, nagbabayad ng buwis",
+      "related_words": "kita, pamahalaan",
+      "searchable_forms": "buwisan",
+      "pronunciation": { "syllabication": "bu·wis", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Sapilitang bayaring sinisingil ng pamahalaan para sa serbisyong pampubliko.",
+          "primary_translation": "Tax",
+          "register": "Formal",
+          "examples": [
+            { "source": "Ang tamang pagbabayad ng buwis ay nakakatulong sa pag-unlad ng bayan.", "translated": "Paying taxes properly helps the nation's development." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_karapatan",
+      "headword": "karapatan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "Root: dapat (worthy/ought)",
+      "related_words": "kalayaan, batas, tungkulin",
+      "searchable_forms": "karapatang pantao",
+      "pronunciation": { "syllabication": "ka·ra·pa·tan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Kapangyarihan o kalayaang ipinagkakaloob at pinoprotektahan ng batas at moralidad.",
+          "primary_translation": "Right / entitlement",
+          "register": "Formal",
+          "examples": [
+            { "source": "Karapatan ng bawat bata ang makapag-aral.", "translated": "Every child has the right to an education." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kalayaan",
+      "headword": "kalayaan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "Root: laya (free) • malaya (free)",
+      "related_words": "malaya, kasarinlan, karapatan",
+      "searchable_forms": "malaya, paglaya, kasarinlan",
+      "pronunciation": { "syllabication": "ka·la·ya·an", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Kalagayan ng pagiging malaya mula sa pagkaalipin, pagbabawal, o pananakop.",
+          "primary_translation": "Freedom / liberty / independence",
+          "register": "Formal",
+          "examples": [
+            { "source": "Ipinagdiriwang natin ang Araw ng Kalayaan tuwing Hunyo 12.", "translated": "We celebrate Independence Day every June 12." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tungkulin",
+      "headword": "tungkulin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "manungkulan, panunungkulan",
+      "related_words": "pananagutan, karapatan, gawain",
+      "searchable_forms": "panunungkulan, manungkulan",
+      "pronunciation": { "syllabication": "tung·ku·lin", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Gampanin o responsibilidad na dapat isagawa ng isang tao o opisyal.",
+          "primary_translation": "Duty / obligation / official role",
+          "register": "Formal",
+          "examples": [
+            { "source": "Tungkulin ng mamamayan na pangalagaan ang kalikasan.", "translated": "It is the duty of citizens to care for nature." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_krimen",
+      "headword": "krimen",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Legal",
+      "related_words": "batas, parusa, hukuman",
+      "searchable_forms": "kriminal",
+      "pronunciation": { "syllabication": "kri·men", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Mabigat na paglabag sa batas na may kaukulang parusa.",
+          "primary_translation": "Crime",
+          "register": "Legal",
+          "examples": [
+            { "source": "Iniimbestigahan ng pulisya ang krimen.", "translated": "The police are investigating the crime." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_saksi",
+      "headword": "saksi",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb Root)",
+      "register": "Legal",
+      "inflections": "masaksihan, nasaksihan, sumaksi",
+      "related_words": "ebidensya, patotoo",
+      "searchable_forms": "masaksihan, nasaksihan, sumaksi",
+      "pronunciation": { "syllabication": "sak·si", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Taong nakakita mismo sa isang pangyayari o nagpapatotoo sa hukuman.",
+          "primary_translation": "Witness",
+          "register": "Legal",
+          "examples": [
+            { "source": "Humarap sa hukuman ang pangunahing saksi.", "translated": "The key witness appeared before the court." }
+          ]
+        }
+      ]
+    }
+  ]
+}

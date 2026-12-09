@@ -1,0 +1,584 @@
+{
+  "pack_id": "kwf_religion_theology_ethics_v1",
+  "name": "Religion, Theology & Ethics Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Religious/Ethical Bilingual Lexicon",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_faith",
+      "headword": "faith",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal / Spiritual",
+      "inflections": "faithful",
+      "related_words": "pananampalataya, pananalig, tiwala",
+      "searchable_forms": "faithful",
+      "pronunciation": { "ipa": "/feɪθ/", "syllabication": "faith", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Deep spiritual belief in God or religious teachings; strong trust and conviction.",
+          "primary_translation": "Pananampalataya",
+          "alternative_translations": ["Pananalig"],
+          "register": "Formal",
+          "examples": [
+            { "source": "Their faith gave them strength during difficult times.", "translated": "Nagbigay ng lakas sa kanila ang kanilang pananampalataya sa mahihirap na panahon." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_prayer",
+      "headword": "prayer",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Spiritual",
+      "inflections": "prayers, pray",
+      "related_words": "panalangin, dasal, pagsamba",
+      "searchable_forms": "prayers, pray",
+      "pronunciation": { "syllabication": "pray·er", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A solemn request, thanksgiving, or communion addressed to God.",
+          "primary_translation": "Panalangin / Dasal",
+          "register": "Standard",
+          "examples": [
+            { "source": "The community gathered for an evening prayer for peace.", "translated": "Nagtipon ang pamayanan para sa panggabing panalangin para sa kapayapaan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_blessing",
+      "headword": "blessing",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Spiritual",
+      "inflections": "blessings, bless",
+      "related_words": "biyaya, pagpapala, grasya",
+      "searchable_forms": "blessings, bless",
+      "pronunciation": { "syllabication": "bless·ing", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Divine favor, grace, or anything bringing profound gratitude and good fortune.",
+          "primary_translation": "Biyaya / Pagpapala",
+          "register": "Standard",
+          "examples": [
+            { "source": "Good health is a priceless blessing.", "translated": "Walang katumbas na biyaya ang mabuting kalusugan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_soul",
+      "headword": "soul",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Spiritual",
+      "inflections": "souls",
+      "related_words": "kaluluwa, espiritu",
+      "searchable_forms": "souls",
+      "pronunciation": { "ipa": "/soʊl/", "syllabication": "soul", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The spiritual or immortal essence of a human being.",
+          "primary_translation": "Kaluluwa",
+          "register": "Standard",
+          "examples": [
+            { "source": "Music speaks deeply to the human soul.", "translated": "Malalim na nakikipag-usap ang musika sa kaluluwa ng tao." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_church",
+      "headword": "church",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "churches",
+      "related_words": "simbahan, pagsamba, panalangin",
+      "searchable_forms": "churches",
+      "pronunciation": { "ipa": "/tʃɜɹtʃ/", "syllabication": "church", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A building used for public Christian worship, or a religious congregation.",
+          "primary_translation": "Simbahan",
+          "register": "Standard",
+          "examples": [
+            { "source": "The historic stone church stands at the town plaza.", "translated": "Nakatayo sa plasa ng bayan ang makasaysayang simbahang bato." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_sacred",
+      "headword": "sacred",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective",
+      "register": "Formal",
+      "related_words": "banal, sagrado, pagsamba",
+      "searchable_forms": "holy",
+      "pronunciation": { "syllabication": "sa·cred", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Dedicated to God or a religious purpose; deserving deep reverence.",
+          "primary_translation": "Banal / Sagrado",
+          "register": "Formal",
+          "examples": [
+            { "source": "The sanctuary is considered a sacred space.", "translated": "Itinuturing na banal na pook ang santuwaryo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_mercy",
+      "headword": "mercy",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal",
+      "inflections": "merciful",
+      "related_words": "habag, awa, kapatawaran",
+      "searchable_forms": "merciful",
+      "pronunciation": { "syllabication": "mer·cy", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Compassion or forbearance shown toward someone within one's power to punish or help.",
+          "primary_translation": "Habag / Awa",
+          "register": "Formal",
+          "examples": [
+            { "source": "The community showed mercy and generosity to the displaced families.", "translated": "Nagpakita ng habag at pagkabukas-palad ang pamayanan sa mga nawalan ng tahanan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_grace",
+      "headword": "grace",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal / Standard",
+      "inflections": "graces, graceful",
+      "related_words": "biyaya, grasya, kahinhinan",
+      "searchable_forms": "graces, graceful",
+      "pronunciation": { "ipa": "/ɡɹeɪs/", "syllabication": "grace", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Unmerited divine favor, or poised elegance in movement or manner.",
+          "primary_translation": "Grasya / Biyaya",
+          "register": "Formal",
+          "examples": [
+            { "source": "They said grace together before sharing dinner.", "translated": "Sabay-sabay silang nagdasal ng pasasalamat bago maghapunan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_sin",
+      "headword": "sin",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard / Spiritual",
+      "inflections": "sins, sinned, sinning",
+      "related_words": "kasalanan, patawad",
+      "searchable_forms": "sins, sinned, sinning",
+      "pronunciation": { "ipa": "/sɪn/", "syllabication": "sin", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An immoral act considered a transgression against divine or moral law.",
+          "primary_translation": "Kasalanan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Confessing a mistake opens the way to reconciliation.", "translated": "Ang pag-amin sa pagkakamali ay nagbubukas ng daan sa pagkakasundo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_worship",
+      "headword": "worship",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Formal / Spiritual",
+      "inflections": "worships, worshiped, worshiping",
+      "related_words": "pagsamba, panalangin, simbahan",
+      "searchable_forms": "worships, worshiped, worshiping",
+      "pronunciation": { "syllabication": "wor·ship", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun / Verb",
+          "definition": "Reverent honor, devotion, and religious service offered to God.",
+          "primary_translation": "Pagsamba / Sumamba",
+          "register": "Formal",
+          "examples": [
+            { "source": "The Constitution protects freedom of worship.", "translated": "Pinangangalagaan ng Saligang Batas ang kalayaan sa pagsamba." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_compassion",
+      "headword": "compassion",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal",
+      "inflections": "compassionate",
+      "related_words": "malasakit, habag, pakikiramay",
+      "searchable_forms": "compassionate",
+      "pronunciation": { "syllabication": "com·pas·sion", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Sympathetic pity and active concern to relieve the suffering of others.",
+          "primary_translation": "Habag / Malasakit",
+          "register": "Formal",
+          "examples": [
+            { "source": "Nurses cared for the elderly with great compassion.", "translated": "Inalagaan ng mga nars ang matatanda nang may matinding malasakit." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_heaven",
+      "headword": "heaven",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "heavens, heavenly",
+      "related_words": "langit, kalangitan",
+      "searchable_forms": "heavens, heavenly",
+      "pronunciation": { "syllabication": "heav·en", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The spiritual realm of God and the blessed; also the sky above.",
+          "primary_translation": "Langit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Stars shone across the night heavens.", "translated": "Kumislap ang mga bituin sa kalangitan ng gabi." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pananampalataya",
+      "headword": "pananampalataya",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal / Spiritual",
+      "inflections": "manampalataya, sumampalataya",
+      "related_words": "pananalig, panalangin, Diyos",
+      "searchable_forms": "manampalataya, sumampalataya",
+      "pronunciation": { "syllabication": "pa·na·nam·pa·la·ta·ya", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Malalim na paniniwala at pagtitiwala sa Diyos o sa isang relihiyosong paniniwala.",
+          "primary_translation": "Faith / religious belief",
+          "register": "Formal",
+          "examples": [
+            { "source": "Nananatiling matatag ang kaniyang pananampalataya.", "translated": "His faith remains steadfast." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_panalangin",
+      "headword": "panalangin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal / Spiritual",
+      "inflections": "manalangin, nananalangin",
+      "related_words": "dasal, pagsamba, biyaya",
+      "searchable_forms": "manalangin, nananalangin, idalangin",
+      "pronunciation": { "syllabication": "pa·na·la·ngin", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Taimtim na pakikipag-usap, pasasalamat, o paghiling sa Diyos.",
+          "primary_translation": "Prayer",
+          "register": "Formal",
+          "examples": [
+            { "source": "Sinimulan ang pagtitipon sa isang maikling panalangin.", "translated": "The gathering began with a short prayer." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_biyaya",
+      "headword": "biyaya",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "grasya, pagpapala, salamat",
+      "searchable_forms": "pagpapala",
+      "pronunciation": { "syllabication": "bi·ya·yaʔ", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Mabuting kaloob, grasya, o pagpapalang tinatanggap sa buhay.",
+          "primary_translation": "Blessing / grace / bounty",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ipagpasalamat natin ang bawat biyaya sa araw-araw.", "translated": "Let us give thanks for every daily blessing." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kaluluwa",
+      "headword": "kaluluwa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "related_words": "espiritu, buhay",
+      "searchable_forms": "espiritu",
+      "pronunciation": { "syllabication": "ka·lu·lu·wa", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Espirituwal at panloob na diwa o pagkatao ng isang nilalang.",
+          "primary_translation": "Soul / spirit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nagbibigay ng katahimikan sa kaluluwa ang panalangin.", "translated": "Prayer brings peace to the soul." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_simbahan",
+      "headword": "simbahan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "magsimba, nagsisimba",
+      "related_words": "panalangin, pagsamba, kasal",
+      "searchable_forms": "magsimba, nagsisimba, nagsimba",
+      "pronunciation": { "syllabication": "sim·ba·han", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Banal na gusali kung saan nagtitipon ang mga mananampalataya upang sumamba.",
+          "primary_translation": "Church",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nagsisimba ang pamilya tuwing Linggo ng umaga.", "translated": "The family goes to church every Sunday morning." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_banal",
+      "headword": "banal",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri (Adjective)",
+      "register": "Formal",
+      "inflections": "kabanalan (holiness)",
+      "related_words": "sagrado, pananampalataya",
+      "searchable_forms": "kabanalan",
+      "pronunciation": { "syllabication": "ba·nal", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri",
+          "definition": "Nakalaan sa Diyos, dalisay, at nararapat igalang nang lubos.",
+          "primary_translation": "Holy / sacred / pious",
+          "register": "Formal",
+          "examples": [
+            { "source": "Itinuturing nilang banal ang araw ng paggunita.", "translated": "They consider the day of remembrance sacred." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_habag",
+      "headword": "habag",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "mahabagin (merciful), kahabagan",
+      "related_words": "awa, malasakit, patawad",
+      "searchable_forms": "mahabagin, kahabagan",
+      "pronunciation": { "syllabication": "ha·bag", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Malalim na pagkaawa at pagmamalasakit sa nagdurusa.",
+          "primary_translation": "Mercy / compassion / pity",
+          "register": "Formal",
+          "examples": [
+            { "source": "Kumilos siya nang may habag para sa mga biktima ng bagyo.", "translated": "He acted with compassion for the typhoon victims." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kasalanan",
+      "headword": "kasalanan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "nagkasala, makasalanan",
+      "related_words": "patawad, kapatawaran",
+      "searchable_forms": "nagkasala, makasalanan",
+      "pronunciation": { "syllabication": "ka·sa·la·nan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Paglabag sa batas moral o panrelihiyon; kamaliang nagawa.",
+          "primary_translation": "Sin / fault / offense",
+          "register": "Standard",
+          "examples": [
+            { "source": "Handa siyang magbago at talikuran ang kaniyang mga kasalanan.", "translated": "He is ready to change and turn away from his sins." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pagsamba",
+      "headword": "pagsamba",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "sumamba, sinasamba",
+      "related_words": "simbahan, panalangin, banal",
+      "searchable_forms": "sumamba, sumasamba, sambahin",
+      "pronunciation": { "syllabication": "pag·sam·ba", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pagpupuri at paggalang sa Maykapal.",
+          "primary_translation": "Worship",
+          "register": "Formal",
+          "examples": [
+            { "source": "Nagtipon ang mga kasapi para sa lingguhang pagsamba.", "translated": "The members gathered for weekly worship." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_langit",
+      "headword": "langit",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "kalangitan (the heavens/skies)",
+      "related_words": "bituin, buwan, ulap",
+      "searchable_forms": "kalangitan",
+      "pronunciation": { "syllabication": "la·ngit", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ang itaas na kalawakan ('sky') o ang tahanan ng Diyos ('heaven').",
+          "primary_translation": "Sky / heaven",
+          "register": "Standard",
+          "examples": [
+            { "source": "Bughaw at maaliwalas ang langit ngayong umaga.", "translated": "The sky is blue and clear this morning." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kapatawaran",
+      "headword": "kapatawaran",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "Root: tawad",
+      "related_words": "patawad, habag, paumanhin",
+      "searchable_forms": "pagpapatawad",
+      "pronunciation": { "syllabication": "ka·pa·ta·wa·ran", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Lubos na pagpapatawad at paglimot sa pagkakasalang nagawa.",
+          "primary_translation": "Forgiveness / absolution",
+          "register": "Formal",
+          "examples": [
+            { "source": "Nagdala ng katahimikan sa pamilya ang kapatawaran.", "translated": "Forgiveness brought peace to the family." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_espiritu",
+      "headword": "espiritu",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Spiritual",
+      "related_words": "kaluluwa, diwa, sigla",
+      "searchable_forms": "espirituwal",
+      "pronunciation": { "syllabication": "es·pi·ri·tu", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Di-materyal na diwa, hininga ng buhay, o sigla ng kalooban.",
+          "primary_translation": "Spirit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Malakas ang espiritu ng bayanihan sa aming nayon.", "translated": "The spirit of community cooperation is strong in our village." }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "pack_id": "kwf_travel_food_v1",
+  "name": "Travel, Dining & Hospitality Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Philippine Culinary/Travel Reference",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_airport",
+      "headword": "airport",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "Plural: airports",
+      "related_words": "flight, ticket, travel, paliparan",
+      "searchable_forms": "airports",
+      "pronunciation": {
+        "ipa": "/ˈɛəɹpɔːɹt/",
+        "syllabication": "air·port",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A complex of runways and terminals for the takeoff, landing, and passenger handling of aircraft.",
+          "primary_translation": "Paliparan",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "We arrived at the airport three hours before boarding.",
+              "translated": "Dumating kami sa paliparan tatlong oras bago sumakay ng eroplano."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_ticket",
+      "headword": "ticket",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "Plural: tickets • Verb: ticketed",
+      "related_words": "fare, pass, boarding, tiket",
+      "searchable_forms": "tickets, ticketed",
+      "pronunciation": {
+        "ipa": "/ˈtɪkɪt/",
+        "syllabication": "tick·et",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A printed or digital document giving the holder a right to travel or attend an event.",
+          "primary_translation": "Tiket",
+          "alternative_translations": ["Bilyete"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Keep your train ticket until you exit the station.",
+              "translated": "Itago ang iyong tiket sa tren hanggang makalabas ka ng estasyon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_delicious",
+      "headword": "delicious",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective",
+      "register": "Standard",
+      "related_words": "tasty, flavorful, food, masarap",
+      "searchable_forms": "deliciously",
+      "pronunciation": {
+        "ipa": "/dɪˈlɪʃəs/",
+        "syllabication": "de·li·cious",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Highly pleasant to the taste.",
+          "primary_translation": "Masarap",
+          "alternative_translations": ["Malinamnam"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Mango float is a delicious Filipino dessert.",
+              "translated": "Isang masarap na panghimagas na Pilipino ang mango float."
+            }
+          ],
+          "synonyms": ["tasty", "savory", "flavorful"]
+        }
+      ]
+    },
+    {
+      "id": "en_breakfast",
+      "headword": "breakfast",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "Plural: breakfasts",
+      "related_words": "morning, meal, almusal",
+      "searchable_forms": "breakfasts, breakfasting",
+      "pronunciation": {
+        "ipa": "/ˈbɹɛkfəst/",
+        "syllabication": "break·fast",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The first meal of the day, eaten in the morning.",
+          "primary_translation": "Almusal",
+          "alternative_translations": ["Agahan"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "We had pandesal and coffee for breakfast.",
+              "translated": "Nag-almusal kami ng pandesal at kape."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_paliparan",
+      "headword": "paliparan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "Root: lipad (fly) • eroplano (airplane)",
+      "related_words": "lipad, biyahe, eroplano, pasahero",
+      "searchable_forms": "lipad, lumipad, paliparan",
+      "pronunciation": {
+        "ipa": "/pa.lɪˈpa.ɾan/",
+        "syllabication": "pa·li·pa·ran",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Lugar kung saan lumalapag at lumilipad ang mga eroplano at sumasakay ang mga pasahero.",
+          "primary_translation": "Airport",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Malapit lang ang otel sa paliparan.",
+              "translated": "The hotel is close to the airport."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_biyahe",
+      "headword": "biyahe",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Standard",
+      "inflections": "bumiyahe (traveled), bumibiyahe (traveling), bibiyahe (will travel)",
+      "related_words": "lakbay, pasahero, daan, paliparan",
+      "searchable_forms": "bumiyahe, bumibiyahe, bibiyahe, pagbiyahe",
+      "pronunciation": {
+        "ipa": "/bɪˈja.he/",
+        "syllabication": "bi·ya·he",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Paglalakbay mula sa isang lugar patungo sa malayong destinasyon.",
+          "primary_translation": "Trip / journey / travel",
+          "alternative_translations": ["Voyage", "Commute"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Maging ligtas ang inyong biyahe patungong Baguio.",
+              "translated": "Have a safe trip to Baguio."
+            }
+          ],
+          "synonyms": ["paglalakbay"]
+        }
+      ]
+    },
+    {
+      "id": "tl_masarap",
+      "headword": "masarap",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri (Adjective)",
+      "register": "Standard",
+      "inflections": "sarap (deliciousness); pinakamasarap (most delicious)",
+      "related_words": "malinamnam, pagkain, ulam, luto",
+      "searchable_forms": "sarap, pinakamasarap, masasarap",
+      "pronunciation": {
+        "ipa": "/ma.saˈɾap/",
+        "syllabication": "ma·sa·rap",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri (Adjective)",
+          "definition": "Kaaya-aya sa panlasa; malasa o nakasisiya.",
+          "primary_translation": "Delicious / tasty",
+          "alternative_translations": ["Savory", "Pleasant"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Masarap ang adobo na niluto ni Tatay.",
+              "translated": "The adobo that Dad cooked is delicious."
+            }
+          ],
+          "synonyms": ["malinamnam"]
+        }
+      ]
+    },
+    {
+      "id": "tl_almusal",
+      "headword": "almusal",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "mag-almusal (to eat breakfast), nag-almusal",
+      "related_words": "agahan, hapunan, pagkain, umaga",
+      "searchable_forms": "mag-almusal, nag-almusal, nag-aalmusal, agahan",
+      "pronunciation": {
+        "ipa": "/ʔal.mʊˈsal/",
+        "syllabication": "al·mu·sal",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Unang kain sa araw na karaniwang kinakain sa umaga.",
+          "primary_translation": "Breakfast",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Handa na ang mainit na almusal sa mesa.",
+              "translated": "Warm breakfast is ready on the table."
+            }
+          ],
+          "synonyms": ["agahan"]
+        }
+      ]
+    },
+    {
+      "id": "tl_hapunan",
+      "headword": "hapunan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "maghapunan (to have dinner), naghapunan",
+      "related_words": "almusal, tanghalian, gabi, pagkain",
+      "searchable_forms": "maghapunan, naghapunan, naghahapunan",
+      "pronunciation": {
+        "ipa": "/haˈpu.nan/",
+        "syllabication": "ha·pu·nan",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Pangunahing pagkain sa gabi.",
+          "primary_translation": "Dinner / supper",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Sabay-sabay kumakain ng hapunan ang buong pamilya.",
+              "translated": "The whole family eats dinner together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ulam",
+      "headword": "ulam",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Cultural",
+      "inflections": "iulam (to eat with rice), nag-ulam",
+      "related_words": "kanin, pagkain, masarap",
+      "searchable_forms": "iulam, nag-ulam, mga ulam",
+      "pronunciation": {
+        "ipa": "/ˈʔu.lam/",
+        "syllabication": "u·lam",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Putahe ng karne, isda, o gulay na isinasabay sa pagkain ng kanin.",
+          "primary_translation": "Viand / main dish (served with rice)",
+          "alternative_translations": ["Entrée paired with rice"],
+          "context_usage": "A central Filipino culinary concept referring specifically to dishes paired with steamed rice (kanin).",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Sinigang na isda ang ulam namin ngayong tanghalian.",
+              "translated": "Fish sinigang is our main dish with rice for lunch today."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

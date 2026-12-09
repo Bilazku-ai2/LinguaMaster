@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
@@ -89,6 +90,7 @@ fun HomeScreen(
     onFlipDirection: () -> Unit,
     onSubmitSearch: (String) -> Unit,
     onOpenEntry: (String) -> Unit,
+    onToggleFavorite: (DictionaryEntryWithDetails) -> Unit = {},
     onSpeak: (String, String) -> Unit,
     onQuickTranslate: (String) -> Unit,
     onOpenGrammar: (GrammarLanguage) -> Unit,
@@ -168,9 +170,9 @@ fun HomeScreen(
                         placeholder = {
                             Text(
                                 if (direction == LanguageDirection.EN_TO_TL)
-                                    "Search English word (e.g. right, respect, light)..."
+                                    "Search word, phrase, sentence, or inflection..."
                                 else
-                                    "Maghanap ng salitang Tagalog (hal. malasakit, bata, kain)..."
+                                    "Maghanap ng salita, parirala, o pangungusap..."
                             )
                         },
                         leadingIcon = {
@@ -223,14 +225,18 @@ fun HomeScreen(
                 }
             }
 
-            // Word of the Day
+            // Word of the Day (Offline Curated)
             if (wordOfTheDay != null) {
                 item {
-                    val primaryTrans = wordOfTheDay.definitions.sortedBy { it.senseNumber }
-                        .firstOrNull()?.primaryTranslation.orEmpty()
-                    val firstDef = wordOfTheDay.definitions.sortedBy { it.senseNumber }
-                        .firstOrNull()?.definitionText.orEmpty()
+                    val sortedDefs = wordOfTheDay.definitions.sortedBy { it.senseNumber }
+                    val primaryDef = sortedDefs.firstOrNull()
+                    val primaryTrans = primaryDef?.primaryTranslation.orEmpty()
+                    val firstDef = primaryDef?.definitionText.orEmpty()
+                    val firstExample = wordOfTheDay.examples.firstOrNull {
+                        it.sourceSentence.isNotBlank() && it.translatedSentence.isNotBlank()
+                    } ?: wordOfTheDay.examples.firstOrNull()
                     val pron = wordOfTheDay.pronunciations.firstOrNull()
+                    val isWotdSaved = favorites.any { it.entryId == wordOfTheDay.entry.id }
 
                     Card(
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -274,7 +280,10 @@ fun HomeScreen(
                                         style = MaterialTheme.typography.headlineLarge,
                                         color = MaterialTheme.colorScheme.primary
                                     )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
                                         Text(
                                             text = wordOfTheDay.entry.partOfSpeech,
                                             style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
@@ -287,17 +296,40 @@ fun HomeScreen(
                                                 color = semantic.accentGold
                                             )
                                         }
+                                        if (pron != null && pron.syllabication.isNotBlank()) {
+                                            Text(
+                                                text = pron.syllabication,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
                                     }
                                 }
-                                IconButton(
-                                    onClick = { onSpeak(wordOfTheDay.entry.headword, wordOfTheDay.entry.language) },
-                                    modifier = Modifier.size(48.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                                        contentDescription = "Pronounce Word of the Day",
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    IconButton(
+                                        onClick = { onSpeak(wordOfTheDay.entry.headword, wordOfTheDay.entry.language) },
+                                        modifier = Modifier
+                                            .size(48.dp)
+                                            .testTag("wotd_speak_btn")
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                            contentDescription = "Pronounce Word of the Day",
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                    IconButton(
+                                        onClick = { onToggleFavorite(wordOfTheDay) },
+                                        modifier = Modifier
+                                            .size(48.dp)
+                                            .testTag("wotd_favorite_toggle")
+                                    ) {
+                                        Icon(
+                                            imageVector = if (isWotdSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                            contentDescription = if (isWotdSaved) "Remove Word of the Day from notebook" else "Save Word of the Day to notebook",
+                                            tint = if (isWotdSaved) semantic.accentGold else MaterialTheme.colorScheme.primary
+                                        )
+                                    }
                                 }
                             }
 
@@ -315,6 +347,31 @@ fun HomeScreen(
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis
                             )
+
+                            if (firstExample != null) {
+                                Spacer(Modifier.height(10.dp))
+                                Surface(
+                                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                    shape = MaterialTheme.shapes.small,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(10.dp),
+                                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                                    ) {
+                                        Text(
+                                            text = "EN: ${firstExample.sourceSentence}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = "TL: ${firstExample.translatedSentence}",
+                                            style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }

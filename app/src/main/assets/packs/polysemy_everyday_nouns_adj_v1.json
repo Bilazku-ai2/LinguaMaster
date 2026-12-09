@@ -1,0 +1,1313 @@
+{
+  "pack_id": "kwf_polysemy_everyday_nouns_adj_v1",
+  "name": "Contextual Polysemy & Multi-Sense Lexicon Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Sense-Disambiguated Bilingual Corpus",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_fair",
+      "headword": "fair",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective / Noun",
+      "register": "Standard",
+      "inflections": "fairer, fairest, fairs",
+      "related_words": "justice, carnival, perya, makatarungan",
+      "searchable_forms": "fairer, fairest, fairs",
+      "pronunciation": { "ipa": "/fɛɹ/", "syllabication": "fair", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Impartial, just, and treating everyone equally without favoritism.",
+          "primary_translation": "Makatarungan / Patas",
+          "register": "Standard",
+          "examples": [
+            { "source": "The teacher gave every student a fair grade.", "translated": "Nagbigay ang guro ng patas na marka sa bawat mag-aaral." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A public gathering with stalls, games, exhibits, or rides.",
+          "primary_translation": "Perya / Pista ng eksibisyon",
+          "register": "Standard",
+          "examples": [
+            { "source": "We bought local crafts at the town fair.", "translated": "Bumili kami ng mga lokal na likhang-sining sa perya ng bayan." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Adjective",
+          "definition": "Clear and pleasant (of weather) or light in complexion.",
+          "primary_translation": "Maaliwalas / Maputi",
+          "register": "Standard",
+          "examples": [
+            { "source": "The sailors hoped for fair weather tomorrow.", "translated": "Umasa ang mga mandaragat sa maaliwalas na panahon bukas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_hard",
+      "headword": "hard",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective / Adverb",
+      "register": "Standard",
+      "inflections": "harder, hardest",
+      "related_words": "mahirap, matigas, masipag",
+      "searchable_forms": "harder, hardest",
+      "pronunciation": { "ipa": "/hɑɹd/", "syllabication": "hard", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Solid, firm, and resistant to pressure or bending (physical texture).",
+          "primary_translation": "Matigas",
+          "register": "Standard",
+          "examples": [
+            { "source": "This wooden bench is too hard to sit on for hours.", "translated": "Masyadong matigas ang kahoy na bangkong ito para upuan nang ilang oras." }
+          ],
+          "antonyms": ["malambot"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Adjective",
+          "definition": "Difficult to understand, solve, or endure.",
+          "primary_translation": "Mahirap",
+          "register": "Standard",
+          "examples": [
+            { "source": "The mathematics exam was very hard.", "translated": "Napakahirap ng pagsusulit sa matematika." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Adverb",
+          "definition": "With great effort, diligence, or intensity.",
+          "primary_translation": "Nang mabuti / Nang puspusan",
+          "register": "Standard",
+          "examples": [
+            { "source": "She worked hard to support her family.", "translated": "Nagtrabaho siya nang puspusan upang suportahan ang kaniyang pamilya." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_bear",
+      "headword": "bear",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "bears, bore, borne, bearing",
+      "related_words": "oso, tiis, dala, bunga",
+      "searchable_forms": "bears, bore, borne, bearing",
+      "pronunciation": { "ipa": "/bɛɹ/", "syllabication": "bear", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A large, heavy mammal with thick fur.",
+          "primary_translation": "Oso",
+          "register": "Standard",
+          "examples": [
+            { "source": "We saw a brown bear in the nature documentary.", "translated": "Nakakita kami ng kayumangging oso sa dokumentaryo tungkol sa kalikasan." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To endure pain, hardship, or responsibility.",
+          "primary_translation": "Magtiis / Tiisin",
+          "register": "Standard",
+          "examples": [
+            { "source": "He could no longer bear the loud noise.", "translated": "Hindi na niya matiis ang malakas na ingay." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To yield or produce fruit, or carry a burden.",
+          "primary_translation": "Mamunga / Magdala",
+          "register": "Standard",
+          "examples": [
+            { "source": "The mango tree began to bear fruit in April.", "translated": "Nagsimulang mamunga ang puno ng mangga noong Abril." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_save",
+      "headword": "save",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "saves, saved, saving",
+      "related_words": "ligtas, ipon, tipid",
+      "searchable_forms": "saves, saved, saving",
+      "pronunciation": { "ipa": "/seɪv/", "syllabication": "save", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To rescue someone or something from danger or harm.",
+          "primary_translation": "Iligtas",
+          "register": "Standard",
+          "examples": [
+            { "source": "The lifeguard moved quickly to save the swimmer.", "translated": "Mabilis na kumilos ang tagapagligtas upang iligtas ang lumalangoy." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To set aside money or resources for future use.",
+          "primary_translation": "Mag-ipon / Magtipid",
+          "register": "Standard",
+          "examples": [
+            { "source": "She saves part of her salary every month.", "translated": "Nag-iipon siya ng bahagi ng kaniyang sahod buwan-buwan." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To store digital data or a file onto disk.",
+          "primary_translation": "I-save / Itabi ang file",
+          "register": "Technical",
+          "examples": [
+            { "source": "Remember to save your document before closing.", "translated": "Tandaang i-save ang iyong dokumento bago isara." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_match",
+      "headword": "match",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "matches, matched, matching",
+      "related_words": "posporo, laban, tugma",
+      "searchable_forms": "matches, matched, matching",
+      "pronunciation": { "ipa": "/mætʃ/", "syllabication": "match", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A small wooden or paper stick coated with ignitable material used to light a fire.",
+          "primary_translation": "Posporo",
+          "register": "Standard",
+          "examples": [
+            { "source": "Strike a match to light the candle.", "translated": "Kaskasin ang posporo upang sindihan ang kandila." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "An organized athletic game or competition between two sides.",
+          "primary_translation": "Laban / Paligsahan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Thousands watched the basketball championship match.", "translated": "Libo-libo ang nanood sa laban ng kampeonato sa basketball." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To correspond well or harmonize in color, size, or pattern.",
+          "primary_translation": "Tumugma / Bumagay",
+          "register": "Standard",
+          "examples": [
+            { "source": "Your shoes match your blue barong.", "translated": "Bagay ang sapatos mo sa iyong asul na barong." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_charge",
+      "headword": "charge",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "charges, charged, charging",
+      "related_words": "bayad, karga, paratang",
+      "searchable_forms": "charges, charged, charging",
+      "pronunciation": { "ipa": "/tʃɑɹdʒ/", "syllabication": "charge", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb / Noun",
+          "definition": "To ask for payment or a fee for goods or services.",
+          "primary_translation": "Maningil / Singil",
+          "register": "Standard",
+          "examples": [
+            { "source": "The clinic charges a reasonable fee.", "translated": "Makatuwiran ang sinisingil ng klinika." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To supply electrical energy to a battery.",
+          "primary_translation": "Mag-charge / Kargahan ng koryente",
+          "register": "Technical",
+          "examples": [
+            { "source": "Charge your phone before boarding the bus.", "translated": "I-charge ang iyong telepono bago sumakay ng bus." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Noun / Verb",
+          "definition": "A formal legal accusation of an offense.",
+          "primary_translation": "Paratang / Kaso",
+          "register": "Legal",
+          "examples": [
+            { "source": "The prosecutor filed a formal charge in court.", "translated": "Naghain ang tagausig ng pormal na kaso sa hukuman." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_spring",
+      "headword": "spring",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "springs, sprang, sprung, springing",
+      "related_words": "tagsibol, bukal, muwelye, talon",
+      "searchable_forms": "springs, sprang, sprung, springing",
+      "pronunciation": { "ipa": "/spɹɪŋ/", "syllabication": "spring", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The temperate season between winter and summer when plants bloom.",
+          "primary_translation": "Tagsibol",
+          "register": "Standard",
+          "examples": [
+            { "source": "Cherry blossoms open during spring.", "translated": "Namumulaklak ang mga cherry blossom tuwing tagsibol." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A natural source of water flowing out from the ground.",
+          "primary_translation": "Bukal",
+          "register": "Standard",
+          "examples": [
+            { "source": "We swam in a cool mountain spring.", "translated": "Naligo kami sa malamig na bukal sa bundok." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Noun",
+          "definition": "An elastic coiled metal device that returns to shape after being compressed.",
+          "primary_translation": "Muwelye / Espiral na bakal",
+          "register": "Technical",
+          "examples": [
+            { "source": "The mattress has broken steel springs.", "translated": "Sira na ang mga muwelye ng kutson." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_plant",
+      "headword": "plant",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "plants, planted, planting",
+      "related_words": "halaman, tanim, planta",
+      "searchable_forms": "plants, planted, planting",
+      "pronunciation": { "ipa": "/plænt/", "syllabication": "plant", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A living organism such as a tree, herb, or flower that grows in soil or water.",
+          "primary_translation": "Halaman",
+          "register": "Standard",
+          "examples": [
+            { "source": "Water the indoor plants every morning.", "translated": "Diligan ang mga halaman sa loob ng bahay tuwing umaga." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To place seeds or seedlings into soil to grow.",
+          "primary_translation": "Magtanim / Itanim",
+          "register": "Standard",
+          "examples": [
+            { "source": "Volunteers will plant rice seedlings this weekend.", "translated": "Magtatanim ng palay ang mga boluntaryo ngayong katapusan ng linggo." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Noun",
+          "definition": "An industrial factory or power generation facility.",
+          "primary_translation": "Planta / Pagawaan",
+          "register": "Technical",
+          "examples": [
+            { "source": "The solar power plant supplies electricity to three towns.", "translated": "Ang plantang solar ay nagbibigay ng koryente sa tatlong bayan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_bar",
+      "headword": "bar",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "bars, barred, barring",
+      "related_words": "bareta, hadlang, inuman",
+      "searchable_forms": "bars, barred, barring",
+      "pronunciation": { "ipa": "/bɑɹ/", "syllabication": "bar", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A solid rectangular piece of soap, chocolate, or metal.",
+          "primary_translation": "Bareta / Pirasong parihaba",
+          "register": "Standard",
+          "examples": [
+            { "source": "Buy a bar of laundry soap at the store.", "translated": "Bumili ka ng isang baretang sabong panlaba sa tindahan." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "The legal profession or qualifying examination for lawyers.",
+          "primary_translation": "Pagsusulit sa pagkaabogado / Samahan ng mga abogado",
+          "register": "Legal",
+          "examples": [
+            { "source": "She passed the Philippine Bar Exam with honors.", "translated": "Pumasa siya sa Philippine Bar Exam nang may karangalan." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To block, prohibit, or exclude someone from entering.",
+          "primary_translation": "Harangan / Ipagbawal",
+          "register": "Standard",
+          "examples": [
+            { "source": "Guards barred unauthorized visitors from the gate.", "translated": "Hinarangan ng mga guwardiya ang mga hindi awtorisadong bisita sa tarangkahan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_date",
+      "headword": "date",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "dates, dated, dating",
+      "related_words": "petsa, tipanan, prutas",
+      "searchable_forms": "dates, dated, dating",
+      "pronunciation": { "ipa": "/deɪt/", "syllabication": "date", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The day of the month and year specified on a calendar.",
+          "primary_translation": "Petsa",
+          "register": "Standard",
+          "examples": [
+            { "source": "Write today's date at the top of the form.", "translated": "Isulat ang petsa ngayon sa itaas ng porma." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A planned romantic or social outing between two people.",
+          "primary_translation": "Tipanan / Deit",
+          "register": "Conversational",
+          "examples": [
+            { "source": "They went on a dinner date by the bay.", "translated": "Nagpunta sila sa isang hapunang tipanan sa tabi ng look." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Noun",
+          "definition": "The sweet dark fruit of the date palm tree.",
+          "primary_translation": "Datiles (bunga ng palma)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Dried dates are sweet and rich in fiber.", "translated": "Matamis at mayaman sa hibla ang pinatuyong datiles." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_seal",
+      "headword": "seal",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "seals, sealed, sealing",
+      "related_words": "selyo, poka, sara",
+      "searchable_forms": "seals, sealed, sealing",
+      "pronunciation": { "ipa": "/siːl/", "syllabication": "seal", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An official emblem, wax stamp, or mark confirming authenticity.",
+          "primary_translation": "Selyo / Tatak",
+          "register": "Formal",
+          "examples": [
+            { "source": "The diploma bears the university's official seal.", "translated": "Taglay ng diploma ang opisyal na selyo ng unibersidad." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To close or fasten an envelope or container tightly.",
+          "primary_translation": "Isara nang mahigpit / Selyuhan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Seal the jar so the cookies stay crisp.", "translated": "Isara nang mahigpit ang garapon upang manatiling malutong ang mga biskuwit." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Noun",
+          "definition": "A fish-eating marine mammal with flippers.",
+          "primary_translation": "Poka (hayop-dagat)",
+          "register": "Standard",
+          "examples": [
+            { "source": "A harbor seal rested on the rocky shore.", "translated": "Nagpahinga ang isang poka sa mabatong baybayin." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_ring",
+      "headword": "ring",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "rings, rang, rung, ringing",
+      "related_words": "singsing, tunog, bilog",
+      "searchable_forms": "rings, rang, rung, ringing",
+      "pronunciation": { "ipa": "/ɹɪŋ/", "syllabication": "ring", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A small circular band worn on a finger as jewelry.",
+          "primary_translation": "Singsing",
+          "register": "Standard",
+          "examples": [
+            { "source": "She wore her grandmother's gold ring.", "translated": "Suot niya ang gintong singsing ng kaniyang lola." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To make a clear resonant sound like a bell or telephone.",
+          "primary_translation": "Tumunog / Patunugin",
+          "register": "Standard",
+          "examples": [
+            { "source": "The school bell rang at eight o'clock.", "translated": "Tumunog ang kampana ng paaralan nang alas-otso." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_fine",
+      "headword": "fine",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective / Noun",
+      "register": "Standard",
+      "inflections": "finer, finest, fines",
+      "related_words": "maayos, pino, multa",
+      "searchable_forms": "finer, finest, fines",
+      "pronunciation": { "ipa": "/faɪn/", "syllabication": "fine", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Satisfactory, healthy, or doing well.",
+          "primary_translation": "Maayos / Mabuti",
+          "register": "Standard",
+          "examples": [
+            { "source": "I am fine today, thank you.", "translated": "Maayos naman ako ngayon, salamat." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A sum of money paid as a legal penalty for breaking a rule or law.",
+          "primary_translation": "Multa",
+          "register": "Legal",
+          "examples": [
+            { "source": "The driver paid a fine for illegal parking.", "translated": "Nagbayad ng multa ang tsuper dahil sa maling pagparada." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Adjective",
+          "definition": "Consisting of very small particles or delicate threads.",
+          "primary_translation": "Pino",
+          "register": "Standard",
+          "examples": [
+            { "source": "Boracay is known for its fine white sand.", "translated": "Kilala ang Boracay sa pinong puting buhangin nito." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_well",
+      "headword": "well",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adverb / Adjective / Noun",
+      "register": "Standard",
+      "inflections": "wells",
+      "related_words": "mabuti, maayos, balon",
+      "searchable_forms": "wells",
+      "pronunciation": { "ipa": "/wɛl/", "syllabication": "well", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adverb",
+          "definition": "In a skillful, thorough, or satisfactory manner.",
+          "primary_translation": "Nang mabuti / Nang maayos",
+          "register": "Standard",
+          "examples": [
+            { "source": "She speaks Tagalog very well.", "translated": "Napakahusay niyang magsalita ng Tagalog." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Adjective",
+          "definition": "In good physical health; recovered from sickness.",
+          "primary_translation": "Magaling / Malusog",
+          "register": "Standard",
+          "examples": [
+            { "source": "The patient feels well enough to go home.", "translated": "Magaling na ang pakiramdam ng pasyente upang makauwi." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Noun",
+          "definition": "A deep hole dug into the ground to obtain water or oil.",
+          "primary_translation": "Balon",
+          "register": "Standard",
+          "examples": [
+            { "source": "The village drew clean water from a deep well.", "translated": "Kumukuha ang nayon ng malinis na tubig mula sa malalim na balon." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_head",
+      "headword": "head",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "heads, headed, heading",
+      "related_words": "ulo, pinuno, tungo",
+      "searchable_forms": "heads, headed, heading",
+      "pronunciation": { "ipa": "/hɛd/", "syllabication": "head", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The upper part of the human or animal body containing the brain and eyes.",
+          "primary_translation": "Ulo",
+          "register": "Standard",
+          "examples": [
+            { "source": "Wear a helmet to protect your head.", "translated": "Magsuot ng helmet upang protektahan ang iyong ulo." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A person in charge of a department, school, or group.",
+          "primary_translation": "Pinuno / Puno",
+          "register": "Formal",
+          "examples": [
+            { "source": "She is the head of the linguistics department.", "translated": "Siya ang pinuno ng departamento ng lingguwistika." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To move or travel toward a specified destination.",
+          "primary_translation": "Tumungo / Magpunta",
+          "register": "Standard",
+          "examples": [
+            { "source": "We are heading north toward Ilocos.", "translated": "Patungo kami sa hilaga papuntang Ilocos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_point",
+      "headword": "point",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "points, pointed, pointing",
+      "related_words": "tulis, punto, turo",
+      "searchable_forms": "points, pointed, pointing",
+      "pronunciation": { "ipa": "/pɔɪnt/", "syllabication": "point", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A key argument, idea, or purpose in a discussion.",
+          "primary_translation": "Punto / Pangunahing kaisipan",
+          "register": "Standard",
+          "examples": [
+            { "source": "You raised an important point during the meeting.", "translated": "Nagbanggit ka ng isang mahalagang punto sa pulong." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A sharp tapered tip of an object such as a pencil or needle.",
+          "primary_translation": "Tulis / Dulo",
+          "register": "Standard",
+          "examples": [
+            { "source": "Be careful with the sharp point of the scissors.", "translated": "Mag-ingat sa matulis na dulo ng gunting." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Verb",
+          "definition": "To direct attention toward something using a finger or indicator.",
+          "primary_translation": "Ituro",
+          "register": "Standard",
+          "examples": [
+            { "source": "The guide pointed toward the old church.", "translated": "Itinuro ng gabay ang lumang simbahan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_watch",
+      "headword": "watch",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "watches, watched, watching",
+      "related_words": "nood, bantay, relo",
+      "searchable_forms": "watches, watched, watching",
+      "pronunciation": { "ipa": "/wɑtʃ/", "syllabication": "watch", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To look at or observe an event, film, or performance attentively.",
+          "primary_translation": "Manood / Panoorin",
+          "register": "Standard",
+          "examples": [
+            { "source": "Let us watch the cultural dance tonight.", "translated": "Manood tayo ng sayaw pangkultura ngayong gabi." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A small timepiece worn on the wrist.",
+          "primary_translation": "Relo / Relos",
+          "register": "Standard",
+          "examples": [
+            { "source": "My wristwatch stopped because the battery died.", "translated": "Tumigil ang relo ko dahil naubos ang baterya." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_fall",
+      "headword": "fall",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "falls, fell, fallen, falling",
+      "related_words": "hulog, laglag, taglagas",
+      "searchable_forms": "falls, fell, fallen, falling",
+      "pronunciation": { "ipa": "/fɔl/", "syllabication": "fall", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To drop downward from a higher position under gravity.",
+          "primary_translation": "Mahulog / Bumagsak",
+          "register": "Standard",
+          "examples": [
+            { "source": "Dry leaves fell onto the quiet path.", "translated": "Nahulog ang mga tuyong dahon sa tahimik na landas." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "The autumn season between summer and winter.",
+          "primary_translation": "Taglagas",
+          "register": "Standard",
+          "examples": [
+            { "source": "The leaves turn golden in the fall.", "translated": "Nagiging ginto ang mga dahon tuwing taglagas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_park",
+      "headword": "park",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "parks, parked, parking",
+      "related_words": "parke, liwasan, parada",
+      "searchable_forms": "parks, parked, parking",
+      "pronunciation": { "ipa": "/pɑɹk/", "syllabication": "park", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A public green space or garden in a town or city for recreation.",
+          "primary_translation": "Parke / Liwasan",
+          "register": "Standard",
+          "examples": [
+            { "source": "Families walked around Rizal Park on Sunday.", "translated": "Naglakad-lakad ang mga pamilya sa Liwasang Rizal noong Linggo." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To bring a vehicle to a halt and leave it in a designated space.",
+          "primary_translation": "Iparada / Pumarada",
+          "register": "Standard",
+          "examples": [
+            { "source": "You may park your car near the main entrance.", "translated": "Maaari mong iparada ang iyong sasakyan malapit sa pangunahing pasukan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_draw",
+      "headword": "draw",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "draws, drew, drawn, drawing",
+      "related_words": "guhit, igib, tabla",
+      "searchable_forms": "draws, drew, drawn, drawing",
+      "pronunciation": { "ipa": "/dɹɔ/", "syllabication": "draw", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To produce a picture or diagram using pencil, pen, or crayon.",
+          "primary_translation": "Gumuhit / Iguhit",
+          "register": "Standard",
+          "examples": [
+            { "source": "The child drew a house with a garden.", "translated": "Iginuhit ng bata ang isang bahay na may hardin." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A contest ending with an equal score between competitors.",
+          "primary_translation": "Tabla / Patas na iskor",
+          "register": "Standard",
+          "examples": [
+            { "source": "The chess game ended in a draw.", "translated": "Nagtapos sa tabla ang laro ng ahedres." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_bill",
+      "headword": "bill",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "bills",
+      "related_words": "kuwenta, panukalang batas, tuka",
+      "searchable_forms": "bills",
+      "pronunciation": { "ipa": "/bɪl/", "syllabication": "bill", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A written statement of charges owed for goods, food, or utilities.",
+          "primary_translation": "Bayarin / Kuwenta",
+          "register": "Standard",
+          "examples": [
+            { "source": "May we have the restaurant bill, please?", "translated": "Puwede na po bang hingin ang kuwenta?" }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A draft of a proposed law presented to a legislature.",
+          "primary_translation": "Panukalang batas",
+          "register": "Legal",
+          "examples": [
+            { "source": "Congress debated the education reform bill.", "translated": "Tinalakay ng Kongreso ang panukalang batas sa reporma ng edukasyon." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Noun",
+          "definition": "A piece of paper currency (banknote).",
+          "primary_translation": "Papel na pera",
+          "alternative_translations": ["Salaping papel"],
+          "register": "Standard",
+          "examples": [
+            { "source": "She handed the cashier a hundred-peso bill.", "translated": "Iniabot niya sa kahera ang isang daang pisong papel." }
+          ]
+        },
+        {
+          "sense_number": 4,
+          "part_of_speech": "Noun",
+          "definition": "The hard pointed beak of a bird.",
+          "primary_translation": "Tuka",
+          "register": "Standard",
+          "examples": [
+            { "source": "The kingfisher caught a small fish with its sharp bill.", "translated": "Nakahuli ang piskador ng maliit na isda gamit ang matulis nitong tuka." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_bark",
+      "headword": "bark",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard",
+      "inflections": "barks, barked, barking",
+      "related_words": "tahol, balat ng kahoy",
+      "searchable_forms": "barks, barked, barking",
+      "pronunciation": { "ipa": "/bɑɹk/", "syllabication": "bark", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb / Noun",
+          "definition": "The sharp vocal sound made by a dog.",
+          "primary_translation": "Tumahol / Tahol",
+          "register": "Standard",
+          "examples": [
+            { "source": "The dog barked when someone knocked at the gate.", "translated": "Tumahol ang aso nang may kumatok sa tarangkahan." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "The tough protective outer covering of a tree trunk and branches.",
+          "primary_translation": "Balat ng kahoy / Balat ng puno",
+          "register": "Standard",
+          "examples": [
+            { "source": "Cinnamon spice comes from tree bark.", "translated": "Nagmumula ang pampalasang kanela sa balat ng puno." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kita",
+      "headword": "kita",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri / Panghalip",
+      "register": "Standard",
+      "inflections": "kumita, kinikita, nakita, makita",
+      "related_words": "sahod, paningin, mahal kita",
+      "searchable_forms": "kumita, kinikita, nakita, makita, nakikita",
+      "pronunciation": { "syllabication": "ki·ta (income / visible / I-to-you)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Salaping nakukuha mula sa trabaho, negosyo, o pamumuhunan.",
+          "primary_translation": "Income / earnings / profit",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tumaas ang kita ng tindahan ngayong buwan.", "translated": "The store's earnings increased this month." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pang-uri / Pandiwa (Visible / Seen)",
+          "definition": "Malinaw na natatanaw o namamasdan ng mata ('kitang-kita').",
+          "primary_translation": "Visible / seen",
+          "register": "Standard",
+          "examples": [
+            { "source": "Kita mula sa burol ang malawak na dagat.", "translated": "The wide sea is visible from the hill." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Panghalip (Portmanteau Pronoun)",
+          "definition": "Pinagsamang panghalip na 'ko + ikaw' (ako sa iyo), gaya sa 'Mahal kita'.",
+          "primary_translation": "I (acting on) you",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tutulungan kita sa iyong takdang-aralin.", "translated": "I will help you with your homework." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_galing",
+      "headword": "galing",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri / Pang-ukol",
+      "register": "Standard",
+      "inflections": "magaling, gumaling, nanggaling",
+      "related_words": "husay, lunas, mula",
+      "searchable_forms": "magaling, gumaling, gagaling, nanggaling",
+      "pronunciation": { "syllabication": "ga·ling", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Mataas na husay, talino, o kakayahan sa pagganap.",
+          "primary_translation": "Skill / excellence / talent",
+          "register": "Standard",
+          "examples": [
+            { "source": "Hinangaan ang galing ng mga batang musikero.", "translated": "The skill of the young musicians was admired." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa (Verb root)",
+          "definition": "Pagbabalik ng kalusugan matapos magkasakit ('gumaling').",
+          "primary_translation": "Recovery / healing",
+          "register": "Standard",
+          "examples": [
+            { "source": "Mabilis siyang gumaling dahil sa tamang gamot.", "translated": "She recovered quickly thanks to the right medicine." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Pang-ukol (Preposition)",
+          "definition": "Nagmula o buhat sa isang pook o tao ('galing sa').",
+          "primary_translation": "From / originating from",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ang liham na ito ay galing sa Cebu.", "translated": "This letter came from Cebu." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sakit",
+      "headword": "sakit",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri",
+      "register": "Standard",
+      "inflections": "masakit (painful), nagkasakit (fell ill)",
+      "related_words": "karamdaman, kirot, lunas",
+      "searchable_forms": "masakit, nagkasakit, magkasakit, kasakitan",
+      "pronunciation": { "syllabication": "sa·kit (illness: stress 2nd syllable / pain: acute)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Karamdaman o hindi maayos na kalagayan ng katawan.",
+          "primary_translation": "Illness / disease / sickness",
+          "register": "Standard",
+          "examples": [
+            { "source": "Umiinom siya ng bitamina upang makaiwas sa sakit.", "translated": "He takes vitamins to prevent illness." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Kirot sa katawan o hapdi ng damdamin.",
+          "primary_translation": "Pain / ache / hurt",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nakaramdam siya ng matinding sakit sa likod.", "translated": "She felt severe pain in her back." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pasa",
+      "headword": "pasa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "pumasa, ipasa, pinasa, mapasa",
+      "related_words": "pagsusulit, pasa sa balat, abot",
+      "searchable_forms": "pumasa, papasa, ipasa, pinasa",
+      "pronunciation": { "syllabication": "pa·sa", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb root)",
+          "definition": "Pagtamo ng sapat na marka upang makapagtapos o makalusot sa pagsusulit.",
+          "primary_translation": "Pass (an exam or requirement)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Pumasa siya sa pagsusulit sa unibersidad.", "translated": "She passed the university entrance exam." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Maiitim o lilang marka sa balat dulot ng pagkabunggo o pagkakabugbog.",
+          "primary_translation": "Bruise",
+          "context_usage": "Pronounced with stress and glottal stop /paˈsaʔ/.",
+          "register": "Standard",
+          "examples": [
+            { "source": "May pasa siya sa tuhod matapos madulas.", "translated": "He has a bruise on his knee after slipping." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Pandiwa (Verb root)",
+          "definition": "Pag-abot o paglilipat ng bagay (gaya ng bola o papel) sa iba.",
+          "primary_translation": "Pass / hand over / forward",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ipasa mo ang bola sa kakampi mo.", "translated": "Pass the ball to your teammate." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_asa",
+      "headword": "asa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "umasa, umaasa, aasa, pag-asa",
+      "related_words": "pag-asa, tiwala, sandigan",
+      "searchable_forms": "umasa, umaasa, aasa, pag-asa",
+      "pronunciation": { "syllabication": "a·sa", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa / Pangngalan",
+          "definition": "Paghihintay nang may pananalig na mangyayari ang isang mabuting bagay.",
+          "primary_translation": "Hope / expectation",
+          "register": "Standard",
+          "examples": [
+            { "source": "Umaasa kaming gaganda ang panahon bukas.", "translated": "We hope the weather will improve tomorrow." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa",
+          "definition": "Pagtitiwala o pagsandal sa tulong ng iba.",
+          "primary_translation": "Depend / rely on",
+          "register": "Standard",
+          "examples": [
+            { "source": "Huwag umasa lamang sa swerte; magsikap ka.", "translated": "Do not rely only on luck; work hard." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_ulo",
+      "headword": "ulo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "pangulo (president), ulohan (headboard/heading)",
+      "related_words": "pangulo, isip, pinuno",
+      "searchable_forms": "pangulo, ulohan",
+      "pronunciation": { "syllabication": "u·lo", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Itaas na bahagi ng katawan ng tao o hayop na kinaroroonan ng utak.",
+          "primary_translation": "Head (anatomical)",
+          "register": "Standard",
+          "examples": [
+            { "source": "Masakit ang kaniyang ulo dahil kulang sa tulog.", "translated": "His head aches from lack of sleep." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pinuno o pamagat sa itaas ng ulat ('pangulo' / 'ulo ng balita').",
+          "primary_translation": "Leader / headline / top heading",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nasa ulo ng balita ang tagumpay ng mga mag-aaral.", "translated": "The students' victory was in the news headline." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_huli",
+      "headword": "huli",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri / Pandiwa (Adjective / Verb)",
+      "register": "Standard",
+      "inflections": "nahuli, mahuli, humuli, panghuli",
+      "related_words": "atrasado, dakip, dulo",
+      "searchable_forms": "nahuli, mahuli, humuli, panghuli, hulihin",
+      "pronunciation": { "syllabication": "hu·li (late/last) / hu·liʔ (catch)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri",
+          "definition": "Lampas na sa itinakdang oras; naantala.",
+          "primary_translation": "Late / tardy",
+          "register": "Standard",
+          "examples": [
+            { "source": "Nahuli siya sa klase dahil sa trapiko.", "translated": "He was late for class because of traffic." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa / Pangngalan",
+          "definition": "Pagdakip o pagkuha ng isda, hayop, o maysala.",
+          "primary_translation": "Catch / capture",
+          "register": "Standard",
+          "examples": [
+            { "source": "Maraming huli ang mga mangingisda kaninang madaling araw.", "translated": "The fishermen had a large catch early this morning." }
+          ]
+        },
+        {
+          "sense_number": 3,
+          "part_of_speech": "Pang-uri",
+          "definition": "Pinakapanapos o nasa pinakadulo ng pagkakasunod-sunod.",
+          "primary_translation": "Last / final",
+          "register": "Standard",
+          "examples": [
+            { "source": "Ito ang huling kabanata ng nobela.", "translated": "This is the final chapter of the novel." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tuyo",
+      "headword": "tuyo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri / Pangngalan (Adjective / Noun)",
+      "register": "Standard",
+      "inflections": "matuyo, natuyo, patuyuin",
+      "related_words": "basa, isda, almusal",
+      "searchable_forms": "natuyo, matuyo, patuyuin, tuyong",
+      "pronunciation": { "syllabication": "tu·yoʔ", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri",
+          "definition": "Walang tubig o halumigmig.",
+          "primary_translation": "Dry",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tuyo na ang mga damit sa sampayan.", "translated": "The clothes on the clothesline are dry now." }
+          ],
+          "antonyms": ["basa"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pinatuyo at inasnang isda na karaniwang ulam sa almusal sa Pilipinas.",
+          "primary_translation": "Salted dried fish (Filipino breakfast dish)",
+          "register": "Cultural / Culinary",
+          "examples": [
+            { "source": "Masarap ang tuyo kasabay ng sinangag at kamatis.", "translated": "Salted dried fish is delicious with garlic fried rice and tomatoes." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tanim",
+      "headword": "tanim",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa",
+      "register": "Standard",
+      "inflections": "magtanim, nagtanim, nagtatanim, itanim",
+      "related_words": "halaman, punla, bukid",
+      "searchable_forms": "magtanim, nagtanim, nagtatanim, itanim, itinanim",
+      "pronunciation": { "syllabication": "ta·nim", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandiwa",
+          "definition": "Halamang inilagay sa lupa upang lumaki o tumubo.",
+          "primary_translation": "Plant / crop / sow",
+          "register": "Standard",
+          "examples": [
+            { "source": "Marami kaming tanim na gulay sa likod-bahay.", "translated": "We have many vegetable plants in the backyard." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa (Idiomatic)",
+          "definition": "Pagtatago ng hinanakit o sama ng loob ('magtanim ng galit').",
+          "primary_translation": "Harbor / hold (a grudge)",
+          "register": "Idiomatic",
+          "examples": [
+            { "source": "Huwag kang magtanim ng galit sa iyong kapuwa.", "translated": "Do not harbor anger toward your neighbor." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sikat",
+      "headword": "sikat",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri",
+      "register": "Standard",
+      "inflections": "sumikat, sisikat, kasikatan",
+      "related_words": "araw, kilala, liwanag",
+      "searchable_forms": "sumikat, sumisikat, sisikat, kasikatan",
+      "pronunciation": { "syllabication": "si·kat (sunrise: stress 1st) / si·kat (famous: stress 2nd)", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandiwa",
+          "definition": "Paglitaw o liwanag ng araw sa umaga ('pagsikat ng araw').",
+          "primary_translation": "Sunrise / sunbeams / rise",
+          "register": "Standard",
+          "examples": [
+            { "source": "Napanood namin ang pagsikat ng araw sa dalampasigan.", "translated": "We watched the sunrise on the shore." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pang-uri",
+          "definition": "Kilalang-kilala at hinahangaan ng maraming tao.",
+          "primary_translation": "Famous / popular / well-known",
+          "register": "Standard",
+          "examples": [
+            { "source": "Sikat ang baybaying ito sa mga manlalakbay.", "translated": "This beach is famous among travelers." }
+          ]
+        }
+      ]
+    }
+  ]
+}

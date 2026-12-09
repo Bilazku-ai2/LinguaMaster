@@ -57,12 +57,17 @@ object TranslationAccuracyEngine {
             val translatedText = json.optString("translated_text", "").trim()
             val literalTranslation = json.optString("literal_translation", "").trim()
             val explanationOfMeaning = json.optString("explanation_of_meaning", "").trim()
-            val ambiguityWarning = json.optString("ambiguity_warning", "").trim()
+            val rawAmbiguityWarning = json.optString("ambiguity_warning", "").trim()
                 .takeIf { it.isNotBlank() && !it.equals("none", ignoreCase = true) && !it.equals("null", ignoreCase = true) }
             val rawConfidence = json.optString("confidence_level", "").trim()
             val confidenceLevel = allowedConfidenceLevels.firstOrNull {
                 it.equals(rawConfidence, ignoreCase = true)
             } ?: throw IllegalArgumentException("Invalid or missing confidence_level: '$rawConfidence'")
+            val ambiguityWarning = rawAmbiguityWarning ?: if (confidenceLevel != "High") {
+                "This translation needs additional context; review the alternative translations and register notes below."
+            } else {
+                null
+            }
 
             require(originalText.isNotBlank()) { "Missing required field: original_text" }
             require(detectedLanguage.isNotBlank()) { "Missing required field: detected_language" }
@@ -137,7 +142,12 @@ object TranslationAccuracyEngine {
     private fun isAcceptableReference(ref: String): Boolean {
         if (ref.isBlank()) return false
         val lower = ref.lowercase()
-        if ("placeholder" in lower || "example.com" in lower || "fabricated" in lower) return false
+        val forbiddenTokens = listOf(
+            "placeholder", "example.com", "fabricated", "synthetic",
+            "made up", "made-up", "unverified", "fake", "lorem", "n/a",
+            "100%", "100 percent", "guaranteed accurate"
+        )
+        if (forbiddenTokens.any { it in lower }) return false
         return true
     }
 }

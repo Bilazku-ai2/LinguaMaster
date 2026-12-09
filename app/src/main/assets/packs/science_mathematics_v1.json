@@ -1,0 +1,713 @@
+{
+  "pack_id": "kwf_science_mathematics_v1",
+  "name": "Science & Mathematics Academic Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & STEM Bilingual Reference",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_science",
+      "headword": "science",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "sciences, scientific, scientist",
+      "related_words": "agham, eksperimento, kalikasan",
+      "searchable_forms": "sciences, scientific, scientist",
+      "pronunciation": { "ipa": "/ˈsaɪəns/", "syllabication": "sci·ence", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Systematic study of the physical and natural world through observation and experiment.",
+          "primary_translation": "Agham",
+          "alternative_translations": ["Siyensiya"],
+          "register": "Academic",
+          "examples": [
+            { "source": "Science helps explain natural phenomena.", "translated": "Tumutulong ang agham na ipaliwanag ang mga likas na pangyayari." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_mathematics",
+      "headword": "mathematics",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "mathematical, math",
+      "related_words": "sipnayan, matematika, bilang",
+      "searchable_forms": "math, mathematical",
+      "pronunciation": { "syllabication": "math·e·mat·ics", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The abstract science of numbers, quantities, shapes, and structures.",
+          "primary_translation": "Matematika / Sipnayan",
+          "register": "Academic",
+          "examples": [
+            { "source": "Mathematics is essential in engineering and finance.", "translated": "Mahalaga ang matematika sa inhinyeriya at pananalapi." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_equation",
+      "headword": "equation",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "equations",
+      "related_words": "tumbasan, ekwasyon, matematika",
+      "searchable_forms": "equations",
+      "pronunciation": { "syllabication": "e·qua·tion", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A mathematical statement asserting the equality of two expressions.",
+          "primary_translation": "Tumbasan / Ekwasyon",
+          "register": "Academic",
+          "examples": [
+            { "source": "Solve the linear equation for x.", "translated": "Lutasin ang linyar na tumbasan para sa x." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_angle",
+      "headword": "angle",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Academic",
+      "inflections": "angles",
+      "related_words": "anggulo, sihang, tatsulok",
+      "searchable_forms": "angles",
+      "pronunciation": { "ipa": "/ˈæŋɡəl/", "syllabication": "an·gle", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The geometric space formed between two intersecting lines or planes.",
+          "primary_translation": "Anggulo / Sihang",
+          "register": "Academic",
+          "examples": [
+            { "source": "A right angle measures ninety degrees.", "translated": "Sumusukat ng siyamnapung digri ang isang anggulong rektanggulo." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A particular perspective or approach to an issue.",
+          "primary_translation": "Pananaw / Perspektiba",
+          "register": "Standard",
+          "examples": [
+            { "source": "Let us examine the issue from another angle.", "translated": "Suriin natin ang usapin mula sa ibang anggulo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_energy",
+      "headword": "energy",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Academic",
+      "inflections": "energies, energetic",
+      "related_words": "enerhiya, lakas, koryente",
+      "searchable_forms": "energies, energetic",
+      "pronunciation": { "syllabication": "en·er·gy", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The capacity of a physical system to perform work; also personal vitality.",
+          "primary_translation": "Enerhiya / Lakas",
+          "register": "Standard",
+          "examples": [
+            { "source": "Solar panels convert sunlight into electrical energy.", "translated": "Ginagawang enerhiyang koryente ng mga solar panel ang sikat ng araw." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_atom",
+      "headword": "atom",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "atoms, atomic",
+      "related_words": "atomo, sangkap, selula",
+      "searchable_forms": "atoms, atomic",
+      "pronunciation": { "ipa": "/ˈætəm/", "syllabication": "at·om", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The basic unit of a chemical element consisting of a nucleus and electrons.",
+          "primary_translation": "Atomo",
+          "register": "Academic",
+          "examples": [
+            { "source": "A water molecule contains two hydrogen atoms and one oxygen atom.", "translated": "Ang molekula ng tubig ay binubuo ng dalawang atomo ng hidroheno at isang atomo ng oksiheno." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_gravity",
+      "headword": "gravity",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "gravitational",
+      "related_words": "grabidad, puwersa, bigat",
+      "searchable_forms": "gravitational",
+      "pronunciation": { "syllabication": "grav·i·ty", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The fundamental attractive force pulling objects with mass toward one another.",
+          "primary_translation": "Grabidad",
+          "register": "Academic",
+          "examples": [
+            { "source": "Gravity keeps the planets in orbit around the sun.", "translated": "Pinananatili ng grabidad ang mga planeta sa kanilang pag-ikot sa araw." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_cell",
+      "headword": "cell",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic / Standard",
+      "inflections": "cells, cellular",
+      "related_words": "selula, sihay, baterya",
+      "searchable_forms": "cells, cellular",
+      "pronunciation": { "ipa": "/sɛl/", "syllabication": "cell", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The smallest structural and functional unit of living organisms.",
+          "primary_translation": "Selula / Sihay",
+          "register": "Academic",
+          "examples": [
+            { "source": "Plant cells have rigid outer cell walls.", "translated": "May matitibay na pader ng selula ang mga selula ng halaman." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "A small room in a prison or a unit converting chemical energy into electricity.",
+          "primary_translation": "Selda / Baterya",
+          "register": "Standard",
+          "examples": [
+            { "source": "Each solar cell generates a small voltage.", "translated": "Lumilikha ng maliit na boltahe ang bawat solar cell." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_experiment",
+      "headword": "experiment",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Academic",
+      "inflections": "experiments, experimented, experimenting",
+      "related_words": "eksperimento, pagsusuri, laboratoryo",
+      "searchable_forms": "experiments, experimented, experimenting",
+      "pronunciation": { "syllabication": "ex·per·i·ment", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A controlled scientific procedure carried out to test a hypothesis.",
+          "primary_translation": "Eksperimento / Pagsubok sa agham",
+          "register": "Academic",
+          "examples": [
+            { "source": "The students recorded data from their chemistry experiment.", "translated": "Itinala ng mga mag-aaral ang datos mula sa kanilang eksperimento sa kimika." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_fraction",
+      "headword": "fraction",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Academic",
+      "inflections": "fractions",
+      "related_words": "praksiyon, hatimbilang, bahagi",
+      "searchable_forms": "fractions",
+      "pronunciation": { "syllabication": "frac·tion", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A numerical quantity representing part of a whole (numerator over denominator).",
+          "primary_translation": "Hatimbilang / Praksiyon",
+          "register": "Academic",
+          "examples": [
+            { "source": "One-half is a simple fraction.", "translated": "Ang kalahati ay isang simpleng hatimbilang." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_temperature",
+      "headword": "temperature",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Academic",
+      "inflections": "temperatures",
+      "related_words": "temperatura, init, lamig, lagnat",
+      "searchable_forms": "temperatures",
+      "pronunciation": { "syllabication": "tem·per·a·ture", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The degree or intensity of heat present in a substance, air, or human body.",
+          "primary_translation": "Temperatura",
+          "register": "Standard",
+          "examples": [
+            { "source": "The nurse checked the child's body temperature.", "translated": "Sinuri ng nars ang temperatura ng katawan ng bata." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_force",
+      "headword": "force",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Standard / Academic",
+      "inflections": "forces, forced, forcing",
+      "related_words": "puwersa, lakas, pilit",
+      "searchable_forms": "forces, forced, forcing",
+      "pronunciation": { "ipa": "/fɔɹs/", "syllabication": "force", "locale_tag": "en-US", "is_ipa_verified": true },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A push or pull interaction capable of changing an object's motion.",
+          "primary_translation": "Puwersa / Lakas",
+          "register": "Academic",
+          "examples": [
+            { "source": "Friction is a force that opposes sliding motion.", "translated": "Ang alitan ay isang puwersang sumasalungat sa paggalaw." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To compel someone to act against their will.",
+          "primary_translation": "Pilitin / Puwersahin",
+          "register": "Standard",
+          "examples": [
+            { "source": "Heavy rain forced us to cancel the outdoor game.", "translated": "Napilitan kaming kanselahin ang laro sa labas dahil sa malakas na ulan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_liquid",
+      "headword": "liquid",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Adjective",
+      "register": "Standard / Academic",
+      "inflections": "liquids",
+      "related_words": "likido, tubig, solido",
+      "searchable_forms": "liquids",
+      "pronunciation": { "syllabication": "liq·uid", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A state of matter that flows freely and takes the shape of its container.",
+          "primary_translation": "Likido",
+          "register": "Academic",
+          "examples": [
+            { "source": "Water becomes a liquid when ice melts.", "translated": "Nagiging likido ang tubig kapag natunaw ang yelo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_solid",
+      "headword": "solid",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Adjective",
+      "register": "Standard / Academic",
+      "inflections": "solids",
+      "related_words": "solido, matibay, matigas",
+      "searchable_forms": "solids",
+      "pronunciation": { "syllabication": "sol·id", "locale_tag": "en-US", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun / Adjective",
+          "definition": "A state of matter with firm shape and volume; also sturdy or reliable.",
+          "primary_translation": "Solido / Matibay",
+          "register": "Academic",
+          "examples": [
+            { "source": "Ice is water in its solid state.", "translated": "Ang yelo ay tubig sa anyong solido nito." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_sipnayan",
+      "headword": "sipnayan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic / Formal",
+      "related_words": "matematika, tumbasan, bilang",
+      "searchable_forms": "matematika",
+      "pronunciation": { "syllabication": "sip·na·yan", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pormal na salitang Filipino para sa matematika (agham ng mga bilang at sukat).",
+          "primary_translation": "Mathematics",
+          "register": "Academic",
+          "examples": [
+            { "source": "Mahusay siya sa sipnayan at liknayan.", "translated": "She excels in mathematics and physics." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tumbasan",
+      "headword": "tumbasan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "related_words": "sipnayan, ekwasyon",
+      "searchable_forms": "ekwasyon",
+      "pronunciation": { "syllabication": "tum·ba·san", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pahayag na pang-matematika na nagsasaad ng pagkakapantay ng dalawang halaga.",
+          "primary_translation": "Equation",
+          "register": "Academic",
+          "examples": [
+            { "source": "Balansihin ang kemikal na tumbasan.", "translated": "Balance the chemical equation." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_anggulo",
+      "headword": "anggulo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic / Standard",
+      "related_words": "tatsulok, pananaw",
+      "searchable_forms": "sihang",
+      "pronunciation": { "syllabication": "ang·gu·lo", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Espasyo sa pagitan ng dalawang linyang nagtatagpo sa isang punto.",
+          "primary_translation": "Angle",
+          "register": "Academic",
+          "examples": [
+            { "source": "Sukatin ang tatlong anggulo ng tatsulok.", "translated": "Measure the three angles of the triangle." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_enerhiya",
+      "headword": "enerhiya",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic / Standard",
+      "related_words": "lakas, puwersa, koryente",
+      "searchable_forms": "lakas",
+      "pronunciation": { "syllabication": "e·ner·hi·ya", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Kakayahang gumawa ng gawain o magdulot ng pagbabago sa pisika; sigla ng katawan.",
+          "primary_translation": "Energy",
+          "register": "Academic",
+          "examples": [
+            { "source": "Pinag-aaralan nila ang malinis na pinagkukunan ng enerhiya.", "translated": "They are studying clean sources of energy." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_grabidad",
+      "headword": "grabidad",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "related_words": "puwersa, agham",
+      "searchable_forms": "hila ng daigdig",
+      "pronunciation": { "syllabication": "gra·bi·dad", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Likas na puwersang humihila sa mga bagay patungo sa sentro ng planeta o iba pang katawang may bigat.",
+          "primary_translation": "Gravity",
+          "register": "Academic",
+          "examples": [
+            { "source": "Dahil sa grabidad, bumabagsak ang bagay sa lupa.", "translated": "Because of gravity, objects fall to the ground." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_selula",
+      "headword": "selula",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "related_words": "sihay, katawan, biyolohiya",
+      "searchable_forms": "sihay",
+      "pronunciation": { "syllabication": "se·lu·la", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Pinakamaliit na buhay na yunit ng isang organismo.",
+          "primary_translation": "Biological cell",
+          "register": "Academic",
+          "examples": [
+            { "source": "Gumamit sila ng mikroskopyo upang makita ang mga selula.", "translated": "They used a microscope to see the cells." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_eksperimento",
+      "headword": "eksperimento",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "inflections": "mag-eksperimento, pag-eeksperimento",
+      "related_words": "agham, laboratoryo",
+      "searchable_forms": "mag-eksperimento",
+      "pronunciation": { "syllabication": "eks·pe·ri·men·to", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Sistematikong pagsubok upang masuri ang isang hinuha o teorya.",
+          "primary_translation": "Experiment",
+          "register": "Academic",
+          "examples": [
+            { "source": "Matagumpay ang eksperimento sa laboratoryo.", "translated": "The laboratory experiment was successful." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_tatsulok",
+      "headword": "tatsulok",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Academic",
+      "related_words": "anggulo, sipnayan",
+      "searchable_forms": "triyanggulo",
+      "pronunciation": { "syllabication": "tat·su·lok", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Hugis heometriko na may tatlong gilid at tatlong sulok.",
+          "primary_translation": "Triangle",
+          "register": "Academic",
+          "examples": [
+            { "source": "May kabuoang 180 digri ang mga anggulo ng tatsulok.", "translated": "The angles of a triangle total 180 degrees." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bilang",
+      "headword": "bilang",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa / Pang-angkop",
+      "register": "Standard",
+      "inflections": "magbilang, binilang, bilangin",
+      "related_words": "numero, dami, sipnayan",
+      "searchable_forms": "magbilang, binilang, bilangin, kabilangan",
+      "pronunciation": { "syllabication": "bi·lang", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandiwa",
+          "definition": "Numero o kabuoang dami; pagtukoy ng dami ('magbilang').",
+          "primary_translation": "Number / count",
+          "register": "Standard",
+          "examples": [
+            { "source": "Pakibilang ang kabuoang dami ng mga aklat.", "translated": "Please count the total number of books." }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pang-ugnay (Preposition)",
+          "definition": "Sa tungkulin o katangian ng ('bilang guro' = as a teacher).",
+          "primary_translation": "As / in the role of",
+          "register": "Formal",
+          "examples": [
+            { "source": "Bilang mamamayan, igalang natin ang batas.", "translated": "As citizens, let us respect the law." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_temperatura",
+      "headword": "temperatura",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Academic",
+      "related_words": "init, lamig, lagnat",
+      "searchable_forms": "sukat ng init",
+      "pronunciation": { "syllabication": "tem·pe·ra·tu·ra", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Antas ng init o lamig ng katawan, bagay, o kapaligiran.",
+          "primary_translation": "Temperature",
+          "register": "Standard",
+          "examples": [
+            { "source": "Tumaas ang temperatura ngayong tanghali.", "translated": "The temperature rose this noon." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_puwersa",
+      "headword": "puwersa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Academic",
+      "related_words": "lakas, grabidad",
+      "searchable_forms": "pwersa, puwersahin",
+      "pronunciation": { "syllabication": "pu·wer·sa", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Lakas o kapangyarihang nagpapagalaw o pumipigil sa isang bagay.",
+          "primary_translation": "Force / strength",
+          "register": "Academic",
+          "examples": [
+            { "source": "Malakas ang puwersa ng hangin dulot ng bagyo.", "translated": "The force of the wind from the typhoon is strong." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_likido",
+      "headword": "likido",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri",
+      "register": "Academic",
+      "related_words": "tubig, solido",
+      "searchable_forms": "daloy",
+      "pronunciation": { "syllabication": "li·ki·do", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Anyo ng bagay na malayang dumadaloy gaya ng tubig o langis.",
+          "primary_translation": "Liquid",
+          "register": "Academic",
+          "examples": [
+            { "source": "Itabi ang mga likidong gamot sa malamig na lugar.", "translated": "Store liquid medicines in a cool place." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_solido",
+      "headword": "solido",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pang-uri",
+      "register": "Academic",
+      "related_words": "matibay, likido",
+      "searchable_forms": "matibay",
+      "pronunciation": { "syllabication": "so·li·do", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pang-uri",
+          "definition": "Anyo ng bagay na may tiyak na hugis at tigas; matibay.",
+          "primary_translation": "Solid",
+          "register": "Academic",
+          "examples": [
+            { "source": "Ang bato at kahoy ay mga halimbawa ng solido.", "translated": "Stone and wood are examples of solids." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_kalikasan",
+      "headword": "kalikasan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard",
+      "inflections": "Root: likas (natural)",
+      "related_words": "kapaligiran, kagubatan, likas",
+      "searchable_forms": "likas",
+      "pronunciation": { "syllabication": "ka·li·ka·san", "locale_tag": "fil-PH", "is_ipa_verified": false },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan",
+          "definition": "Ang likas na daigdig ng mga bundok, dagat, halaman, at hayop; katangian.",
+          "primary_translation": "Nature / natural environment",
+          "register": "Standard",
+          "examples": [
+            { "source": "Pangalagaan natin ang kalikasan para sa susunod na salinlahi.", "translated": "Let us protect nature for the next generation." }
+          ]
+        }
+      ]
+    }
+  ]
+}

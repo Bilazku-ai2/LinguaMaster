@@ -7,7 +7,9 @@ import com.example.data.database.AvailableBundledPack
 import com.example.data.database.entities.DictionaryEntryWithDetails
 import com.example.data.database.entities.DownloadedDictionaryPackEntity
 import com.example.data.database.entities.FavoriteWordEntity
+import com.example.data.database.entities.NotebookFolderEntity
 import com.example.data.database.entities.SearchHistoryEntity
+import com.example.data.database.entities.TranslationHistoryEntity
 import com.example.data.database.entities.VocabularyProgressEntity
 import com.example.data.preferences.LanguageDirection
 import com.example.data.preferences.SettingsRepository
@@ -22,6 +24,9 @@ import com.example.domain.grammar.GrammarLanguage
 import com.example.domain.grammar.GrammarRuleEngine
 import com.example.domain.pronunciation.PronunciationManager
 import com.example.domain.pronunciation.PronunciationState
+import com.example.domain.search.DictionaryWordComparison
+import com.example.domain.search.QueryClassification
+import com.example.domain.search.SmartSearchAnalysis
 import com.example.domain.translation.StructuredTranslationResult
 import com.example.domain.translation.TranslationRegister
 import com.example.ui.theme.FontSizeOption
@@ -72,6 +77,22 @@ class LinguaViewModel(
             .flatMapLatest { (q, dir) -> dictionaryRepo.searchOffline(q, dir) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
+    val smartSearchAnalysis: StateFlow<SmartSearchAnalysis> =
+        combine(_searchQuery, _activeDirection) { q, dir -> q to dir }
+            .flatMapLatest { (q, dir) -> dictionaryRepo.observeSmartSearch(q, dir) }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5000L),
+                SmartSearchAnalysis(
+                    query = "",
+                    classification = QueryClassification.EMPTY,
+                    exactMatches = emptyList(),
+                    contextualMatches = emptyList(),
+                    spellingSuggestions = emptyList(),
+                    extractedKeywords = emptyList()
+                )
+            )
+
     val searchSuggestions: StateFlow<List<String>> =
         combine(_searchQuery, _activeDirection) { q, dir -> q to dir }
             .flatMapLatest { (q, dir) -> dictionaryRepo.observeSuggestions(q, dir) }
@@ -95,11 +116,18 @@ class LinguaViewModel(
     val favorites: StateFlow<List<FavoriteWordEntity>> = dictionaryRepo.observeFavorites()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
+    val notebookFolders: StateFlow<List<NotebookFolderEntity>> = dictionaryRepo.observeNotebookFolders()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
+
     val recentSearches: StateFlow<List<SearchHistoryEntity>> = dictionaryRepo.observeRecentSearches()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
     val searchHistory: StateFlow<List<SearchHistoryEntity>> = dictionaryRepo.observeSearchHistory()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
+
+    val translationHistory: StateFlow<List<TranslationHistoryEntity>> =
+        dictionaryRepo.observeTranslationHistory()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
     val downloadedPacks: StateFlow<List<DownloadedDictionaryPackEntity>> =
         dictionaryRepo.observeDownloadedPacks()
@@ -138,6 +166,14 @@ class LinguaViewModel(
     val translationState: StateFlow<AsyncUiState<StructuredTranslationResult>> =
         _translationState.asStateFlow()
 
+    private val _activeTranslationComparisons =
+        MutableStateFlow<List<DictionaryWordComparison>>(emptyList())
+    val activeTranslationComparisons: StateFlow<List<DictionaryWordComparison>> =
+        _activeTranslationComparisons.asStateFlow()
+
+    private val _activeTranslationHistoryId = MutableStateFlow<Long?>(null)
+    val activeTranslationHistoryId: StateFlow<Long?> = _activeTranslationHistoryId.asStateFlow()
+
     // Grammar Checker state
     private val _grammarLanguage = MutableStateFlow(GrammarLanguage.ENGLISH)
     val grammarLanguage: StateFlow<GrammarLanguage> = _grammarLanguage.asStateFlow()
@@ -156,6 +192,23 @@ class LinguaViewModel(
     private val _availableBundledPacks = MutableStateFlow<List<AvailableBundledPack>>(emptyList())
     val availableBundledPacks: StateFlow<List<AvailableBundledPack>> =
         _availableBundledPacks.asStateFlow()
+
+    private val _appContext = MutableStateFlow<Context?>(null)
+
+    val matchingAvailablePacks: StateFlow<List<AvailableBundledPack>> =
+        combine(
+            _searchQuery,
+            _activeDirection,
+            downloadedPacks,
+            _appContext
+        ) { query, direction, installed, appCtx ->
+            if (appCtx == null || query.isBlank()) {
+                emptyList()
+            } else {
+                val installedIds = installed.map { it.packId }.toSet()
+                dictionaryRepo.findMatchingUninstalledPacks(appCtx, query, direction, installedIds)
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
     private val _syncInProgress = MutableStateFlow(false)
     val syncInProgress: StateFlow<Boolean> = _syncInProgress.asStateFlow()
@@ -176,9 +229,19 @@ class LinguaViewModel(
         }
     }
 
+    fun attachApplicationContext(context: Context) {
+        val appCtx = context.applicationContext
+        _appContext.value = appCtx
+        if (_availableBundledPacks.value.isEmpty()) {
+            loadAvailableBundledPacks(appCtx)
+        }
+    }
+
     fun loadAvailableBundledPacks(context: Context) {
+        val appCtx = context.applicationContext
+        _appContext.value = appCtx
         viewModelScope.launch {
-            _availableBundledPacks.value = dictionaryRepo.listAvailableAssetPacks(context)
+            _availableBundledPacks.value = dictionaryRepo.listAvailableAssetPacks(appCtx)
         }
     }
 
@@ -209,13 +272,19 @@ class LinguaViewModel(
         _searchQuery.value = cleaned
         if (cleaned.isBlank()) return
         viewModelScope.launch {
-            val matches = dictionaryRepo.searchOfflineOnce(cleaned, _activeDirection.value)
-            val exact = matches.firstOrNull {
-                it.entry.normalizedHeadword.equals(cleaned.lowercase(), ignoreCase = true)
-            } ?: matches.firstOrNull()
+            val analysis = dictionaryRepo.analyzeSmartSearchOnce(cleaned, _activeDirection.value)
+            val exact = analysis.exactMatches.firstOrNull()
+                ?: if (analysis.classification == QueryClassification.SINGLE_WORD) {
+                    dictionaryRepo.searchOfflineOnce(cleaned, _activeDirection.value).firstOrNull()
+                } else {
+                    null
+                }
 
             dictionaryRepo.recordSearch(cleaned, exact?.entry?.id, _activeDirection.value)
-            if (exact != null) {
+            if (exact != null && analysis.classification == QueryClassification.SINGLE_WORD) {
+                _selectedEntryId.value = exact.entry.id
+                onFoundEntry?.invoke(exact.entry.id)
+            } else if (exact != null && analysis.exactMatches.isNotEmpty() && analysis.contextualMatches.isEmpty()) {
                 _selectedEntryId.value = exact.entry.id
                 onFoundEntry?.invoke(exact.entry.id)
             } else {
@@ -257,14 +326,14 @@ class LinguaViewModel(
         }
     }
 
-    // Favorites
+    // Favorites & Personal Vocabulary Notebook
     fun toggleFavorite(entry: DictionaryEntryWithDetails, folderTag: String = "General") {
         viewModelScope.launch {
             val added = dictionaryRepo.toggleFavorite(entry, folderTag)
             _statusBanner.value = if (added) {
-                "Saved '${entry.entry.headword}' to Favorites."
+                "Saved '${entry.entry.headword}' to Notebook ($folderTag)."
             } else {
-                "Removed '${entry.entry.headword}' from Favorites."
+                "Removed '${entry.entry.headword}' from Notebook."
             }
         }
     }
@@ -277,6 +346,28 @@ class LinguaViewModel(
         viewModelScope.launch { dictionaryRepo.updateFavoriteFolder(entryId, folderTag) }
     }
 
+    fun createNotebookFolder(folderName: String) {
+        viewModelScope.launch {
+            val created = dictionaryRepo.createNotebookFolder(folderName)
+            if (created != null) {
+                _statusBanner.value = "Created folder '$created'."
+            }
+        }
+    }
+
+    fun updateFavoriteNote(entryId: String, note: String) {
+        viewModelScope.launch {
+            dictionaryRepo.updateFavoriteNote(entryId, note)
+            _statusBanner.value = "Personal note updated."
+        }
+    }
+
+    fun updateFavoriteLearningStatus(entryId: String, status: String) {
+        viewModelScope.launch {
+            dictionaryRepo.updateFavoriteLearningStatus(entryId, status)
+        }
+    }
+
     // History
     fun deleteHistoryItem(id: Long) {
         viewModelScope.launch { dictionaryRepo.deleteHistoryItem(id) }
@@ -286,6 +377,30 @@ class LinguaViewModel(
         viewModelScope.launch {
             dictionaryRepo.clearHistory()
             _statusBanner.value = "Search history cleared."
+        }
+    }
+
+    fun toggleTranslationSaved(id: Long, isSaved: Boolean) {
+        viewModelScope.launch {
+            dictionaryRepo.updateTranslationSaved(id, isSaved)
+            _statusBanner.value = if (isSaved) "Translation bookmarked." else "Removed bookmark."
+        }
+    }
+
+    fun deleteTranslationHistoryItem(id: Long) {
+        viewModelScope.launch {
+            dictionaryRepo.deleteTranslationHistoryItem(id)
+            if (_activeTranslationHistoryId.value == id) {
+                _activeTranslationHistoryId.value = null
+            }
+        }
+    }
+
+    fun clearTranslationHistory() {
+        viewModelScope.launch {
+            dictionaryRepo.clearTranslationHistory()
+            _activeTranslationHistoryId.value = null
+            _statusBanner.value = "Translation history cleared."
         }
     }
 
@@ -314,13 +429,27 @@ class LinguaViewModel(
         refreshConnectivity()
         viewModelScope.launch {
             _translationState.value = AsyncUiState.Loading
+            _activeTranslationComparisons.value = emptyList()
+            _activeTranslationHistoryId.value = null
+            val inputSnapshot = _translatorInput.value
+            val dirSnapshot = _translatorDirection.value
+            val registerSnapshot = _translatorRegister.value
             when (val res = aiService.translateContextual(
-                text = _translatorInput.value,
-                direction = _translatorDirection.value,
-                register = _translatorRegister.value,
+                text = inputSnapshot,
+                direction = dirSnapshot,
+                register = registerSnapshot,
                 contextHint = _translatorContextHint.value
             )) {
                 is AiServiceResult.Success -> {
+                    val comparisons = dictionaryRepo.buildDictionaryComparison(inputSnapshot, dirSnapshot)
+                    val historyId = dictionaryRepo.recordTranslationHistory(
+                        result = res.data,
+                        direction = dirSnapshot,
+                        registerLabel = registerSnapshot.label,
+                        comparisons = comparisons
+                    )
+                    _activeTranslationComparisons.value = comparisons
+                    _activeTranslationHistoryId.value = historyId
                     _translationState.value = AsyncUiState.Success(
                         res.data,
                         note = "Verified via ${res.modelUsed} • Remaining session quota: ${aiService.remainingSessionQuota()}"

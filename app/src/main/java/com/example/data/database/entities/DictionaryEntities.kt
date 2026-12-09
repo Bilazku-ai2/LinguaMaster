@@ -1,5 +1,6 @@
 package com.example.data.database.entities
 
+import androidx.room.ColumnInfo
 import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -28,7 +29,9 @@ data class DictionaryEntryEntity(
     val sourceAttribution: String,
     val packId: String,
     val isWordOfDay: Boolean = false,
-    val isDailyVocab: Boolean = false
+    val isDailyVocab: Boolean = false,
+    @ColumnInfo(defaultValue = "") val relatedWords: String = "",
+    @ColumnInfo(defaultValue = "") val searchableForms: String = ""
 )
 
 @Entity(
@@ -50,7 +53,8 @@ data class WordDefinitionEntity(
     val partOfSpeech: String,
     val definitionText: String,
     val primaryTranslation: String,
-    val registerLabel: String = "Standard"
+    val registerLabel: String = "Standard",
+    @ColumnInfo(defaultValue = "") val contextUsage: String = ""
 )
 
 @Entity(
@@ -181,7 +185,20 @@ data class FavoriteWordEntity(
     val primaryTranslation: String,
     val language: String,
     val folderTag: String = "General",
-    val addedAt: Long = System.currentTimeMillis()
+    val addedAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(defaultValue = "") val personalNote: String = "",
+    @ColumnInfo(defaultValue = "STILL_LEARNING") val learningStatus: String = LEARNING_STATUS_STILL_LEARNING
+) {
+    companion object {
+        const val LEARNING_STATUS_STILL_LEARNING = "STILL_LEARNING"
+        const val LEARNING_STATUS_LEARNED = "LEARNED"
+    }
+}
+
+@Entity(tableName = "notebook_folders")
+data class NotebookFolderEntity(
+    @PrimaryKey val name: String,
+    val createdAt: Long = System.currentTimeMillis()
 )
 
 @Entity(
@@ -194,6 +211,24 @@ data class SearchHistoryEntity(
     val entryId: String? = null,
     val direction: String,
     val searchedAt: Long = System.currentTimeMillis()
+)
+
+@Entity(
+    tableName = "translation_history",
+    indices = [Index(value = ["createdAt"])]
+)
+data class TranslationHistoryEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val sourceText: String,
+    val translatedText: String,
+    val literalTranslation: String = "",
+    val direction: String,
+    val registerLabel: String = "Auto",
+    val explanationSummary: String = "",
+    val importantVocabularySummary: String = "",
+    val dictionaryComparisonJson: String = "[]",
+    val isSaved: Boolean = false,
+    val createdAt: Long = System.currentTimeMillis()
 )
 
 @Entity(tableName = "downloaded_dictionary_packs")
@@ -217,7 +252,10 @@ data class VocabularyProgressEntity(
     val correctCount: Int = 0,
     val incorrectCount: Int = 0,
     val needsReview: Boolean = false,
-    val lastReviewedAt: Long = System.currentTimeMillis()
+    val lastReviewedAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(defaultValue = "0") val nextReviewAt: Long = 0L,
+    @ColumnInfo(defaultValue = "1") val intervalDays: Int = 1,
+    @ColumnInfo(defaultValue = "2.5") val easeFactor: Double = 2.5
 )
 
 data class DictionaryEntryWithDetails(

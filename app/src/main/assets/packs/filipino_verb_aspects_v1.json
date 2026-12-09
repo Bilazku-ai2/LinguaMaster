@@ -1,7 +1,7 @@
 {
   "pack_id": "kwf_filipino_verb_aspects_v1",
-  "name": "Filipino Verb Aspects & Affixes Pack",
-  "version": "1.0.0",
+  "name": "Filipino Verb Aspects, Affixes & Grammar Pack",
+  "version": "1.1.0",
   "language_direction": "Bidirectional (EN ↔ TL)",
   "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Tagalog Reference Grammar (Schachter & Otanes)",
   "license_info": "CC BY-SA 4.0 Educational Reference",
@@ -12,10 +12,12 @@
       "headword": "lakad",
       "language": "tl",
       "target_language": "en",
-      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb / Noun)",
       "register": "Standard",
-      "inflections": "lumakad (walked), lumalakad (walking), lalakad (will walk) • paglalakad (walking)",
+      "inflections": "lumakad (walked), lumalakad (walking), lalakad (will walk) • maglakad, naglalakad • paglalakad (walking)",
       "common_phrases": "lakad-pagong (walking very slowly); may lakad (has an errand/appointment)",
+      "related_words": "hakbang, pasyal, takbo, lakbay",
+      "searchable_forms": "lumakad, lumalakad, lalakad, naglakad, naglalakad, maglalakad, paglalakad, lakarin",
       "is_daily_vocab": true,
       "pronunciation": {
         "ipa": "/ˈla.kad/",
@@ -30,6 +32,7 @@
           "definition": "Paghakbang ng mga paa upang lumipat mula sa isang lugar patungo sa iba.",
           "primary_translation": "Walk",
           "alternative_translations": ["Stride", "Go on foot"],
+          "context_usage": "Actor-focus uses -um- (lumakad) or mag- (maglakad).",
           "register": "Standard",
           "examples": [
             {
@@ -46,6 +49,7 @@
           "definition": "Nakatakdang pupuntahan, transaksiyon, o lakbayin.",
           "primary_translation": "Errand / appointment",
           "alternative_translations": ["Trip", "Agenda"],
+          "context_usage": "Everyday conversational noun usage ('May lakad ako').",
           "register": "Informal",
           "examples": [
             {
@@ -69,10 +73,12 @@
       "target_language": "en",
       "part_of_speech": "Pandiwa / Pang-uri (Verb / Adjective)",
       "register": "Standard",
-      "inflections": "bumasa (read past), bumabasa (reading), babasa (will read) • mambabasa (reader)",
+      "inflections": "bumasa (read past), bumabasa (reading), babasa (will read) • magbasa • basahin • mambabasa (reader)",
+      "related_words": "aklat, pagbabasa, tuyo, basa-basa",
+      "searchable_forms": "bumasa, bumabasa, babasa, magbasa, nagbabasa, basahin, binasa, mambabasa, pagbabasa",
       "is_daily_vocab": true,
       "pronunciation": {
-        "syllabication": "ba·sa (BA·sa = read; ba·SÀ = wet)",
+        "syllabication": "ba·sa (BÁ·sa = read; ba·SÂ = wet)",
         "locale_tag": "fil-PH",
         "is_ipa_verified": false
       },
@@ -80,9 +86,10 @@
         {
           "sense_number": 1,
           "part_of_speech": "Pandiwa (Verb)",
-          "definition": "Pagtingin at pag-unawa sa mga nakasulat na salita (stress: BA-sa).",
+          "definition": "Pagtingin at pag-unawa sa mga nakasulat na salita (stress: BÁ-sa /ˈba.sa/).",
           "primary_translation": "Read",
           "alternative_translations": ["Peruse"],
+          "context_usage": "Use 'bumasa/magbasa ng' with indefinite object, 'basahin ang' with definite object.",
           "register": "Standard",
           "examples": [
             {
@@ -94,9 +101,10 @@
         {
           "sense_number": 2,
           "part_of_speech": "Pang-uri (Adjective)",
-          "definition": "May tubig o halumigmig; hindi tuyo (stress + glottal stop: ba-SÀ).",
+          "definition": "May tubig o halumigmig; hindi tuyo (stress + glottal stop: ba-SÂ /baˈsaʔ/).",
           "primary_translation": "Wet",
           "alternative_translations": ["Damp", "Soaked"],
+          "context_usage": "Pronounced with final stress and glottal stop.",
           "register": "Standard",
           "examples": [
             {
@@ -121,7 +129,9 @@
       "target_language": "en",
       "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
       "register": "Standard",
-      "inflections": "tumulong (helped), tumutulong (helping), tutulong (will help) • tulungan (help someone)",
+      "inflections": "tumulong (helped), tumutulong (helping), tutulong (will help) • tulungan (help someone) • katulong (assistant)",
+      "related_words": "alalay, saklolo, damay, malasakit",
+      "searchable_forms": "tumulong, tumutulong, tutulong, tulungan, tinulungan, pagtulong, katulong",
       "pronunciation": {
         "ipa": "/ˈtu.lɔŋ/",
         "syllabication": "tu·long",
@@ -131,10 +141,27 @@
       "senses": [
         {
           "sense_number": 1,
-          "part_of_speech": "Pangngalan / Pandiwa",
-          "definition": "Pagbibigay ng alalay, lakas, o paglilingkod sa nangangailangan.",
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Alalay, lakas, o paglilingkod na ibinibigay sa nangangailangan.",
           "primary_translation": "Help / assistance",
           "alternative_translations": ["Aid", "Support"],
+          "context_usage": "Used as a noun ('humingi ng tulong' = ask for help).",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Malaki ang tulong ng mga guro sa pamayanan.",
+              "translated": "The teachers' help in the community is great."
+            }
+          ],
+          "synonyms": ["alalay", "saklolo", "damay"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Pagkilos upang gumaan o maisakatuparan ang gawain ng iba.",
+          "primary_translation": "Help / assist",
+          "alternative_translations": ["Aid", "Lend a hand"],
+          "context_usage": "Actor-focus 'tumulong'; beneficiary-focus 'tulungan'.",
           "register": "Standard",
           "examples": [
             {
@@ -142,7 +169,7 @@
               "translated": "He helped carry the boxes."
             }
           ],
-          "synonyms": ["alalay", "saklolo", "damay"]
+          "synonyms": ["umalalay", "dumamay"]
         }
       ]
     },
@@ -153,7 +180,9 @@
       "target_language": "en",
       "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
       "register": "Standard",
-      "inflections": "magtanong, nagtatanong, magtatanong • itanong (ask something)",
+      "inflections": "magtanong, nagtanong, nagtatanong, magtatanong • itanong (ask something) • tanungin (ask someone)",
+      "related_words": "sagot, katanungan, pagtatanong",
+      "searchable_forms": "magtanong, nagtanong, nagtatanong, magtatanong, itanong, tinanong, tanungin, katanungan",
       "pronunciation": {
         "ipa": "/taˈnɔŋ/",
         "syllabication": "ta·nong",
@@ -166,7 +195,7 @@
           "part_of_speech": "Pangngalan (Noun)",
           "definition": "Pahayag na humihingi ng impormasyon o paliwanag.",
           "primary_translation": "Question",
-          "alternative_translations": ["Inquiry"],
+          "alternative_translations": ["Inquiry", "Query"],
           "register": "Standard",
           "examples": [
             {
@@ -174,7 +203,491 @@
               "translated": "I have a question about the lesson."
             }
           ],
+          "synonyms": ["katanungan"],
           "antonyms": ["sagot"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Paghahanap ng sagot o paghingi ng paliwanag sa pamamagitan ng pagtatanong.",
+          "primary_translation": "Ask",
+          "alternative_translations": ["Inquire"],
+          "context_usage": "Use 'magtanong' (actor), 'itanong' (what is asked), 'tanungin' (whom you ask).",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Huwag mahiyang magtanong kung hindi malinaw.",
+              "translated": "Do not be shy to ask if it is unclear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_takbo",
+      "headword": "takbo",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb / Noun)",
+      "register": "Standard",
+      "inflections": "tumakbo (ran), tumatakbo (running), tatakbo (will run) • patakbuhin (operate/run)",
+      "related_words": "lakad, bilis, karera, pagtakbo",
+      "searchable_forms": "tumakbo, tumatakbo, tatakbo, pagtakbo, patakbuhin",
+      "pronunciation": {
+        "ipa": "/takˈbo/",
+        "syllabication": "tak·bo",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Mabilis na paghakbang na higit na matulin kaysa paglalakad.",
+          "primary_translation": "Run",
+          "alternative_translations": ["Sprint", "Jog"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Tumakbo siya nang mabilis upang abutan ang bus.",
+              "translated": "She ran quickly to catch the bus."
+            }
+          ],
+          "antonyms": ["lakad", "hinto"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Kalagayan o daloy ng pagpapatakbo ng isang sistema o kuwento.",
+          "primary_translation": "Flow / operation / run",
+          "context_usage": "Used idiomatically in 'takbo ng usapan' or 'takbo ng panahon'.",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Maayos ang takbo ng aming proyekto.",
+              "translated": "Our project is running smoothly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_gawa",
+      "headword": "gawa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb / Noun)",
+      "register": "Standard",
+      "inflections": "gumawa (made/did), gumagawa (making), gagawa (will make) • gawin • ginawa • paggawa",
+      "related_words": "trabaho, likha, gawain, pagawa",
+      "searchable_forms": "gumawa, gumagawa, gagawa, gawin, ginawa, ginagawa, gagawin, gawain, paggawa",
+      "pronunciation": {
+        "ipa": "/ɡaˈwaʔ/",
+        "syllabication": "ga·wa",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Paglikha, pagbubuo, o pagsasakatuparan ng isang bagay o tungkulin.",
+          "primary_translation": "Do / make",
+          "alternative_translations": ["Create", "Build"],
+          "context_usage": "Actor-focus 'gumawa ng'; object-focus 'gawin ang'.",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Gumawa kami ng maikling ulat kahapon.",
+              "translated": "We made a short report yesterday."
+            }
+          ],
+          "synonyms": ["likha", "buo"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Bagay na nilikha o yari mula sa isang materyales.",
+          "primary_translation": "Work / product / made of",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Maganda ang gawa ng lokal na panday.",
+              "translated": "The craft made by the local smith is fine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bigay",
+      "headword": "bigay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb / Noun)",
+      "register": "Standard",
+      "inflections": "magbigay, nagbigay, nagbibigay, magbibigay • ibigay, ibinigay • bigyan (give to someone)",
+      "related_words": "regalo, kaloob, pagbibigay, kuha",
+      "searchable_forms": "magbigay, nagbigay, nagbibigay, magbibigay, ibigay, ibinigay, bigyan, binigyan, pagbibigay",
+      "pronunciation": {
+        "ipa": "/bɪˈɡaɪ/",
+        "syllabication": "bi·gay",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Paglipat o paghahandog ng isang bagay sa ibang tao nang walang kapalit o bilang tungkulin.",
+          "primary_translation": "Give",
+          "alternative_translations": ["Grant", "Donate"],
+          "context_usage": "Object-focus 'ibigay ang [item]'; recipient-focus 'bigyan si/ang [person] ng [item]'.",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Nagbigay siya ng tapat na payo sa kaibigan.",
+              "translated": "He gave honest advice to his friend."
+            }
+          ],
+          "antonyms": ["kuha", "tanggap"]
+        }
+      ]
+    },
+    {
+      "id": "tl_kuha",
+      "headword": "kuha",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb / Noun)",
+      "register": "Standard",
+      "inflections": "kumuha, kumukuha, kukuha • kunin, kinuha, kinukuha, kukunin • makuha",
+      "related_words": "bigay, tanggap, huli, larawan",
+      "searchable_forms": "kumuha, kumukuha, kukuha, kunin, kinuha, kinukuha, kukunin, makuha, nakuha, pagkuha",
+      "pronunciation": {
+        "syllabication": "ku·ha (KÚ·ha = take; ku·HÁ = taken)",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": false
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Pag-abot at paghawak upang mapasakamay ang isang bagay.",
+          "primary_translation": "Take / get",
+          "alternative_translations": ["Obtain", "Fetch"],
+          "context_usage": "Notice morphophonemic syncope: *kuhain contracts to 'kunin'.",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Kumuha ka ng malinis na baso.",
+              "translated": "Get a clean glass."
+            }
+          ],
+          "antonyms": ["bigay"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Larawan o video na nakuha ng kamera.",
+          "primary_translation": "Shot / capture / photograph",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Napakalinaw ng kuha ng tanawin.",
+              "translated": "The shot of the scenery is very clear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_bili",
+      "headword": "bili",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pangngalan (Verb / Noun)",
+      "register": "Standard",
+      "inflections": "bumili (bought), bumibili (buying), bibili (will buy) • bilhin, binili • pamilihan (market)",
+      "related_words": "benta, presyo, bayad, pamilihan",
+      "searchable_forms": "bumili, bumibili, bibili, bilhin, binili, binibili, bibilhin, pagbili, pamilihan",
+      "pronunciation": {
+        "ipa": "/bɪˈli/",
+        "syllabication": "bi·li",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Pagkuha ng kalakal o pagkain sa pamamagitan ng pagbabayad ng salapi.",
+          "primary_translation": "Buy / purchase",
+          "context_usage": "Note syncopated object form 'bilhin' (not *bilihin, which means 'groceries/goods').",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Bibili ako ng prutas sa palengke bukas.",
+              "translated": "I will buy fruit at the market tomorrow."
+            }
+          ],
+          "antonyms": ["benta", "tinda"]
+        }
+      ]
+    },
+    {
+      "id": "tl_nang",
+      "headword": "nang",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangatnig / Pang-abay (Grammar Particle / Conjunction)",
+      "register": "Standard",
+      "inflections": "Invariable grammatical particle (contrast carefully with 'ng')",
+      "common_phrases": "nang maayos (properly); nang dumating siya (when she arrived); takbo nang takbo (kept running)",
+      "related_words": "ng, upang, habang, para",
+      "searchable_forms": "nang, pangatnig, ng vs nang",
+      "pronunciation": {
+        "ipa": "/naŋ/",
+        "syllabication": "nang",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-abay / Kataga (Adverbial Marker)",
+          "definition": "Ginagamit bago ang pang-abay upang sagutin ang 'paano' o 'gaano' (hal. magsulat nang malinaw), at sa pagitan ng inuulit na pandiwa.",
+          "primary_translation": "Manner adverbial marker ('-ly')",
+          "context_usage": "Use 'nang' (not 'ng') before adverbs of manner and between repeated verbs ('lakad nang lakad').",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Sumagot siya nang magalang sa kaniyang guro.",
+              "translated": "She answered respectfully to her teacher."
+            }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangatnig (Subordinating Conjunction)",
+          "definition": "Katumbas ng 'noong' (nangyari sa nakaraan) o 'upang / para' (layunin).",
+          "primary_translation": "When / in order to",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Tumahimik ang silid nang pumasok ang punong-guro.",
+              "translated": "The room became quiet when the principal entered."
+            }
+          ]
+        }
+      ],
+      "usage_notes": [
+        {
+          "category": "KWF ng vs. nang Rule",
+          "note": "Use 'nang' for time ('when'), manner/degree ('how'), purpose ('so that'), and repeated verbs; use 'ng' for noun objects and possession ('of')."
+        }
+      ]
+    },
+    {
+      "id": "tl_rin",
+      "headword": "rin",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-abay / Kataga (Enclitic Adverb)",
+      "register": "Standard",
+      "inflections": "Alternates phonologically with 'din' (rin after vowels/w/y; din after consonants except w/y)",
+      "common_phrases": "ako rin (me too); ikaw rin (you too); gayundin / ganoon din (likewise)",
+      "related_words": "din, raw, daw, naman",
+      "searchable_forms": "rin, din, raw, daw",
+      "pronunciation": {
+        "ipa": "/ɾɪn/",
+        "syllabication": "rin",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Kataga (Enclitic Adverb)",
+          "definition": "Nangangahulugang katulad o dagdag; ginagamit kasunod ng salitang nagtatapos sa patinig o malapatinig na w at y.",
+          "primary_translation": "Also / too / as well",
+          "alternative_translations": ["Likewise", "Either"],
+          "context_usage": "KWF rule: use 'rin' after vowels/w/y ('ako rin', 'araw rin') and 'din' after other consonants ('tulong din', except words ending in -ra/-re/-ri/-ro/-ru where 'rin' is preferred).",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Gusto ko ring matuto ng wikang Filipino.",
+              "translated": "I also want to learn the Filipino language."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_give",
+      "headword": "give",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "gives, gave, given, giving",
+      "related_words": "gift, donate, bigay, magbigay",
+      "searchable_forms": "gives, gave, given, giving",
+      "pronunciation": {
+        "ipa": "/ɡɪv/",
+        "syllabication": "give",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To freely transfer possession of something to someone; to provide.",
+          "primary_translation": "Magbigay",
+          "alternative_translations": ["Ibigay", "Bigyan"],
+          "context_usage": "Use 'magbigay' (actor-focus), 'ibigay' (object-focus), 'bigyan' (recipient-focus).",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Please give this book to Maria.",
+              "translated": "Pakibigay ang aklat na ito kay Maria."
+            }
+          ],
+          "synonyms": ["provide", "offer", "grant"],
+          "antonyms": ["take", "receive"]
+        }
+      ]
+    },
+    {
+      "id": "en_take",
+      "headword": "take",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "takes, took, taken, taking",
+      "common_phrases": "take care (mag-ingat); take time (maglaan ng oras); take a bus (sumakay ng bus)",
+      "related_words": "get, accept, ride, kuha",
+      "searchable_forms": "takes, took, taken, taking",
+      "pronunciation": {
+        "ipa": "/teɪk/",
+        "syllabication": "take",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To lay hold of or remove from a place.",
+          "primary_translation": "Kumuha",
+          "alternative_translations": ["Kunin"],
+          "context_usage": "Physical grasping or obtaining.",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Take an umbrella before leaving.",
+              "translated": "Kumuha ka ng payong bago umalis."
+            }
+          ],
+          "antonyms": ["give"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To use a vehicle or mode of public transport.",
+          "primary_translation": "Sumakay",
+          "context_usage": "Transportation ('take the train / jeepney').",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "We take the train to work every day.",
+              "translated": "Sumasakay kami ng tren papuntang trabaho araw-araw."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_eat",
+      "headword": "eat",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb",
+      "register": "Standard",
+      "inflections": "eats, ate, eaten, eating",
+      "related_words": "food, meal, dine, kain",
+      "searchable_forms": "eats, ate, eaten, eating",
+      "pronunciation": {
+        "ipa": "/iːt/",
+        "syllabication": "eat",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To put food into the mouth, chew, and swallow it.",
+          "primary_translation": "Kumain",
+          "alternative_translations": ["Kainin"],
+          "context_usage": "Use 'kumain ng' (actor-focus) or 'kainin ang' (object-focus).",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Let us eat dinner together.",
+              "translated": "Kumain tayo ng hapunan nang sabay-sabay."
+            }
+          ],
+          "synonyms": ["consume", "dine"]
+        }
+      ]
+    },
+    {
+      "id": "en_sleep",
+      "headword": "sleep",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Verb / Noun",
+      "register": "Standard",
+      "inflections": "Verb: sleeps, slept, sleeping",
+      "related_words": "rest, dream, nap, tulog",
+      "searchable_forms": "sleeps, slept, sleeping, sleepy",
+      "pronunciation": {
+        "ipa": "/sliːp/",
+        "syllabication": "sleep",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Verb",
+          "definition": "To be in the natural state of bodily and mental rest with eyes closed.",
+          "primary_translation": "Matulog",
+          "context_usage": "Use 'matulog' (imperative/infinitive), 'natutulog' (sleeping), 'natulog' (slept).",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Try to sleep early tonight.",
+              "translated": "Subukang matulog nang maaga ngayong gabi."
+            }
+          ],
+          "antonyms": ["wake up"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Noun",
+          "definition": "The condition or period of sleeping.",
+          "primary_translation": "Tulog",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Good sleep improves memory.",
+              "translated": "Pinabubuti ng mahimbing na tulog ang memorya."
+            }
+          ]
         }
       ]
     }

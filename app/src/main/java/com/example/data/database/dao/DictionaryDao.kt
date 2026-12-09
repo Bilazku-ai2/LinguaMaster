@@ -11,10 +11,12 @@ import com.example.data.database.entities.DictionaryEntryWithDetails
 import com.example.data.database.entities.DownloadedDictionaryPackEntity
 import com.example.data.database.entities.ExampleSentenceEntity
 import com.example.data.database.entities.FavoriteWordEntity
+import com.example.data.database.entities.NotebookFolderEntity
 import com.example.data.database.entities.PronunciationEntity
 import com.example.data.database.entities.SearchHistoryEntity
 import com.example.data.database.entities.SynonymEntity
 import com.example.data.database.entities.TranslationEntity
+import com.example.data.database.entities.TranslationHistoryEntity
 import com.example.data.database.entities.UsageNoteEntity
 import com.example.data.database.entities.VocabularyProgressEntity
 import com.example.data.database.entities.WordDefinitionEntity
@@ -29,6 +31,15 @@ interface DictionaryDao {
     @Query("SELECT id FROM dictionary_entries")
     suspend fun getAllEntryIds(): List<String>
 
+    @Query("SELECT id FROM dictionary_entries WHERE packId != :excludedPackId")
+    suspend fun getEntryIdsExcludingPack(excludedPackId: String): List<String>
+
+    @Query("SELECT LOWER(normalizedHeadword) || '|' || LOWER(language) FROM dictionary_entries")
+    suspend fun getAllHeadwordLanguageKeys(): List<String>
+
+    @Query("SELECT LOWER(normalizedHeadword) || '|' || LOWER(language) FROM dictionary_entries WHERE packId != :excludedPackId")
+    suspend fun getHeadwordLanguageKeysExcludingPack(excludedPackId: String): List<String>
+
     @Transaction
     @Query("SELECT * FROM dictionary_entries WHERE id = :entryId LIMIT 1")
     fun observeEntryDetails(entryId: String): Flow<DictionaryEntryWithDetails?>
@@ -42,17 +53,25 @@ interface DictionaryDao {
         """
         SELECT DISTINCT d.* FROM dictionary_entries d
         LEFT JOIN translations t ON d.id = t.entryId
+        LEFT JOIN synonyms s ON d.id = s.entryId
         WHERE d.language = :sourceLang
           AND (
-            d.normalizedHeadword LIKE :prefixQuery
+            d.normalizedHeadword = :exactQuery
+            OR (:stemQuery != '' AND d.normalizedHeadword = :stemQuery)
+            OR d.normalizedHeadword LIKE :prefixQuery
             OR d.normalizedHeadword LIKE :containsQuery
+            OR d.searchableForms LIKE :formQuery
             OR LOWER(t.translatedWord) LIKE :containsQuery
+            OR LOWER(s.word) = :exactQuery
           )
         ORDER BY
           CASE
             WHEN d.normalizedHeadword = :exactQuery THEN 0
-            WHEN d.normalizedHeadword LIKE :prefixQuery THEN 1
-            ELSE 2
+            WHEN d.searchableForms LIKE :formQuery THEN 1
+            WHEN :stemQuery != '' AND d.normalizedHeadword = :stemQuery THEN 2
+            WHEN d.normalizedHeadword LIKE :prefixQuery THEN 3
+            WHEN LOWER(t.translatedWord) = :exactQuery THEN 4
+            ELSE 5
           END,
           d.headword ASC
         LIMIT 50
@@ -61,6 +80,8 @@ interface DictionaryDao {
     fun searchEntries(
         sourceLang: String,
         exactQuery: String,
+        stemQuery: String,
+        formQuery: String,
         prefixQuery: String,
         containsQuery: String
     ): Flow<List<DictionaryEntryWithDetails>>
@@ -70,17 +91,25 @@ interface DictionaryDao {
         """
         SELECT DISTINCT d.* FROM dictionary_entries d
         LEFT JOIN translations t ON d.id = t.entryId
+        LEFT JOIN synonyms s ON d.id = s.entryId
         WHERE d.language = :sourceLang
           AND (
-            d.normalizedHeadword LIKE :prefixQuery
+            d.normalizedHeadword = :exactQuery
+            OR (:stemQuery != '' AND d.normalizedHeadword = :stemQuery)
+            OR d.normalizedHeadword LIKE :prefixQuery
             OR d.normalizedHeadword LIKE :containsQuery
+            OR d.searchableForms LIKE :formQuery
             OR LOWER(t.translatedWord) LIKE :containsQuery
+            OR LOWER(s.word) = :exactQuery
           )
         ORDER BY
           CASE
             WHEN d.normalizedHeadword = :exactQuery THEN 0
-            WHEN d.normalizedHeadword LIKE :prefixQuery THEN 1
-            ELSE 2
+            WHEN d.searchableForms LIKE :formQuery THEN 1
+            WHEN :stemQuery != '' AND d.normalizedHeadword = :stemQuery THEN 2
+            WHEN d.normalizedHeadword LIKE :prefixQuery THEN 3
+            WHEN LOWER(t.translatedWord) = :exactQuery THEN 4
+            ELSE 5
           END,
           d.headword ASC
         LIMIT 50
@@ -89,8 +118,24 @@ interface DictionaryDao {
     suspend fun searchEntriesOnce(
         sourceLang: String,
         exactQuery: String,
+        stemQuery: String,
+        formQuery: String,
         prefixQuery: String,
         containsQuery: String
+    ): List<DictionaryEntryWithDetails>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM dictionary_entries
+        WHERE language = :sourceLang AND normalizedHeadword IN (:stems)
+        ORDER BY headword ASC
+        LIMIT 25
+        """
+    )
+    suspend fun searchEntriesByStemsOnce(
+        sourceLang: String,
+        stems: List<String>
     ): List<DictionaryEntryWithDetails>
 
     @Query(
@@ -113,6 +158,14 @@ interface DictionaryDao {
     @Transaction
     @Query("SELECT * FROM dictionary_entries ORDER BY headword ASC")
     fun observeAllEntries(): Flow<List<DictionaryEntryWithDetails>>
+
+    @Transaction
+    @Query("SELECT * FROM dictionary_entries WHERE language = :language ORDER BY headword ASC")
+    suspend fun getAllEntriesByLanguageOnce(language: String): List<DictionaryEntryWithDetails>
+
+    @Transaction
+    @Query("SELECT * FROM dictionary_entries ORDER BY headword ASC")
+    suspend fun getAllEntriesOnce(): List<DictionaryEntryWithDetails>
 
     @Transaction
     @Query("SELECT * FROM dictionary_entries WHERE isWordOfDay = 1 LIMIT 1")
@@ -170,6 +223,36 @@ interface DictionaryDao {
         insertUsageNotes(usageNotes)
     }
 
+    @Transaction
+    suspend fun replacePackBundle(
+        packId: String,
+        deleteExistingForPack: Boolean,
+        entries: List<DictionaryEntryEntity>,
+        definitions: List<WordDefinitionEntity>,
+        translations: List<TranslationEntity>,
+        examples: List<ExampleSentenceEntity>,
+        synonyms: List<SynonymEntity>,
+        antonyms: List<AntonymEntity>,
+        pronunciations: List<PronunciationEntity>,
+        usageNotes: List<UsageNoteEntity>,
+        pack: DownloadedDictionaryPackEntity
+    ) {
+        if (deleteExistingForPack) {
+            deleteEntriesByPack(packId)
+        }
+        insertFullEntryBundle(
+            entries = entries,
+            definitions = definitions,
+            translations = translations,
+            examples = examples,
+            synonyms = synonyms,
+            antonyms = antonyms,
+            pronunciations = pronunciations,
+            usageNotes = usageNotes
+        )
+        upsertPack(pack)
+    }
+
     // Favorites
     @Query("SELECT * FROM favorite_words ORDER BY addedAt DESC")
     fun observeFavorites(): Flow<List<FavoriteWordEntity>>
@@ -189,6 +272,25 @@ interface DictionaryDao {
     @Query("UPDATE favorite_words SET folderTag = :folderTag WHERE entryId = :entryId")
     suspend fun updateFavoriteFolder(entryId: String, folderTag: String)
 
+    @Query("UPDATE favorite_words SET personalNote = :note WHERE entryId = :entryId")
+    suspend fun updateFavoriteNote(entryId: String, note: String)
+
+    @Query("UPDATE favorite_words SET learningStatus = :status WHERE entryId = :entryId")
+    suspend fun updateFavoriteLearningStatus(entryId: String, status: String)
+
+    // Notebook Folders
+    @Query("SELECT * FROM notebook_folders ORDER BY createdAt ASC, name ASC")
+    fun observeNotebookFolders(): Flow<List<NotebookFolderEntity>>
+
+    @Query("SELECT * FROM notebook_folders ORDER BY createdAt ASC, name ASC")
+    suspend fun getNotebookFoldersOnce(): List<NotebookFolderEntity>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertNotebookFolder(folder: NotebookFolderEntity)
+
+    @Query("DELETE FROM notebook_folders WHERE name = :name")
+    suspend fun deleteNotebookFolder(name: String)
+
     // Search History
     @Query("SELECT * FROM search_history ORDER BY searchedAt DESC LIMIT 100")
     fun observeSearchHistory(): Flow<List<SearchHistoryEntity>>
@@ -207,6 +309,25 @@ interface DictionaryDao {
 
     @Query("DELETE FROM search_history")
     suspend fun clearSearchHistory()
+
+    // Translation History
+    @Query("SELECT * FROM translation_history ORDER BY createdAt DESC LIMIT 100")
+    fun observeTranslationHistory(): Flow<List<TranslationHistoryEntity>>
+
+    @Query("SELECT * FROM translation_history ORDER BY createdAt DESC")
+    suspend fun getTranslationHistoryOnce(): List<TranslationHistoryEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTranslationHistory(entry: TranslationHistoryEntity): Long
+
+    @Query("UPDATE translation_history SET isSaved = :isSaved WHERE id = :id")
+    suspend fun updateTranslationSaved(id: Long, isSaved: Boolean)
+
+    @Query("DELETE FROM translation_history WHERE id = :id")
+    suspend fun deleteTranslationHistoryItem(id: Long)
+
+    @Query("DELETE FROM translation_history")
+    suspend fun clearTranslationHistory()
 
     // Dictionary Packs
     @Query("SELECT * FROM downloaded_dictionary_packs ORDER BY isBundled DESC, installedAt DESC")

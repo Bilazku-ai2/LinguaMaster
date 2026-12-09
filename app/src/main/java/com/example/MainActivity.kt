@@ -122,16 +122,20 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
     val activeDirection by viewModel.activeDirection.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val searchResults by viewModel.searchResults.collectAsStateWithLifecycle()
+    val smartSearchAnalysis by viewModel.smartSearchAnalysis.collectAsStateWithLifecycle()
     val suggestions by viewModel.searchSuggestions.collectAsStateWithLifecycle()
     val selectedEntry by viewModel.selectedEntryDetails.collectAsStateWithLifecycle()
     val allEntries by viewModel.allEntries.collectAsStateWithLifecycle()
     val wordOfTheDay by viewModel.wordOfTheDay.collectAsStateWithLifecycle()
     val dailyVocabulary by viewModel.dailyVocabulary.collectAsStateWithLifecycle()
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()
+    val notebookFolders by viewModel.notebookFolders.collectAsStateWithLifecycle()
     val recentSearches by viewModel.recentSearches.collectAsStateWithLifecycle()
     val searchHistory by viewModel.searchHistory.collectAsStateWithLifecycle()
+    val translationHistory by viewModel.translationHistory.collectAsStateWithLifecycle()
     val downloadedPacks by viewModel.downloadedPacks.collectAsStateWithLifecycle()
     val availableBundledPacks by viewModel.availableBundledPacks.collectAsStateWithLifecycle()
+    val matchingAvailablePacks by viewModel.matchingAvailablePacks.collectAsStateWithLifecycle()
     val vocabularyProgress by viewModel.vocabularyProgress.collectAsStateWithLifecycle()
     val pronunciationState by viewModel.pronunciationState.collectAsStateWithLifecycle()
     val isOnline by viewModel.isOnline.collectAsStateWithLifecycle()
@@ -142,6 +146,8 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
     val translatorDirection by viewModel.translatorDirection.collectAsStateWithLifecycle()
     val translatorRegister by viewModel.translatorRegister.collectAsStateWithLifecycle()
     val translationState by viewModel.translationState.collectAsStateWithLifecycle()
+    val activeTranslationComparisons by viewModel.activeTranslationComparisons.collectAsStateWithLifecycle()
+    val activeTranslationHistoryId by viewModel.activeTranslationHistoryId.collectAsStateWithLifecycle()
 
     val grammarLanguage by viewModel.grammarLanguage.collectAsStateWithLifecycle()
     val grammarInput by viewModel.grammarInput.collectAsStateWithLifecycle()
@@ -153,6 +159,10 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
         .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
 
     val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(context) {
+        viewModel.attachApplicationContext(context)
+    }
 
     LaunchedEffect(statusBanner) {
         val message = statusBanner ?: return@LaunchedEffect
@@ -318,6 +328,7 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                                 viewModel.selectEntry(entryId)
                                 navController.navigateToDestination(LinguaDestination.DICTIONARY)
                             },
+                            onToggleFavorite = { entry -> viewModel.toggleFavorite(entry) },
                             onSpeak = viewModel::speak,
                             onQuickTranslate = { phrase ->
                                 if (phrase.isNotBlank()) {
@@ -345,6 +356,9 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                             isOnline = isOnline,
                             onlineAssistState = onlineAssistState,
                             pronunciationState = pronunciationState,
+                            matchingAvailablePacks = matchingAvailablePacks,
+                            smartAnalysis = smartSearchAnalysis,
+                            notebookFolders = notebookFolders,
                             onQueryChange = viewModel::updateSearchQuery,
                             onFlipDirection = viewModel::flipDirection,
                             onSubmitSearch = { q -> viewModel.submitSearch(q) },
@@ -352,6 +366,15 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                             onClearSelectedEntry = viewModel::clearSelectedEntry,
                             onToggleFavorite = viewModel::toggleFavorite,
                             onUpdateFavoriteFolder = viewModel::updateFavoriteFolder,
+                            onUpdateFavoriteNote = viewModel::updateFavoriteNote,
+                            onUpdateFavoriteLearningStatus = viewModel::updateFavoriteLearningStatus,
+                            onCreateNotebookFolder = viewModel::createNotebookFolder,
+                            onOpenSentenceInTranslator = { sentence ->
+                                viewModel.setTranslatorDirection(activeDirection)
+                                viewModel.updateTranslatorInput(sentence)
+                                navController.navigateToDestination(LinguaDestination.TRANSLATOR)
+                            },
+                            onInstallPack = { fileName -> viewModel.installBundledPack(context, fileName) },
                             onRequestOnlineAssist = { viewModel.requestOnlineWordAssist() },
                             onSpeak = viewModel::speak,
                             onStopSpeak = viewModel::stopSpeaking,
@@ -361,6 +384,7 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                     }
 
                     composable(LinguaDestination.TRANSLATOR.route) {
+                        val isActiveSaved = translationHistory.firstOrNull { it.id == activeTranslationHistoryId }?.isSaved == true
                         TranslatorScreen(
                             inputText = translatorInput,
                             contextHint = translatorContextHint,
@@ -368,12 +392,20 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                             register = translatorRegister,
                             translationState = translationState,
                             isOnline = isOnline,
+                            comparisons = activeTranslationComparisons,
+                            activeHistoryId = activeTranslationHistoryId,
+                            isActiveSaved = isActiveSaved,
                             onInputChange = viewModel::updateTranslatorInput,
                             onContextHintChange = viewModel::updateTranslatorContextHint,
                             onFlipDirection = viewModel::flipTranslatorDirection,
                             onRegisterChange = viewModel::setTranslatorRegister,
                             onTranslate = viewModel::translateText,
-                            onSpeak = viewModel::speak
+                            onSpeak = viewModel::speak,
+                            onToggleSaved = viewModel::toggleTranslationSaved,
+                            onOpenDictionaryEntry = { entryId ->
+                                viewModel.selectEntry(entryId)
+                                navController.navigateToDestination(LinguaDestination.DICTIONARY)
+                            }
                         )
                     }
 
@@ -410,6 +442,7 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                     composable(LinguaDestination.FAVORITES.route) {
                         FavoritesScreen(
                             favorites = favorites,
+                            folders = notebookFolders,
                             isSignedIn = currentUser != null,
                             syncInProgress = syncInProgress,
                             onOpenEntry = { entryId ->
@@ -418,6 +451,9 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                             },
                             onRemoveFavorite = viewModel::removeFavorite,
                             onUpdateFolder = viewModel::updateFavoriteFolder,
+                            onCreateFolder = viewModel::createNotebookFolder,
+                            onUpdateNote = viewModel::updateFavoriteNote,
+                            onUpdateLearningStatus = viewModel::updateFavoriteLearningStatus,
                             onSpeak = viewModel::speak,
                             onSyncNow = viewModel::syncWithCloudIfSignedIn,
                             onOpenSettings = { navController.navigateToDestination(LinguaDestination.SETTINGS) }
@@ -427,6 +463,7 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                     composable(LinguaDestination.HISTORY.route) {
                         HistoryScreen(
                             history = searchHistory,
+                            translationHistory = translationHistory,
                             onSearchAgain = { query, entryId, dir ->
                                 viewModel.setDirection(dir)
                                 viewModel.updateSearchQuery(query)
@@ -438,7 +475,15 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                                 navController.navigateToDestination(LinguaDestination.DICTIONARY)
                             },
                             onDeleteItem = viewModel::deleteHistoryItem,
-                            onClearAll = viewModel::clearHistory
+                            onClearAll = viewModel::clearHistory,
+                            onToggleTranslationSaved = viewModel::toggleTranslationSaved,
+                            onDeleteTranslationItem = viewModel::deleteTranslationHistoryItem,
+                            onClearTranslationHistory = viewModel::clearTranslationHistory,
+                            onOpenDictionaryEntry = { entryId ->
+                                viewModel.selectEntry(entryId)
+                                navController.navigateToDestination(LinguaDestination.DICTIONARY)
+                            },
+                            onSpeak = viewModel::speak
                         )
                     }
 

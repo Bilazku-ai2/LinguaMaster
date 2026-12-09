@@ -1,0 +1,387 @@
+{
+  "pack_id": "kwf_academic_workplace_v1",
+  "name": "Academic & Workplace Core Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Academic Bilingual Lexicon",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_analysis",
+      "headword": "analysis",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Formal / Academic",
+      "inflections": "Plural: analyses • Verb: analyze • Adj: analytical",
+      "related_words": "analyze, research, pagsusuri",
+      "searchable_forms": "analyses, analyze, analyzed, analyzing, analytical",
+      "pronunciation": {
+        "ipa": "/əˈnæl.ə.sɪs/",
+        "syllabication": "a·nal·y·sis",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Detailed examination of the elements, data, or structure of something.",
+          "primary_translation": "Pagsusuri",
+          "alternative_translations": ["Analisis"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "The report presents a careful analysis of the data.",
+              "translated": "Naglalahad ang ulat ng masusing pagsusuri sa datos."
+            }
+          ],
+          "synonyms": ["examination", "evaluation", "study"]
+        }
+      ]
+    },
+    {
+      "id": "en_research",
+      "headword": "research",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Formal / Academic",
+      "inflections": "Verb: researches, researched, researching • Noun: researcher",
+      "related_words": "study, analysis, pananaliksik",
+      "searchable_forms": "researches, researched, researching, researcher",
+      "pronunciation": {
+        "ipa": "/ɹɪˈsɜːɹtʃ/",
+        "syllabication": "re·search",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "Systematic investigation into sources and evidence to establish facts and reach conclusions.",
+          "primary_translation": "Pananaliksik",
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "University research helps solve real community problems.",
+              "translated": "Tumutulong ang pananaliksik sa unibersidad sa paglutas ng mga totoong suliranin ng pamayanan."
+            }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To investigate systematically.",
+          "primary_translation": "Magsaliksik",
+          "alternative_translations": ["Saliksikin"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Students must research verified historical records.",
+              "translated": "Dapat magsaliksik ang mga mag-aaral ng mga beripikadong talang pangkasaysayan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_meeting",
+      "headword": "meeting",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard",
+      "inflections": "Plural: meetings • Verb root: meet (makipagkita / magpulong)",
+      "related_words": "agenda, conference, pulong",
+      "searchable_forms": "meetings",
+      "pronunciation": {
+        "ipa": "/ˈmiːtɪŋ/",
+        "syllabication": "meet·ing",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "An organized gathering of people for discussion or work decisions.",
+          "primary_translation": "Pulong",
+          "alternative_translations": ["Pagpupulong", "Pagtitipon"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Our Monday morning meeting starts at nine.",
+              "translated": "Magsisimula nang alas-nuwebe ang aming pulong sa Lunes ng umaga."
+            }
+          ],
+          "synonyms": ["conference", "assembly", "session"]
+        }
+      ]
+    },
+    {
+      "id": "en_deadline",
+      "headword": "deadline",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun",
+      "register": "Standard / Workplace",
+      "inflections": "Plural: deadlines",
+      "related_words": "due date, schedule, takdang araw",
+      "searchable_forms": "deadlines",
+      "pronunciation": {
+        "ipa": "/ˈdɛdlaɪn/",
+        "syllabication": "dead·line",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "The latest time or date by which something must be completed or submitted.",
+          "primary_translation": "Takdang petsa / Huling araw ng pasahan",
+          "alternative_translations": ["Takdang oras"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Submit the application before the Friday deadline.",
+              "translated": "Ipasa ang aplikasyon bago ang takdang araw sa Biyernes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_contract",
+      "headword": "contract",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Noun / Verb",
+      "register": "Formal / Legal",
+      "inflections": "Plural: contracts • Verb: contracts, contracted, contracting",
+      "related_words": "agreement, kasunduan, kontrata",
+      "searchable_forms": "contracts, contracted, contracting",
+      "pronunciation": {
+        "syllabication": "con·tract (CON·tract = noun; con·TRACT = verb)",
+        "locale_tag": "en-US",
+        "is_ipa_verified": false
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Noun",
+          "definition": "A written or spoken agreement intended to be enforceable by law.",
+          "primary_translation": "Kontrata",
+          "alternative_translations": ["Kasunduan"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Read the entire contract carefully before signing.",
+              "translated": "Basahing mabuti ang buong kontrata bago pumirma."
+            }
+          ],
+          "synonyms": ["agreement", "pact"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Verb",
+          "definition": "To decrease in size, number, or range; shrink.",
+          "primary_translation": "Lumiit / Umikli",
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Metals contract when cooled.",
+              "translated": "Umiikli ang mga metal kapag pinalamig."
+            }
+          ],
+          "antonyms": ["expand"]
+        }
+      ]
+    },
+    {
+      "id": "tl_pananaliksik",
+      "headword": "pananaliksik",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal / Academic",
+      "inflections": "Root: saliksik • Verb: magsaliksik, nagsasaliksik • mananaliksik (researcher)",
+      "related_words": "saliksik, mananaliksik, pagsusuri, agham",
+      "searchable_forms": "magsaliksik, nagsaliksik, nagsasaliksik, mananaliksik, saliksikin",
+      "pronunciation": {
+        "ipa": "/pa.na.na.lɪkˈsɪk/",
+        "syllabication": "pa·na·na·lik·sik",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Sistematiko at masusing pag-aaral upang makatuklas ng bagong kaalaman o mapatunayan ang mga katotohanan.",
+          "primary_translation": "Research",
+          "alternative_translations": ["Scholarly investigation"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Nangangailangan ng mapagkakatiwalaang sanggunian ang pananaliksik.",
+              "translated": "Research requires trustworthy references."
+            }
+          ],
+          "synonyms": ["pagsasaliksik", "pag-aaral"]
+        }
+      ]
+    },
+    {
+      "id": "tl_patakaran",
+      "headword": "patakaran",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Formal",
+      "inflections": "mga patakaran (policies/rules)",
+      "related_words": "tuntunin, batas, polisiya",
+      "searchable_forms": "mga patakaran",
+      "pronunciation": {
+        "ipa": "/pa.taˈka.ɾan/",
+        "syllabication": "pa·ta·ka·ran",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Opisyal na tuntunin o gabay na ipinatutupad sa isang tanggapan, paaralan, o pamahalaan.",
+          "primary_translation": "Policy / regulation",
+          "alternative_translations": ["Guideline", "Rule"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Sumunod tayo sa bagong patakaran ng tanggapan.",
+              "translated": "Let us follow the office's new policy."
+            }
+          ],
+          "synonyms": ["alituntunin", "tuntunin"]
+        }
+      ]
+    },
+    {
+      "id": "tl_kasunduan",
+      "headword": "kasunduan",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Formal",
+      "inflections": "Root: sundo • magkasundo (to agree)",
+      "related_words": "kontrata, pagkakasundo, usapan",
+      "searchable_forms": "magkasundo, nagkasundo, mga kasunduan",
+      "pronunciation": {
+        "ipa": "/ka.sʊnˈdu.ʔan/",
+        "syllabication": "ka·sun·du·an",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Pinagkaisahang pasya o pormal na kontrata ng dalawa o higit pang panig.",
+          "primary_translation": "Agreement / compact",
+          "alternative_translations": ["Treaty", "Contract"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Nilagdaan ng dalawang pangkat ang kasunduan.",
+              "translated": "Both groups signed the agreement."
+            }
+          ],
+          "synonyms": ["kontrata", "tipan"],
+          "antonyms": ["alitan"]
+        }
+      ]
+    },
+    {
+      "id": "tl_pulong",
+      "headword": "pulong",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Formal",
+      "inflections": "magpulong (to meet), pagpupulong (conference/meeting), kapulungan (assembly)",
+      "related_words": "pagpupulong, kapulungan, usapan",
+      "searchable_forms": "magpulong, nagpulong, pagpupulong, kapulungan",
+      "pronunciation": {
+        "ipa": "/ˈpu.lɔŋ/",
+        "syllabication": "pu·long",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Pagtitipon ng mga kasapi upang magtalakayan at magpasya hinggil sa mga gawain.",
+          "primary_translation": "Meeting / assembly",
+          "alternative_translations": ["Conference"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "May pulong ang mga guro pagkatapos ng klase.",
+              "translated": "The teachers have a meeting after class."
+            }
+          ],
+          "synonyms": ["miting", "pagtitipon"]
+        }
+      ]
+    },
+    {
+      "id": "tl_ulat",
+      "headword": "ulat",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Standard / Formal",
+      "inflections": "mag-ulat (to report), nag-ulat, iniulat • tagapag-ulat (reporter)",
+      "related_words": "balita, tala, pag-uulat",
+      "searchable_forms": "mag-ulat, nag-ulat, nag-uulat, iniulat, tagapag-ulat",
+      "pronunciation": {
+        "ipa": "/ˈʔu.lat/",
+        "syllabication": "u·lat",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Nakatala o binibigkas na salaysay tungkol sa resulta ng trabaho, pananaliksik, o pangyayari.",
+          "primary_translation": "Report / account",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Malinaw at maikli ang iyong ulat.",
+              "translated": "Your report is clear and concise."
+            }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Pagbibigay ng pormal na impormasyon o salaysay sa nakatataas o publiko.",
+          "primary_translation": "Report",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Nag-ulat siya tungkol sa lagay ng panahon.",
+              "translated": "She reported about the weather condition."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

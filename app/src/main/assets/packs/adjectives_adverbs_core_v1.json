@@ -1,0 +1,369 @@
+{
+  "pack_id": "kwf_adjectives_adverbs_v1",
+  "name": "Core Adjectives & Adverbs Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Standard Bilingual Lexicon",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_clear",
+      "headword": "clear",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective / Verb",
+      "register": "Standard",
+      "inflections": "Comparative: clearer • Superlative: clearest • Adv: clearly",
+      "related_words": "transparent, lucid, understand, malinaw",
+      "searchable_forms": "clearer, clearest, clearly, cleared, clearing",
+      "pronunciation": {
+        "ipa": "/klɪəɹ/",
+        "syllabication": "clear",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Easy to perceive, understand, or interpret; transparent and free from cloudiness.",
+          "primary_translation": "Malinaw",
+          "alternative_translations": ["Maaliwalas"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Her explanation was simple and clear.",
+              "translated": "Simple at malinaw ang kaniyang paliwanag."
+            }
+          ],
+          "synonyms": ["lucid", "transparent", "distinct"],
+          "antonyms": ["unclear", "vague"]
+        }
+      ]
+    },
+    {
+      "id": "en_fast",
+      "headword": "fast",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective / Adverb",
+      "register": "Standard",
+      "inflections": "Comparative: faster • Superlative: fastest",
+      "related_words": "quick, speed, mabilis",
+      "searchable_forms": "faster, fastest",
+      "pronunciation": {
+        "ipa": "/fæst/",
+        "syllabication": "fast",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective / Adverb",
+          "definition": "Moving or capable of moving at high speed; occurring quickly.",
+          "primary_translation": "Mabilis",
+          "alternative_translations": ["Matulin"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "He runs fast during morning practice.",
+              "translated": "Tumatakbo siya nang mabilis sa pagsasanay sa umaga."
+            }
+          ],
+          "synonyms": ["quick", "swift", "rapid"],
+          "antonyms": ["slow"]
+        }
+      ]
+    },
+    {
+      "id": "en_important",
+      "headword": "important",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adjective",
+      "register": "Standard",
+      "inflections": "Noun: importance • Adv: importantly",
+      "related_words": "essential, vital, mahalaga",
+      "searchable_forms": "importance, importantly",
+      "pronunciation": {
+        "ipa": "/ɪmˈpɔːɹtənt/",
+        "syllabication": "im·por·tant",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adjective",
+          "definition": "Of great significance or value; having major consequence.",
+          "primary_translation": "Mahalaga",
+          "alternative_translations": ["Importante"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Listening carefully is an important part of communication.",
+              "translated": "Ang matamang pakikinig ay mahalagang bahagi ng komunikasyon."
+            }
+          ],
+          "synonyms": ["essential", "significant", "vital"],
+          "antonyms": ["trivial", "unimportant"]
+        }
+      ]
+    },
+    {
+      "id": "en_always",
+      "headword": "always",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adverb",
+      "register": "Standard",
+      "related_words": "constantly, forever, palagi, lagi",
+      "searchable_forms": "always",
+      "pronunciation": {
+        "ipa": "/ˈɔːlweɪz/",
+        "syllabication": "al·ways",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adverb",
+          "definition": "At all times; on every occasion.",
+          "primary_translation": "Palagi",
+          "alternative_translations": ["Lagi"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Always double-check your spelling before submitting.",
+              "translated": "Palaging suriin nang dalawang beses ang baybay bago magpasa."
+            }
+          ],
+          "synonyms": ["constantly", "invariably"],
+          "antonyms": ["never"]
+        }
+      ]
+    },
+    {
+      "id": "en_never",
+      "headword": "never",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Adverb",
+      "register": "Standard",
+      "related_words": "not ever, kailanman",
+      "searchable_forms": "never",
+      "pronunciation": {
+        "ipa": "/ˈnɛvəɹ/",
+        "syllabication": "nev·er",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Adverb",
+          "definition": "At no time in the past or future; not ever.",
+          "primary_translation": "Hindi kailanman",
+          "alternative_translations": ["Kailanma'y hindi"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Never invent unverified references.",
+              "translated": "Huwag kailanman mag-imbento ng hindi beripikadong sanggunian."
+            }
+          ],
+          "antonyms": ["always"]
+        }
+      ]
+    },
+    {
+      "id": "tl_malinaw",
+      "headword": "malinaw",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri / Pang-abay (Adjective / Adverb)",
+      "register": "Standard",
+      "inflections": "linaw (clarity); kalinawan; paliwanag (explanation)",
+      "related_words": "linaw, paliwanag, malabo",
+      "searchable_forms": "linaw, kalinawan, malinaw na",
+      "pronunciation": {
+        "ipa": "/maˈli.naʊ/",
+        "syllabication": "ma·li·naw",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri (Adjective)",
+          "definition": "Madaling maunawaan o makita; hindi malabo.",
+          "primary_translation": "Clear",
+          "alternative_translations": ["Lucid", "Transparent"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Malinaw ang tubig sa bukal.",
+              "translated": "The spring water is clear."
+            }
+          ],
+          "antonyms": ["malabo"]
+        }
+      ]
+    },
+    {
+      "id": "tl_mabilis",
+      "headword": "mabilis",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri / Pang-abay (Adjective / Adverb)",
+      "register": "Standard",
+      "inflections": "bilis (speed); pinakamabilis (fastest)",
+      "related_words": "matulin, bilis, mabagal",
+      "searchable_forms": "bilis, kabilisan, pinakamabilis",
+      "pronunciation": {
+        "ipa": "/ma.bɪˈlis/",
+        "syllabication": "ma·bi·lis",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri (Adjective)",
+          "definition": "Kumikilos o nagaganap sa maikling panahon; matulin.",
+          "primary_translation": "Fast / quick",
+          "alternative_translations": ["Swift", "Rapid"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Mabilis ang daloy ng komunikasyon sa makabagong panahon.",
+              "translated": "Communication flows fast in modern times."
+            }
+          ],
+          "synonyms": ["matulin"],
+          "antonyms": ["mabagal"]
+        }
+      ]
+    },
+    {
+      "id": "tl_mahalaga",
+      "headword": "mahalaga",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri (Adjective)",
+      "register": "Standard",
+      "inflections": "halaga (value/importance); kahalagahan (significance)",
+      "related_words": "halaga, kahalagahan, importante",
+      "searchable_forms": "halaga, kahalagahan, pahalagahan, pinahahalagahan",
+      "pronunciation": {
+        "ipa": "/ma.ha.laˈɡa/",
+        "syllabication": "ma·ha·la·ga",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri (Adjective)",
+          "definition": "May malaking kabuluhan, silbi, o halaga.",
+          "primary_translation": "Important / valuable",
+          "alternative_translations": ["Essential", "Significant"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Mahalaga ang tamang pagbaybay sa pormal na pagsulat.",
+              "translated": "Proper spelling is important in formal writing."
+            }
+          ],
+          "synonyms": ["makabuluhan", "importante"]
+        }
+      ]
+    },
+    {
+      "id": "tl_palagi",
+      "headword": "palagi",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-abay (Adverb)",
+      "register": "Standard",
+      "inflections": "lagi (always); palagian (permanent/regular)",
+      "related_words": "lagi, parati, bihira",
+      "searchable_forms": "lagi, parati, palagian",
+      "pronunciation": {
+        "ipa": "/paˈla.ɡɪʔ/",
+        "syllabication": "pa·la·gi",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-abay (Adverb)",
+          "definition": "Ginagawa o nangyayari sa lahat ng pagkakataon; walang liban.",
+          "primary_translation": "Always",
+          "alternative_translations": ["Constantly", "Regularly"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Palagi siyang nagbabasa ng balita sa umaga.",
+              "translated": "She always reads the news in the morning."
+            }
+          ],
+          "synonyms": ["lagi", "parati"],
+          "antonyms": ["bihira", "hindi kailanman"]
+        }
+      ]
+    },
+    {
+      "id": "tl_tapat",
+      "headword": "tapat",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pang-uri / Pang-abay (Adjective / Adverb)",
+      "register": "Standard",
+      "inflections": "katapatan (honesty/loyalty); magtapat (to confess)",
+      "related_words": "katapatan, totoo, sinungaling",
+      "searchable_forms": "katapatan, magtapat, nagtapat, matapat",
+      "pronunciation": {
+        "ipa": "/taˈpat/",
+        "syllabication": "ta·pat",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pang-uri (Adjective)",
+          "definition": "Hindi nagsisinungaling; totoo, mapagkakatiwalaan, at hindi nagtataksil.",
+          "primary_translation": "Honest / loyal",
+          "alternative_translations": ["Sincere", "Faithful"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Pinagkakatiwalaan ang taong tapat sa salita at gawa.",
+              "translated": "A person honest in word and deed is trusted."
+            }
+          ],
+          "synonyms": ["matapat", "marangal"],
+          "antonyms": ["sinungaling", "taksil"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan / Pang-abay (Location Noun / Adverb)",
+          "definition": "Direktang harapan o kaharap ng isang lugar.",
+          "primary_translation": "Directly across / in front of",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Nasa tapat ng paaralan ang panaderya.",
+              "translated": "The bakery is right across from the school."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

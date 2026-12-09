@@ -206,8 +206,20 @@ class LinguaAiService(private val context: Context) {
                 )
             ),
             "inflections" to Schema.string(),
-            "usage_note" to Schema.string()
-        )
+            "usage_note" to Schema.string(),
+            "needs_context" to Schema.boolean(
+                description = "True when the word or query is polysemous, underspecified, or requires sentence context to disambiguate"
+            ),
+            "ambiguity_note" to Schema.string(
+                description = "Explanation of alternative meanings or missing context, or empty string if clear",
+                nullable = true
+            ),
+            "confidence_level" to Schema.enumeration(
+                values = listOf("High", "Medium", "Low"),
+                description = "Qualitative confidence assessment; never claim 100% certainty"
+            )
+        ),
+        optionalProperties = listOf("ambiguity_note", "needs_context", "confidence_level")
     )
 
     private val primaryTranslationModel by lazy {
@@ -217,16 +229,18 @@ class LinguaAiService(private val context: Context) {
             schema = translationSchema,
             systemPrompt = """
                 You are LinguaMaster's Translation Accuracy Engine for English and Filipino/Tagalog.
-                Accuracy is your highest priority. Never invent fake references or fabricate translations.
+                Accuracy is your highest priority. Never invent translations, dictionary entries, IPA, or fake references.
                 Execute all 6 internal verification stages:
-                A. Language identification
-                B. Context analysis (register, idioms, politeness like po/opo)
-                C. Meaning preservation (never translate word-for-word when it distorts grammar or idiom)
-                D. Grammar validation (English SVA/tense/articles; Filipino focus, aspect, ng/nang, din/rin)
-                E. Naturalness assessment
-                F. Final consistency validation
-                If the input has multiple plausible interpretations, explain the ambiguity in ambiguity_warning.
-                Never claim 100% accuracy. Output strictly conforming JSON.
+                A. Language identification (English, Filipino/Tagalog, or Taglish/mixed).
+                B. Context analysis (register, social hierarchy, po/opo politeness, idiomatic vs literal intent).
+                C. Meaning preservation (translate idioms by natural communicative meaning rather than word-for-word calques; put literal gloss only in literal_translation when instructive).
+                D. Grammar & structure validation:
+                   - English: SVO order, subject-verb agreement, tense/aspect, articles, singular/plural.
+                   - Filipino/Tagalog: natural predicate-initial word order (VSO/VOS) or 'ay'-inversion where stylistically fitting; correct actor/object focus (mag-/um- vs -in/-an/i-); completed/progressive/contemplated aspect; proper enclitic pronoun/particle order (po/opo, na, pa, din/rin, daw/raw); plural 'mga'; na/-ng linkers; and KWF ng/nang distinction.
+                E. Naturalness assessment (read like fluent, natural Filipino or English).
+                F. Final consistency validation.
+                If multiple valid interpretations exist or source context is missing/ambiguous (e.g., unclear pronoun number/gender, honorific register, or polysemous word), explicitly state that the translation needs context in ambiguity_warning, list alternative_translations, and set confidence_level to Medium or Low.
+                Never claim 100% certainty or fabricate references. Output strictly conforming JSON.
             """.trimIndent()
         )
     }
@@ -238,8 +252,8 @@ class LinguaAiService(private val context: Context) {
             schema = translationSchema,
             systemPrompt = """
                 You are LinguaMaster's Translation Accuracy Engine for English and Filipino/Tagalog.
-                Preserve intent and natural grammar. Distinguish literal vs natural translations.
-                Explain ambiguities if present. Never invent citations. Output strictly conforming JSON.
+                Respect natural Filipino predicate-initial syntax, verb aspect/focus, pronouns/enclitics, plural markers (mga), and idiomatic meaning rather than word-for-word translation.
+                When uncertain or when context is missing, state clearly that the translation needs context in ambiguity_warning, list alternative_translations, and set confidence_level to Medium or Low. Never claim 100% certainty or invent citations. Output strictly conforming JSON.
             """.trimIndent()
         )
     }
@@ -277,7 +291,10 @@ class LinguaAiService(private val context: Context) {
             level = ThinkingLevel.LOW,
             schema = dictionaryAssistSchema,
             systemPrompt = """
-                You are an English–Tagalog lexicographer assistant. Provide accurate, separate numbered senses for words not yet in the user's downloaded offline pack. Never invent IPA or fake citations.
+                You are an English–Tagalog lexicographer assistant.
+                Provide accurate, separate numbered senses (never merging unrelated meanings) for words not present in the user's downloaded offline dictionary pack.
+                When the word has multiple unrelated meanings or depends on sentence context, set needs_context=true, explain the ambiguity in ambiguity_note, and set confidence_level to Medium or Low.
+                If a query is nonsensical or has no verifiable translation, state that clearly rather than inventing a word. Never claim 100% certainty or invent IPA or fake citations.
             """.trimIndent()
         )
     }
@@ -288,7 +305,7 @@ class LinguaAiService(private val context: Context) {
             level = ThinkingLevel.MINIMAL,
             schema = dictionaryAssistSchema,
             systemPrompt = """
-                Provide accurate, separate numbered English-Tagalog word senses with natural example sentences.
+                Provide accurate, separate numbered English-Tagalog word senses with natural example sentences. If ambiguous or needing context, set needs_context=true and explain in ambiguity_note. Never claim 100% certainty, invent words, or cite fake references.
             """.trimIndent()
         )
     }
@@ -518,15 +535,41 @@ class LinguaAiService(private val context: Context) {
             }
             require(senses.isNotEmpty()) { "No senses returned." }
 
+            val rawConfidence = obj.optString("confidence_level", "").trim()
+            val confidenceLevel = listOf("High", "Medium", "Low")
+                .firstOrNull { it.equals(rawConfidence, ignoreCase = true) }
+                ?: if (senses.size > 1) "Medium" else "High"
+            val rawAmbiguity = obj.optString("ambiguity_note", "").trim()
+                .takeIf { it.isNotBlank() && !it.equals("none", ignoreCase = true) && !it.equals("null", ignoreCase = true) }
+            val needsContext = obj.optBoolean("needs_context", senses.size > 1 || confidenceLevel != "High") ||
+                confidenceLevel != "High" ||
+                !rawAmbiguity.isNullOrBlank()
+            val ambiguityNote = rawAmbiguity ?: if (needsContext) {
+                "Multiple meanings or contextual nuances apply; check the numbered senses and usage note carefully."
+            } else {
+                null
+            }
+
+            val rawLang = obj.optString("language", direction.sourceLang).trim().lowercase()
+            val normalizedLang = when {
+                rawLang == "tl" || rawLang == "fil" || rawLang.startsWith("fil-") ||
+                    rawLang.startsWith("tl-") || "filipino" in rawLang || "tagalog" in rawLang -> "tl"
+                rawLang == "en" || rawLang.startsWith("en-") || "english" in rawLang -> "en"
+                else -> direction.sourceLang
+            }
+
             AiServiceResult.Success(
                 OnlineDictionaryAssist(
                     headword = obj.optString("headword", cleaned),
-                    language = obj.optString("language", direction.sourceLang),
+                    language = normalizedLang,
                     partOfSpeech = obj.optString("part_of_speech", ""),
                     primaryTranslation = obj.optString("primary_translation", senses.first().translation),
                     senses = senses,
                     inflections = obj.optString("inflections", ""),
-                    usageNote = obj.optString("usage_note", "")
+                    usageNote = obj.optString("usage_note", ""),
+                    needsContext = needsContext,
+                    ambiguityNote = ambiguityNote,
+                    confidenceLevel = confidenceLevel
                 ),
                 modelUsed
             )
@@ -558,5 +601,8 @@ data class OnlineDictionaryAssist(
     val primaryTranslation: String,
     val senses: List<OnlineDictionarySense>,
     val inflections: String,
-    val usageNote: String
+    val usageNote: String,
+    val needsContext: Boolean = false,
+    val ambiguityNote: String? = null,
+    val confidenceLevel: String = "Medium"
 )
