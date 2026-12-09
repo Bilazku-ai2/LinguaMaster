@@ -52,6 +52,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
+import com.example.BuildConfig
 import com.example.data.database.AvailableBundledPack
 import com.example.data.database.entities.DownloadedDictionaryPackEntity
 import com.example.data.preferences.LanguageDirection
@@ -85,6 +86,7 @@ fun SettingsScreen(
     onRemovePack: (String) -> Unit,
     onClearCache: () -> Unit,
     onSyncNow: () -> Unit,
+    onOpenAppCheckSetup: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -121,7 +123,8 @@ fun SettingsScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 760.dp),
+                .widthIn(max = 760.dp)
+                .testTag("settings_lazy_column"),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -456,7 +459,8 @@ fun SettingsScreen(
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     shape = MaterialTheme.shapes.large,
-                    border = BorderStroke(1.dp, semantic.divider)
+                    border = BorderStroke(1.dp, semantic.divider),
+                    modifier = Modifier.testTag("privacy_security_card")
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
@@ -480,13 +484,36 @@ fun SettingsScreen(
                             verticalAlignment = Alignment.Top
                         ) {
                             Icon(Icons.Filled.Security, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            Column {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text("Privacy & Security", style = MaterialTheme.typography.titleSmall)
                                 Text(
                                     text = "Offline dictionary entries, favorites, history, and study progress are stored locally on your device in Room. Online AI requests use Firebase AI Logic protected by Firebase App Check without embedded API keys. Cloud sync is strictly opt-in via Google Sign-In.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+                                if (BuildConfig.DEBUG) {
+                                    OutlinedButton(
+                                        onClick = onOpenAppCheckSetup,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(top = 6.dp)
+                                            .testTag("open_app_check_setup_btn")
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Security,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        Text("Firebase App Check Setup")
+                                    }
+                                } else {
+                                    Text(
+                                        text = "App Check Verification: Release build protection active (debug token tools disabled).",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                             }
                         }
 

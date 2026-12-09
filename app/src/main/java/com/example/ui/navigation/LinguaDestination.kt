@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material.icons.filled.Translate
@@ -14,6 +15,7 @@ import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.Translate
@@ -24,7 +26,8 @@ enum class LinguaDestination(
     val label: String,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
-    val isPrimaryBottomTab: Boolean
+    val isPrimaryBottomTab: Boolean,
+    val showInNavigationRail: Boolean = true
 ) {
     HOME(
         route = "home",
@@ -81,11 +84,22 @@ enum class LinguaDestination(
         selectedIcon = Icons.Filled.Settings,
         unselectedIcon = Icons.Outlined.Settings,
         isPrimaryBottomTab = false
+    ),
+    APP_CHECK_SETUP(
+        route = "settings/app_check_setup",
+        label = "App Check Setup",
+        selectedIcon = Icons.Filled.Security,
+        unselectedIcon = Icons.Outlined.Security,
+        isPrimaryBottomTab = false,
+        showInNavigationRail = false
     );
 
     companion object {
         fun fromRoute(route: String?): LinguaDestination {
-            return entries.firstOrNull { route?.startsWith(it.route) == true } ?: HOME
+            return entries.firstOrNull { it.route == route }
+                ?: entries.sortedByDescending { it.route.length }
+                    .firstOrNull { route?.startsWith(it.route) == true }
+                ?: HOME
         }
     }
 }

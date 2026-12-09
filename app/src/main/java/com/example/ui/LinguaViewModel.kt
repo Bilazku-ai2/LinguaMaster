@@ -17,6 +17,8 @@ import com.example.data.preferences.UserSettings
 import com.example.data.repository.CloudSyncRepository
 import com.example.data.repository.DictionaryRepository
 import com.example.domain.ai.AiServiceResult
+import com.example.domain.ai.AppCheckDebugTokenManager
+import com.example.domain.ai.AppCheckSetupSnapshot
 import com.example.domain.ai.LinguaAiService
 import com.example.domain.ai.OnlineDictionaryAssist
 import com.example.domain.grammar.GrammarCheckResult
@@ -57,7 +59,8 @@ class LinguaViewModel(
     private val settingsRepo: SettingsRepository,
     private val aiService: LinguaAiService,
     private val pronunciationManager: PronunciationManager,
-    private val cloudSyncRepo: CloudSyncRepository
+    private val cloudSyncRepo: CloudSyncRepository,
+    private val appCheckDebugManager: AppCheckDebugTokenManager? = null
 ) : ViewModel() {
 
     val userSettings: StateFlow<UserSettings> = settingsRepo.settingsFlow
@@ -212,6 +215,11 @@ class LinguaViewModel(
 
     private val _syncInProgress = MutableStateFlow(false)
     val syncInProgress: StateFlow<Boolean> = _syncInProgress.asStateFlow()
+
+    private val _appCheckSetupState = MutableStateFlow(
+        appCheckDebugManager?.initialSnapshot() ?: AppCheckSetupSnapshot()
+    )
+    val appCheckSetupState: StateFlow<AppCheckSetupSnapshot> = _appCheckSetupState.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -608,6 +616,18 @@ class LinguaViewModel(
             )
             _syncInProgress.value = false
         }
+    }
+
+    fun refreshAppCheckSetup(context: Context, forceRefresh: Boolean = true) {
+        val manager = appCheckDebugManager ?: AppCheckDebugTokenManager(context.applicationContext)
+        _appCheckSetupState.value = _appCheckSetupState.value.copy(isLoading = true)
+        viewModelScope.launch {
+            _appCheckSetupState.value = manager.refreshDebugSetup(forceRefresh)
+        }
+    }
+
+    fun postStatusBanner(message: String) {
+        _statusBanner.value = message
     }
 
     override fun onCleared() {

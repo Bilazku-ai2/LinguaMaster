@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.util.Log
+import com.example.BuildConfig
 import com.example.data.preferences.LanguageDirection
 import com.example.domain.grammar.GrammarCheckResult
 import com.example.domain.grammar.GrammarLanguage
@@ -55,6 +56,7 @@ class LinguaAiService(private val context: Context) {
 
         private val TRANSIENT_HTTP_STATUS_REGEX = Regex("\\b(?:429|503|504)\\b")
         private val NON_TRANSIENT_HTTP_STATUS_REGEX = Regex("\\b(?:400|401|403)\\b")
+        private val APP_CHECK_HTTP_403_REGEX = Regex("\\b403\\b")
         private val TRANSIENT_PHRASES = listOf(
             "unavailable", "overloaded", "high demand",
             "resource exhausted", "resource_exhausted",
@@ -315,41 +317,65 @@ class LinguaAiService(private val context: Context) {
         level: ThinkingLevel,
         schema: Schema,
         systemPrompt: String
-    ): GenerativeModel = Firebase.ai.generativeModel(
-        modelName = modelName,
-        generationConfig = generationConfig {
-            responseMimeType = "application/json"
-            responseSchema = schema
-            maxOutputTokens = 4096
-            thinkingConfig = thinkingConfig {
-                thinkingLevel = level
-            }
-        },
-        systemInstruction = content { text(systemPrompt) }
-    )
+    ): GenerativeModel {
+        // Defense-in-depth: guarantee App Check provider is installed before Firebase AI initialization.
+        ensureAppCheckConfigured(context)
+        return Firebase.ai.generativeModel(
+            modelName = modelName,
+            generationConfig = generationConfig {
+                responseMimeType = "application/json"
+                responseSchema = schema
+                maxOutputTokens = 4096
+                thinkingConfig = thinkingConfig {
+                    thinkingLevel = level
+                }
+            },
+            systemInstruction = content { text(systemPrompt) }
+        )
+    }
 
-    private fun isTransientAiFailure(e: Exception): Boolean {
+    private fun fullErrorText(e: Throwable): String =
+        generateSequence(e) { it.cause }
+            .joinToString(" ") { it.message.orEmpty() }
+            .lowercase()
+
+    private fun isAppCheckRejection(fullMsg: String): Boolean =
+        "app check" in fullMsg ||
+            "appcheck" in fullMsg ||
+            "attestation" in fullMsg ||
+            "app-check" in fullMsg ||
+            APP_CHECK_HTTP_403_REGEX.containsMatchIn(fullMsg)
+
+    internal fun isTransientAiFailure(e: Exception): Boolean {
+        val fullMsg = fullErrorText(e)
+        if (isAppCheckRejection(fullMsg) || NON_TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(fullMsg)) {
+            return false
+        }
         if (e is RequestTimeoutException || e is QuotaExceededException || e is SocketTimeoutException) return true
         if (e is ServerException) {
-            val msg = e.message.orEmpty().lowercase()
-            if ("app check" in msg || NON_TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(msg)) return false
-            return TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(msg) ||
-                TRANSIENT_PHRASES.any { it in msg }
+            return TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(fullMsg) ||
+                TRANSIENT_PHRASES.any { it in fullMsg }
         }
         return false
     }
 
-    private fun classifyAiErrorMessage(e: Exception, fallbackMessage: String): Pair<String, Boolean> {
-        val msg = e.message.orEmpty().lowercase()
+    internal fun classifyAiErrorMessage(e: Exception, fallbackMessage: String): Pair<String, Boolean> {
+        val msg = fullErrorText(e)
         val rootCause = generateSequence<Throwable>(e) { it.cause }.lastOrNull()
         return when {
             e is UnknownHostException || rootCause is UnknownHostException ||
-                (e is IOException && !isOnline()) || !isOnline() ->
+                (e is IOException && !isOnline()) ->
                 "Network connection lost. Offline dictionary features remain available; reconnect to use AI features." to true
             e is QuotaExceededException || "429" in msg || "quota" in msg || "resource_exhausted" in msg ->
                 "AI service rate limit reached. Please wait a moment and try again." to false
-            "app check" in msg || "403" in msg ->
-                "AI service verification failed (App Check). Please ensure the app is updated and try again." to false
+            isAppCheckRejection(msg) ->
+                if (BuildConfig.DEBUG) {
+                    "Firebase App Check verification rejected this request (HTTP 403). For personal debug APKs, open Android Logcat, filter for 'DebugAppCheckProvider', copy the debug token UUID, and register it in Firebase Console → App Check → Apps → Manage debug tokens."
+                } else {
+                    "AI service verification failed (App Check / HTTP 403). Ensure your Firebase App Check provider is configured and active."
+                } to false
+            !isOnline() ->
+                "Network connection lost. Offline dictionary features remain available; reconnect to use AI features." to true
             e is RequestTimeoutException || e is SocketTimeoutException ->
                 "AI service timed out waiting for a response. Please try again." to false
             else -> (e.localizedMessage?.takeIf { it.isNotBlank() } ?: fallbackMessage) to false

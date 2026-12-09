@@ -56,6 +56,7 @@ import com.example.data.preferences.SettingsRepository
 import com.example.data.repository.CloudSyncRepository
 import com.example.data.repository.DictionaryRepository
 import com.example.data.repository.GoogleSignInHelper.authStateFlow
+import com.example.domain.ai.AppCheckDebugTokenManager
 import com.example.domain.ai.LinguaAiService
 import com.example.domain.ai.configureAppCheck
 import com.example.domain.pronunciation.PronunciationManager
@@ -63,6 +64,7 @@ import com.example.ui.LinguaViewModel
 import com.example.ui.navigation.LinguaDestination
 import com.example.ui.screens.DictionaryScreen
 import com.example.ui.screens.FavoritesScreen
+import com.example.ui.screens.FirebaseAppCheckSetupScreen
 import com.example.ui.screens.GrammarScreen
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.HomeScreen
@@ -91,7 +93,8 @@ class MainActivity : ComponentActivity() {
                     settingsRepo = SettingsRepository(appContext),
                     aiService = LinguaAiService(appContext),
                     pronunciationManager = PronunciationManager(appContext),
-                    cloudSyncRepo = CloudSyncRepository(appContext)
+                    cloudSyncRepo = CloudSyncRepository(appContext),
+                    appCheckDebugManager = AppCheckDebugTokenManager(appContext)
                 ) as T
             }
         }
@@ -155,6 +158,7 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
 
     val statusBanner by viewModel.statusBanner.collectAsStateWithLifecycle()
     val syncInProgress by viewModel.syncInProgress.collectAsStateWithLifecycle()
+    val appCheckSetupState by viewModel.appCheckSetupState.collectAsStateWithLifecycle()
     val currentUser by remember { Firebase.auth.authStateFlow() }
         .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
 
@@ -190,7 +194,7 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                         .verticalScroll(rememberScrollState())
                 ) {
                     Spacer(Modifier.height(12.dp))
-                    LinguaDestination.entries.forEach { dest ->
+                    LinguaDestination.entries.filter { it.showInNavigationRail }.forEach { dest ->
                         val selected = currentDestination == dest
                         NavigationRailItem(
                             selected = selected,
@@ -506,7 +510,23 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                             onImportPackJson = viewModel::importPackFromJson,
                             onRemovePack = viewModel::removePack,
                             onClearCache = viewModel::clearCache,
-                            onSyncNow = viewModel::syncWithCloudIfSignedIn
+                            onSyncNow = viewModel::syncWithCloudIfSignedIn,
+                            onOpenAppCheckSetup = {
+                                navController.navigate(LinguaDestination.APP_CHECK_SETUP.route) {
+                                    launchSingleTop = true
+                                }
+                            }
+                        )
+                    }
+
+                    composable(LinguaDestination.APP_CHECK_SETUP.route) {
+                        FirebaseAppCheckSetupScreen(
+                            snapshot = appCheckSetupState,
+                            onRefreshToken = {
+                                viewModel.refreshAppCheckSetup(context, forceRefresh = true)
+                            },
+                            onCopySuccessMessage = viewModel::postStatusBanner,
+                            onBack = { navController.popBackStack() }
                         )
                     }
                 }
