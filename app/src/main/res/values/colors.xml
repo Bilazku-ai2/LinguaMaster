@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ivory_background">#F7F3EA</color>
+    <color name="ivory_surface">#FFFCF6</color>
+    <color name="navy_primary">#172B45</color>
+    <color name="muted_blue_secondary">#52677D</color>
+    <color name="antique_gold_accent">#B08D57</color>
+    <color name="dark_background">#171C24</color>
+    <color name="dark_surface">#222A35</color>
+</resources>

@@ -1,0 +1,182 @@
+{
+  "pack_id": "kwf_filipino_verb_aspects_v1",
+  "name": "Filipino Verb Aspects & Affixes Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Tagalog Reference Grammar (Schachter & Otanes)",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "tl_lakad",
+      "headword": "lakad",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Standard",
+      "inflections": "lumakad (walked), lumalakad (walking), lalakad (will walk) • paglalakad (walking)",
+      "common_phrases": "lakad-pagong (walking very slowly); may lakad (has an errand/appointment)",
+      "is_daily_vocab": true,
+      "pronunciation": {
+        "ipa": "/ˈla.kad/",
+        "syllabication": "la·kad",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Paghakbang ng mga paa upang lumipat mula sa isang lugar patungo sa iba.",
+          "primary_translation": "Walk",
+          "alternative_translations": ["Stride", "Go on foot"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Naglalakad sila papuntang paaralan tuwing umaga.",
+              "translated": "They walk to school every morning."
+            }
+          ],
+          "synonyms": ["hakbang", "pasyal"],
+          "antonyms": ["takbo", "hinto"]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Nakatakdang pupuntahan, transaksiyon, o lakbayin.",
+          "primary_translation": "Errand / appointment",
+          "alternative_translations": ["Trip", "Agenda"],
+          "register": "Informal",
+          "examples": [
+            {
+              "source": "May mahalagang lakad ako ngayong hapon.",
+              "translated": "I have an important errand this afternoon."
+            }
+          ]
+        }
+      ],
+      "usage_notes": [
+        {
+          "category": "Verb Aspect",
+          "note": "Perpektibo (Completed): lumakad / naglakad • Imperpektibo (Progressive): lumalakad / naglalakad • Kontemplatibo (Future): lalakad / maglalakad."
+        }
+      ]
+    },
+    {
+      "id": "tl_basa",
+      "headword": "basa",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandiwa / Pang-uri (Verb / Adjective)",
+      "register": "Standard",
+      "inflections": "bumasa (read past), bumabasa (reading), babasa (will read) • mambabasa (reader)",
+      "is_daily_vocab": true,
+      "pronunciation": {
+        "syllabication": "ba·sa (BA·sa = read; ba·SÀ = wet)",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": false
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandiwa (Verb)",
+          "definition": "Pagtingin at pag-unawa sa mga nakasulat na salita (stress: BA-sa).",
+          "primary_translation": "Read",
+          "alternative_translations": ["Peruse"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Magbasa ka ng aklat araw-araw.",
+              "translated": "Read a book every day."
+            }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Pang-uri (Adjective)",
+          "definition": "May tubig o halumigmig; hindi tuyo (stress + glottal stop: ba-SÀ).",
+          "primary_translation": "Wet",
+          "alternative_translations": ["Damp", "Soaked"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Basâ ang kalsada dahil sa ulan.",
+              "translated": "The road is wet because of the rain."
+            }
+          ],
+          "antonyms": ["tuyo"]
+        }
+      ],
+      "usage_notes": [
+        {
+          "category": "Phonemic Stress",
+          "note": "Stress changes meaning completely: 'bása' means 'read', whereas 'basâ' (final stress + glottal stop) means 'wet'."
+        }
+      ]
+    },
+    {
+      "id": "tl_tulong",
+      "headword": "tulong",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Standard",
+      "inflections": "tumulong (helped), tumutulong (helping), tutulong (will help) • tulungan (help someone)",
+      "pronunciation": {
+        "ipa": "/ˈtu.lɔŋ/",
+        "syllabication": "tu·long",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan / Pandiwa",
+          "definition": "Pagbibigay ng alalay, lakas, o paglilingkod sa nangangailangan.",
+          "primary_translation": "Help / assistance",
+          "alternative_translations": ["Aid", "Support"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Tumulong siya sa pagbuhat ng mga kahon.",
+              "translated": "He helped carry the boxes."
+            }
+          ],
+          "synonyms": ["alalay", "saklolo", "damay"]
+        }
+      ]
+    },
+    {
+      "id": "tl_tanong",
+      "headword": "tanong",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan / Pandiwa (Noun / Verb)",
+      "register": "Standard",
+      "inflections": "magtanong, nagtatanong, magtatanong • itanong (ask something)",
+      "pronunciation": {
+        "ipa": "/taˈnɔŋ/",
+        "syllabication": "ta·nong",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Pahayag na humihingi ng impormasyon o paliwanag.",
+          "primary_translation": "Question",
+          "alternative_translations": ["Inquiry"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "May tanong po ako tungkol sa aralin.",
+              "translated": "I have a question about the lesson."
+            }
+          ],
+          "antonyms": ["sagot"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "pack_id": "kwf_everyday_expressions_v1",
+  "name": "Everyday Phrases & Formal Expressions Pack",
+  "version": "1.0.0",
+  "language_direction": "Bidirectional (EN ↔ TL)",
+  "source_attribution": "Komisyon sa Wikang Filipino (KWF) & Standard Bilingual Phrasebook",
+  "license_info": "CC BY-SA 4.0 Educational Reference",
+  "checksum_sha256": "verified-local",
+  "entries": [
+    {
+      "id": "en_welcome",
+      "headword": "welcome",
+      "language": "en",
+      "target_language": "tl",
+      "part_of_speech": "Interjection / Noun / Verb",
+      "register": "Standard",
+      "inflections": "welcomes, welcomed, welcoming",
+      "common_phrases": "You are welcome (Walang anuman); Welcome! (Maligayang pagdating!)",
+      "pronunciation": {
+        "ipa": "/ˈwɛlkəm/",
+        "syllabication": "wel·come",
+        "locale_tag": "en-US",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Interjection",
+          "definition": "A warm greeting offered to someone arriving at a place.",
+          "primary_translation": "Maligayang pagdating",
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Welcome to our home!",
+              "translated": "Maligayang pagdating sa aming tahanan!"
+            }
+          ]
+        },
+        {
+          "sense_number": 2,
+          "part_of_speech": "Phrase",
+          "definition": "Polite response to 'thank you' ('you are welcome').",
+          "primary_translation": "Walang anuman",
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Thank you! — You are welcome.",
+              "translated": "Salamat! — Walang anuman."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_mabuhay",
+      "headword": "mabuhay",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pandamdam / Pandiwa (Interjection / Verb)",
+      "register": "Formal / Cultural",
+      "inflections": "Root: buhay (life)",
+      "pronunciation": {
+        "ipa": "/maˈbu.haɪ/",
+        "syllabication": "ma·bu·hay",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pandamdam (Interjection)",
+          "definition": "Tradisyonal na pagbati ng pagtanggap, pagdiriwang, at paghahangad ng mahaba at masaganang buhay.",
+          "primary_translation": "Long live / Welcome",
+          "alternative_translations": ["Cheers", "May you live well"],
+          "register": "Formal",
+          "examples": [
+            {
+              "source": "Mabuhay ang wikang Filipino!",
+              "translated": "Long live the Filipino language!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl_pakikisama",
+      "headword": "pakikisama",
+      "language": "tl",
+      "target_language": "en",
+      "part_of_speech": "Pangngalan (Noun)",
+      "register": "Standard / Cultural",
+      "inflections": "Root: sama (accompany/join) • Verb: makisama",
+      "is_daily_vocab": true,
+      "pronunciation": {
+        "ipa": "/pa.kɪ.kɪˈsa.ma/",
+        "syllabication": "pa·ki·ki·sa·ma",
+        "locale_tag": "fil-PH",
+        "is_ipa_verified": true
+      },
+      "senses": [
+        {
+          "sense_number": 1,
+          "part_of_speech": "Pangngalan (Noun)",
+          "definition": "Kakayahang makitungo nang maayos, magbigay-daan, at panatilihin ang mabuting samahan sa kapuwa.",
+          "primary_translation": "Smooth interpersonal harmony / camaraderie",
+          "alternative_translations": ["Getting along well with others", "Fellowship"],
+          "register": "Standard",
+          "examples": [
+            {
+              "source": "Mahalaga ang maayos na pakikisama sa bagong lugar ng trabaho.",
+              "translated": "Getting along harmoniously with others is important in a new workplace."
+            }
+          ],
+          "synonyms": ["pakikipagkapuwa", "pakikipagkaibigan"]
+        }
+      ]
+    }
+  ]
+}

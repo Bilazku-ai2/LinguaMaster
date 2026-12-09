@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "SyncedFavorite": {
+      "title": "SyncedFavorite",
+      "description": "User-saved dictionary favorite synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "entryId": {
+          "type": "string",
+          "description": "Dictionary entry identifier"
+        },
+        "headword": {
+          "type": "string",
+          "description": "Dictionary headword"
+        },
+        "primaryTranslation": {
+          "type": "string",
+          "description": "Primary translation text"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "tl"]
+        },
+        "folderTag": {
+          "type": "string",
+          "description": "Vocabulary folder or category tag"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "entryId",
+        "headword",
+        "primaryTranslation",
+        "language",
+        "folderTag",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyncedVocabProgress": {
+      "title": "SyncedVocabProgress",
+      "description": "User vocabulary mastery and review progress synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "entryId": {
+          "type": "string",
+          "description": "Dictionary entry identifier"
+        },
+        "masteryLevel": {
+          "type": "integer",
+          "description": "Mastery score from 0 to 5"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "incorrectCount": {
+          "type": "integer"
+        },
+        "needsReview": {
+          "type": "boolean"
+        },
+        "lastReviewedAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "entryId",
+        "masteryLevel",
+        "correctCount",
+        "incorrectCount",
+        "needsReview",
+        "lastReviewedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/favorites/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/SyncedFavorite"
+      },
+      "description": "Per-user synchronized favorite words."
+    },
+    "/users/{userId}/vocabProgress/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/SyncedVocabProgress"
+      },
+      "description": "Per-user synchronized vocabulary mastery progress."
+    }
+  }
+}

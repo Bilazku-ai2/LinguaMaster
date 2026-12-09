@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">LinguaMaster</string>
+    <string name="app_subtitle">English–Tagalog Master Dictionary</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_dictionary">Dictionary</string>
+    <string name="nav_translator">Translator</string>
+    <string name="nav_grammar">Grammar</string>
+    <string name="nav_vocabulary">Vocabulary</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="offline_not_found">Word not found in the downloaded offline dictionary.</string>
+    <string name="verified_dictionary_badge">Verified Dictionary Entry</string>
+    <string name="ai_generated_badge">AI-Generated Analysis</string>
+    <string name="accuracy_disclaimer">AI translations and grammar notes are language assistance tools and may have contextual nuances; they are not guaranteed 100% accurate.</string>
+    <string name="offline_status_label">Offline Mode</string>
+    <string name="online_status_label">Online • AI Ready</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "LinguaMaster",
+  "description": "English–Tagalog Master Dictionary, AI contextual translator, bilingual grammar checker, and offline vocabulary trainer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

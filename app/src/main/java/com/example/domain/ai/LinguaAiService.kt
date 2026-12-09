@@ -1,0 +1,562 @@
+package com.example.domain.ai
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.util.Log
+import com.example.data.preferences.LanguageDirection
+import com.example.domain.grammar.GrammarCheckResult
+import com.example.domain.grammar.GrammarLanguage
+import com.example.domain.grammar.GrammarRuleEngine
+import com.example.domain.translation.StructuredTranslationResult
+import com.example.domain.translation.TranslationAccuracyEngine
+import com.example.domain.translation.TranslationRegister
+import com.google.firebase.Firebase
+import com.google.firebase.ai.GenerativeModel
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.QuotaExceededException
+import com.google.firebase.ai.type.RequestTimeoutException
+import com.google.firebase.ai.type.Schema
+import com.google.firebase.ai.type.ServerException
+import com.google.firebase.ai.type.ThinkingLevel
+import com.google.firebase.ai.type.content
+import com.google.firebase.ai.type.generationConfig
+import com.google.firebase.ai.type.thinkingConfig
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.withTimeout
+import java.io.IOException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import java.util.concurrent.atomic.AtomicInteger
+
+sealed interface AiServiceResult<out T> {
+    data class Success<T>(val data: T, val modelUsed: String) : AiServiceResult<T>
+    data class Error(val message: String, val isOffline: Boolean = false) : AiServiceResult<Nothing>
+}
+
+class LinguaAiService(private val context: Context) {
+
+    companion object {
+        private const val TAG = "LinguaAiService"
+        private const val PRIMARY_MODEL = "gemini-4-hydrogen"
+        private const val FALLBACK_MODEL = "gemini-3.5-flash-lite"
+        private const val PRIMARY_TIMEOUT_MS = 25_000L
+        private const val FALLBACK_TIMEOUT_MS = 35_000L
+        private const val SESSION_USAGE_LIMIT = 40
+        private const val MAX_INPUT_CHARS = 2500
+
+        private val TRANSIENT_HTTP_STATUS_REGEX = Regex("\\b(?:429|503|504)\\b")
+        private val NON_TRANSIENT_HTTP_STATUS_REGEX = Regex("\\b(?:400|401|403)\\b")
+        private val TRANSIENT_PHRASES = listOf(
+            "unavailable", "overloaded", "high demand",
+            "resource exhausted", "resource_exhausted",
+            "quota", "rate limit", "too many requests", "deadline exceeded"
+        )
+    }
+
+    private val sessionRequestCount = AtomicInteger(0)
+
+    fun remainingSessionQuota(): Int = (SESSION_USAGE_LIMIT - sessionRequestCount.get()).coerceAtLeast(0)
+
+    fun isOnline(): Boolean {
+        val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+            ?: return false
+        val network = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(network) ?: return false
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    }
+
+    fun observeOnlineStatus(): Flow<Boolean> = callbackFlow {
+        trySend(isOnline())
+        val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+        if (cm == null) {
+            awaitClose { }
+            return@callbackFlow
+        }
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                trySend(isOnline())
+            }
+
+            override fun onLost(network: Network) {
+                trySend(isOnline())
+            }
+
+            override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
+                trySend(isOnline())
+            }
+
+            override fun onUnavailable() {
+                trySend(false)
+            }
+        }
+        val registered = runCatching {
+            cm.registerDefaultNetworkCallback(callback)
+            true
+        }.getOrElse { false }
+
+        awaitClose {
+            if (registered) {
+                runCatching { cm.unregisterNetworkCallback(callback) }
+            }
+        }
+    }.distinctUntilChanged()
+
+    private val translationSchema = Schema.obj(
+        properties = mapOf(
+            "original_text" to Schema.string(description = "Exact original text supplied by the user"),
+            "detected_language" to Schema.string(description = "Detected source language (English, Filipino/Tagalog, or Mixed)"),
+            "target_language" to Schema.string(description = "Target translation language"),
+            "translated_text" to Schema.string(description = "Natural, grammatically accurate translation preserving intent"),
+            "literal_translation" to Schema.string(description = "Literal word-by-word rendering when helpful for learning"),
+            "explanation_of_meaning" to Schema.string(description = "Clear explanation of meaning, register, and idiom nuances"),
+            "important_vocabulary" to Schema.array(
+                items = Schema.obj(
+                    properties = mapOf(
+                        "term" to Schema.string(),
+                        "equivalent" to Schema.string(),
+                        "note" to Schema.string()
+                    )
+                ),
+                description = "Key words or expressions in the sentence"
+            ),
+            "alternative_translations" to Schema.array(
+                items = Schema.string(),
+                description = "Alternative valid translations across registers or contexts"
+            ),
+            "grammar_notes" to Schema.array(
+                items = Schema.string(),
+                description = "Grammar and syntax notes explaining verb aspect, focus, or sentence order"
+            ),
+            "ambiguity_warning" to Schema.string(
+                description = "Explanation if multiple interpretations exist, or empty string if unambiguous",
+                nullable = true
+            ),
+            "confidence_level" to Schema.enumeration(
+                values = listOf("High", "Medium", "Low"),
+                description = "Qualitative confidence assessment"
+            ),
+            "reference_sources" to Schema.array(
+                items = Schema.string(),
+                description = "Reputable linguistic references applied (e.g., KWF Ortograpiyang Pambansa, standard English grammar)"
+            ),
+            "verification_checks" to Schema.obj(
+                properties = mapOf(
+                    "language_identification" to Schema.string(),
+                    "context_analysis" to Schema.string(),
+                    "meaning_preservation" to Schema.string(),
+                    "grammar_validation" to Schema.string(),
+                    "naturalness_assessment" to Schema.string(),
+                    "consistency_validation" to Schema.string()
+                )
+            )
+        ),
+        optionalProperties = listOf("ambiguity_warning", "literal_translation")
+    )
+
+    private val grammarSchema = Schema.obj(
+        properties = mapOf(
+            "original_sentence" to Schema.string(),
+            "corrected_sentence" to Schema.string(),
+            "is_grammatically_correct" to Schema.boolean(),
+            "register_label" to Schema.string(description = "Formal, Standard, Conversational, Regional, or Colloquial"),
+            "findings" to Schema.array(
+                items = Schema.obj(
+                    properties = mapOf(
+                        "category" to Schema.string(),
+                        "severity" to Schema.enumeration(
+                            values = listOf("grammar_error", "stylistic_improvement", "regional_or_colloquial")
+                        ),
+                        "problematic_segment" to Schema.string(),
+                        "explanation" to Schema.string(),
+                        "suggestion" to Schema.string()
+                    )
+                )
+            ),
+            "suggested_improvement" to Schema.string(),
+            "other_language_translation" to Schema.string(),
+            "reference_sources" to Schema.array(items = Schema.string())
+        )
+    )
+
+    private val dictionaryAssistSchema = Schema.obj(
+        properties = mapOf(
+            "headword" to Schema.string(),
+            "language" to Schema.string(),
+            "part_of_speech" to Schema.string(),
+            "primary_translation" to Schema.string(),
+            "senses" to Schema.array(
+                items = Schema.obj(
+                    properties = mapOf(
+                        "sense_number" to Schema.integer(),
+                        "meaning" to Schema.string(),
+                        "translation" to Schema.string(),
+                        "example_source" to Schema.string(),
+                        "example_translated" to Schema.string(),
+                        "register" to Schema.string()
+                    )
+                )
+            ),
+            "inflections" to Schema.string(),
+            "usage_note" to Schema.string()
+        )
+    )
+
+    private val primaryTranslationModel by lazy {
+        createJsonModel(
+            modelName = PRIMARY_MODEL,
+            level = ThinkingLevel.LOW,
+            schema = translationSchema,
+            systemPrompt = """
+                You are LinguaMaster's Translation Accuracy Engine for English and Filipino/Tagalog.
+                Accuracy is your highest priority. Never invent fake references or fabricate translations.
+                Execute all 6 internal verification stages:
+                A. Language identification
+                B. Context analysis (register, idioms, politeness like po/opo)
+                C. Meaning preservation (never translate word-for-word when it distorts grammar or idiom)
+                D. Grammar validation (English SVA/tense/articles; Filipino focus, aspect, ng/nang, din/rin)
+                E. Naturalness assessment
+                F. Final consistency validation
+                If the input has multiple plausible interpretations, explain the ambiguity in ambiguity_warning.
+                Never claim 100% accuracy. Output strictly conforming JSON.
+            """.trimIndent()
+        )
+    }
+
+    private val fallbackTranslationModel by lazy {
+        createJsonModel(
+            modelName = FALLBACK_MODEL,
+            level = ThinkingLevel.MINIMAL,
+            schema = translationSchema,
+            systemPrompt = """
+                You are LinguaMaster's Translation Accuracy Engine for English and Filipino/Tagalog.
+                Preserve intent and natural grammar. Distinguish literal vs natural translations.
+                Explain ambiguities if present. Never invent citations. Output strictly conforming JSON.
+            """.trimIndent()
+        )
+    }
+
+    private val primaryGrammarModel by lazy {
+        createJsonModel(
+            modelName = PRIMARY_MODEL,
+            level = ThinkingLevel.LOW,
+            schema = grammarSchema,
+            systemPrompt = """
+                You are LinguaMaster's Bilingual Grammar Inspector.
+                Strictly separate true grammar errors ('grammar_error') from optional style suggestions ('stylistic_improvement').
+                NEVER mark valid regional or colloquial Filipino/Tagalog as grammatically wrong; classify those as 'regional_or_colloquial' and label the register clearly.
+                For English check: subject-verb agreement, verb tenses, articles, pronouns, prepositions, sentence construction, singular/plural, punctuation, spelling.
+                For Filipino/Tagalog check: pangngalan, panghalip, pandiwa at aspekto, panlapi, pang-uri, pang-abay, pang-ukol, pangatnig, wastong ayos ng pangungusap, wastong gamit ng salita (ng/nang, may/mayroon, kong/kung, din/rin), bantas per KWF Ortograpiyang Pambansa.
+            """.trimIndent()
+        )
+    }
+
+    private val fallbackGrammarModel by lazy {
+        createJsonModel(
+            modelName = FALLBACK_MODEL,
+            level = ThinkingLevel.MINIMAL,
+            schema = grammarSchema,
+            systemPrompt = """
+                You are LinguaMaster's Bilingual Grammar Inspector for English and Filipino/Tagalog.
+                Distinguish grammar errors from stylistic improvements and preserve valid regional/colloquial Filipino.
+            """.trimIndent()
+        )
+    }
+
+    private val primaryDictAssistModel by lazy {
+        createJsonModel(
+            modelName = PRIMARY_MODEL,
+            level = ThinkingLevel.LOW,
+            schema = dictionaryAssistSchema,
+            systemPrompt = """
+                You are an English–Tagalog lexicographer assistant. Provide accurate, separate numbered senses for words not yet in the user's downloaded offline pack. Never invent IPA or fake citations.
+            """.trimIndent()
+        )
+    }
+
+    private val fallbackDictAssistModel by lazy {
+        createJsonModel(
+            modelName = FALLBACK_MODEL,
+            level = ThinkingLevel.MINIMAL,
+            schema = dictionaryAssistSchema,
+            systemPrompt = """
+                Provide accurate, separate numbered English-Tagalog word senses with natural example sentences.
+            """.trimIndent()
+        )
+    }
+
+    private fun createJsonModel(
+        modelName: String,
+        level: ThinkingLevel,
+        schema: Schema,
+        systemPrompt: String
+    ): GenerativeModel = Firebase.ai.generativeModel(
+        modelName = modelName,
+        generationConfig = generationConfig {
+            responseMimeType = "application/json"
+            responseSchema = schema
+            maxOutputTokens = 4096
+            thinkingConfig = thinkingConfig {
+                thinkingLevel = level
+            }
+        },
+        systemInstruction = content { text(systemPrompt) }
+    )
+
+    private fun isTransientAiFailure(e: Exception): Boolean {
+        if (e is RequestTimeoutException || e is QuotaExceededException || e is SocketTimeoutException) return true
+        if (e is ServerException) {
+            val msg = e.message.orEmpty().lowercase()
+            if ("app check" in msg || NON_TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(msg)) return false
+            return TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(msg) ||
+                TRANSIENT_PHRASES.any { it in msg }
+        }
+        return false
+    }
+
+    private fun classifyAiErrorMessage(e: Exception, fallbackMessage: String): Pair<String, Boolean> {
+        val msg = e.message.orEmpty().lowercase()
+        val rootCause = generateSequence<Throwable>(e) { it.cause }.lastOrNull()
+        return when {
+            e is UnknownHostException || rootCause is UnknownHostException ||
+                (e is IOException && !isOnline()) || !isOnline() ->
+                "Network connection lost. Offline dictionary features remain available; reconnect to use AI features." to true
+            e is QuotaExceededException || "429" in msg || "quota" in msg || "resource_exhausted" in msg ->
+                "AI service rate limit reached. Please wait a moment and try again." to false
+            "app check" in msg || "403" in msg ->
+                "AI service verification failed (App Check). Please ensure the app is updated and try again." to false
+            e is RequestTimeoutException || e is SocketTimeoutException ->
+                "AI service timed out waiting for a response. Please try again." to false
+            else -> (e.localizedMessage?.takeIf { it.isNotBlank() } ?: fallbackMessage) to false
+        }
+    }
+
+    private suspend fun runJsonWithFallback(
+        primary: GenerativeModel,
+        fallback: GenerativeModel,
+        prompt: String
+    ): Pair<String, String> {
+        try {
+            val text = withTimeout(PRIMARY_TIMEOUT_MS) {
+                val buf = StringBuilder()
+                primary.generateContentStream(prompt).collect { chunk ->
+                    buf.append(chunk.text.orEmpty())
+                }
+                buf.toString()
+            }
+            if (text.isNotBlank()) return text to PRIMARY_MODEL
+        } catch (e: TimeoutCancellationException) {
+            currentCoroutineContext().ensureActive()
+            Log.w(TAG, "Primary model timed out; failing over to $FALLBACK_MODEL", e)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (!isTransientAiFailure(e)) throw e
+            Log.w(TAG, "Primary model hit transient error; failing over to $FALLBACK_MODEL", e)
+        }
+
+        val fallbackText = withTimeout(FALLBACK_TIMEOUT_MS) {
+            val buf = StringBuilder()
+            fallback.generateContentStream(prompt).collect { chunk ->
+                buf.append(chunk.text.orEmpty())
+            }
+            buf.toString()
+        }
+        return fallbackText to FALLBACK_MODEL
+    }
+
+    suspend fun translateContextual(
+        text: String,
+        direction: LanguageDirection,
+        register: TranslationRegister,
+        contextHint: String = ""
+    ): AiServiceResult<StructuredTranslationResult> {
+        val cleaned = text.trim()
+        if (cleaned.isEmpty()) {
+            return AiServiceResult.Error("Please enter a sentence or paragraph to translate.")
+        }
+        if (cleaned.length > MAX_INPUT_CHARS) {
+            return AiServiceResult.Error("Input exceeds $MAX_INPUT_CHARS characters. Please shorten the passage.")
+        }
+        if (!isOnline()) {
+            return AiServiceResult.Error(
+                "No internet connection detected. Offline dictionary lookup remains available, while AI translation requires connectivity.",
+                isOffline = true
+            )
+        }
+        if (sessionRequestCount.get() >= SESSION_USAGE_LIMIT) {
+            return AiServiceResult.Error("Session AI usage limit reached ($SESSION_USAGE_LIMIT requests). Please restart or try again later.")
+        }
+
+        val sourceName = if (direction == LanguageDirection.EN_TO_TL) "English" else "Filipino/Tagalog"
+        val targetName = if (direction == LanguageDirection.EN_TO_TL) "Filipino/Tagalog" else "English"
+        val prompt = buildString {
+            appendLine("Translate the following text from $sourceName to $targetName.")
+            appendLine("Desired register: ${register.label}")
+            if (contextHint.isNotBlank()) {
+                appendLine("Additional context from user: ${contextHint.trim()}")
+            }
+            appendLine("Text:")
+            appendLine(cleaned)
+        }
+
+        return try {
+            sessionRequestCount.incrementAndGet()
+            val (jsonStr, modelUsed) = runJsonWithFallback(primaryTranslationModel, fallbackTranslationModel, prompt)
+            val parsed = TranslationAccuracyEngine.parseAndValidate(jsonStr, cleaned)
+            parsed.fold(
+                onSuccess = { AiServiceResult.Success(it, modelUsed) },
+                onFailure = { err ->
+                    Log.e(TAG, "JSON validation failed", err)
+                    AiServiceResult.Error("AI returned malformed translation JSON: ${err.localizedMessage}")
+                }
+            )
+        } catch (e: TimeoutCancellationException) {
+            Log.e(TAG, "Translation timed out", e)
+            AiServiceResult.Error("Translation request timed out. Please try again.")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "AI translation failed", e)
+            val (msg, offline) = classifyAiErrorMessage(e, "AI translation failed.")
+            AiServiceResult.Error(msg, isOffline = offline)
+        }
+    }
+
+    suspend fun checkGrammar(
+        sentence: String,
+        language: GrammarLanguage
+    ): AiServiceResult<GrammarCheckResult> {
+        val cleaned = sentence.trim()
+        if (cleaned.isEmpty()) {
+            return AiServiceResult.Error("Please enter a sentence to inspect.")
+        }
+        if (cleaned.length > MAX_INPUT_CHARS) {
+            return AiServiceResult.Error("Input exceeds $MAX_INPUT_CHARS characters.")
+        }
+        if (!isOnline()) {
+            return AiServiceResult.Error(
+                "Offline: full AI grammar check requires internet access. Run Offline Rule Pre-Check below instead.",
+                isOffline = true
+            )
+        }
+        if (sessionRequestCount.get() >= SESSION_USAGE_LIMIT) {
+            return AiServiceResult.Error("Session AI usage limit reached.")
+        }
+
+        val targetOther = if (language == GrammarLanguage.ENGLISH) "Filipino/Tagalog" else "English"
+        val prompt = """
+            Inspect the following ${language.label} sentence thoroughly.
+            Check all core grammar rules for ${language.label}.
+            Provide the corrected sentence, itemized findings (distinguishing grammar_error vs stylistic_improvement vs regional_or_colloquial), a natural suggested improvement, and a translation into $targetOther.
+            Sentence:
+            $cleaned
+        """.trimIndent()
+
+        return try {
+            sessionRequestCount.incrementAndGet()
+            val (jsonStr, modelUsed) = runJsonWithFallback(primaryGrammarModel, fallbackGrammarModel, prompt)
+            val parsed = GrammarRuleEngine.parseAiGrammarJson(jsonStr, language, cleaned)
+            parsed.fold(
+                onSuccess = { AiServiceResult.Success(it, modelUsed) },
+                onFailure = { err ->
+                    Log.e(TAG, "Grammar JSON validation failed", err)
+                    AiServiceResult.Error("AI returned invalid grammar response: ${err.localizedMessage}")
+                }
+            )
+        } catch (e: TimeoutCancellationException) {
+            Log.e(TAG, "Grammar check timed out", e)
+            AiServiceResult.Error("Grammar check timed out. Please try again.")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "AI grammar check failed", e)
+            val (msg, offline) = classifyAiErrorMessage(e, "Grammar check failed.")
+            AiServiceResult.Error(msg, isOffline = offline)
+        }
+    }
+
+    suspend fun lookupOnlineWordAssist(
+        word: String,
+        direction: LanguageDirection
+    ): AiServiceResult<OnlineDictionaryAssist> {
+        val cleaned = word.trim()
+        if (cleaned.isEmpty()) return AiServiceResult.Error("Enter a word first.")
+        if (!isOnline()) {
+            return AiServiceResult.Error("Internet connection is required for online AI word assistance.", isOffline = true)
+        }
+        if (sessionRequestCount.get() >= SESSION_USAGE_LIMIT) {
+            return AiServiceResult.Error("Session AI usage limit reached.")
+        }
+
+        val dirText = if (direction == LanguageDirection.EN_TO_TL) "English to Filipino/Tagalog" else "Filipino/Tagalog to English"
+        val prompt = "Provide structured dictionary senses for '$cleaned' ($dirText)."
+
+        return try {
+            sessionRequestCount.incrementAndGet()
+            val (jsonStr, modelUsed) = runJsonWithFallback(primaryDictAssistModel, fallbackDictAssistModel, prompt)
+            val obj = org.json.JSONObject(jsonStr.trim())
+            val sensesArr = obj.optJSONArray("senses") ?: org.json.JSONArray()
+            val senses = (0 until sensesArr.length()).mapNotNull { i ->
+                val s = sensesArr.optJSONObject(i) ?: return@mapNotNull null
+                OnlineDictionarySense(
+                    senseNumber = s.optInt("sense_number", i + 1),
+                    meaning = s.optString("meaning", "").trim(),
+                    translation = s.optString("translation", "").trim(),
+                    exampleSource = s.optString("example_source", "").trim(),
+                    exampleTranslated = s.optString("example_translated", "").trim(),
+                    register = s.optString("register", "Standard").trim()
+                ).takeIf { it.meaning.isNotBlank() && it.translation.isNotBlank() }
+            }
+            require(senses.isNotEmpty()) { "No senses returned." }
+
+            AiServiceResult.Success(
+                OnlineDictionaryAssist(
+                    headword = obj.optString("headword", cleaned),
+                    language = obj.optString("language", direction.sourceLang),
+                    partOfSpeech = obj.optString("part_of_speech", ""),
+                    primaryTranslation = obj.optString("primary_translation", senses.first().translation),
+                    senses = senses,
+                    inflections = obj.optString("inflections", ""),
+                    usageNote = obj.optString("usage_note", "")
+                ),
+                modelUsed
+            )
+        } catch (e: TimeoutCancellationException) {
+            AiServiceResult.Error("AI dictionary assist timed out. Please try again.")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Online dictionary assist failed", e)
+            val (msg, offline) = classifyAiErrorMessage(e, "AI word assist failed.")
+            AiServiceResult.Error(msg, isOffline = offline)
+        }
+    }
+}
+
+data class OnlineDictionarySense(
+    val senseNumber: Int,
+    val meaning: String,
+    val translation: String,
+    val exampleSource: String,
+    val exampleTranslated: String,
+    val register: String
+)
+
+data class OnlineDictionaryAssist(
+    val headword: String,
+    val language: String,
+    val partOfSpeech: String,
+    val primaryTranslation: String,
+    val senses: List<OnlineDictionarySense>,
+    val inflections: String,
+    val usageNote: String
+)
