@@ -44,8 +44,22 @@ jobs:
       - name: Run unit tests
         run: gradle --no-daemon :app:testDebugUnitTest
 
-      # Build even when a unit test fails so a test-environment issue
-      # does not prevent creation of the installable debug APK.
+      # The AI Studio project expects this local debug signing file.
+      # Generate an ephemeral standard Android debug keystore in CI.
+      - name: Generate debug keystore
+        if: always()
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      # Build even when a unit test fails so test failures do not block APK creation.
       - name: Build debug APK
         if: always()
         run: gradle --no-daemon :app:assembleDebug
