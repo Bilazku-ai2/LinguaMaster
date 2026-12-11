@@ -13,6 +13,8 @@ jobs:
     name: Test and build debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      CLOUDFLARE_AI_GATEWAY_BASE_URL: https://linguamaster-ai-gateway.jenerebvelasco2019.workers.dev
 
     steps:
       - name: Checkout source
