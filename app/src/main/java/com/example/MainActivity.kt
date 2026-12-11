@@ -409,7 +409,10 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                             onOpenDictionaryEntry = { entryId ->
                                 viewModel.selectEntry(entryId)
                                 navController.navigateToDestination(LinguaDestination.DICTIONARY)
-                            }
+                            },
+                            aiProvider = userSettings.aiProvider,
+                            isGatewayConfigured = viewModel.isCloudflareGatewayConfigured,
+                            onAiProviderChange = viewModel::setAiProviderSelection
                         )
                     }
 
@@ -515,7 +518,9 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                                 navController.navigate(LinguaDestination.APP_CHECK_SETUP.route) {
                                     launchSingleTop = true
                                 }
-                            }
+                            },
+                            isGatewayConfigured = viewModel.isCloudflareGatewayConfigured,
+                            onAiProviderChange = viewModel::setAiProviderSelection
                         )
                     }
 

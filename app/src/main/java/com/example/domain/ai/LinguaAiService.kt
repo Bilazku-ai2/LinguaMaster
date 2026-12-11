@@ -43,7 +43,11 @@ sealed interface AiServiceResult<out T> {
     data class Error(val message: String, val isOffline: Boolean = false) : AiServiceResult<Nothing>
 }
 
-class LinguaAiService(private val context: Context) {
+class LinguaAiService(
+    private val context: Context,
+    private val gatewayClient: CloudflareAiGatewayClient = CloudflareAiGatewayClient(context),
+    private val geminiTranslationRunner: (suspend (String) -> Pair<String, String>)? = null
+) {
 
     companion object {
         private const val TAG = "LinguaAiService"
@@ -67,6 +71,17 @@ class LinguaAiService(private val context: Context) {
     private val sessionRequestCount = AtomicInteger(0)
 
     fun remainingSessionQuota(): Int = (SESSION_USAGE_LIMIT - sessionRequestCount.get()).coerceAtLeast(0)
+
+    fun isCloudflareGatewayEnabled(): Boolean = gatewayClient.isEnabled()
+
+    fun activeTranslationProvider(
+        selection: AiProviderSelection = AiProviderSelection.AUTOMATIC
+    ): AiProviderType = when (selection) {
+        AiProviderSelection.AUTOMATIC,
+        AiProviderSelection.GEMINI -> AiProviderType.FIREBASE_GEMINI_AI
+        AiProviderSelection.GROQ,
+        AiProviderSelection.OPENROUTER -> AiProviderType.CLOUDFLARE_GATEWAY
+    }
 
     fun isOnline(): Boolean {
         val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
@@ -359,6 +374,42 @@ class LinguaAiService(private val context: Context) {
         return false
     }
 
+    internal fun isEligibleForCloudflareFallback(e: Throwable): Boolean {
+        if (e is CancellationException && e !is TimeoutCancellationException) return false
+        val fullMsg = fullErrorText(e)
+        if (isAppCheckRejection(fullMsg) || NON_TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(fullMsg)) {
+            return false
+        }
+        if ("invalid_argument" in fullMsg ||
+            "invalid argument" in fullMsg ||
+            "bad request" in fullMsg ||
+            "invalid credential" in fullMsg ||
+            "invalid_credential" in fullMsg ||
+            "unauthenticated" in fullMsg ||
+            "unauthorized" in fullMsg ||
+            "permission_denied" in fullMsg ||
+            "permission denied" in fullMsg ||
+            "firebaseauth" in fullMsg ||
+            "firebase auth" in fullMsg ||
+            "api key" in fullMsg ||
+            "api_key" in fullMsg
+        ) {
+            return false
+        }
+        if (!isOnline()) return false
+        if (e is TimeoutCancellationException ||
+            e is RequestTimeoutException ||
+            e is SocketTimeoutException ||
+            e is QuotaExceededException
+        ) {
+            return true
+        }
+        return Regex("\\b(?:429|500|502|503|504)\\b").containsMatchIn(fullMsg) ||
+            TRANSIENT_PHRASES.any { it in fullMsg } ||
+            "rate_limit" in fullMsg ||
+            "timed out" in fullMsg
+    }
+
     internal fun classifyAiErrorMessage(e: Exception, fallbackMessage: String): Pair<String, Boolean> {
         val msg = fullErrorText(e)
         val rootCause = generateSequence<Throwable>(e) { it.cause }.lastOrNull()
@@ -420,7 +471,8 @@ class LinguaAiService(private val context: Context) {
         text: String,
         direction: LanguageDirection,
         register: TranslationRegister,
-        contextHint: String = ""
+        contextHint: String = "",
+        providerSelection: AiProviderSelection = AiProviderSelection.AUTOMATIC
     ): AiServiceResult<StructuredTranslationResult> {
         val cleaned = text.trim()
         if (cleaned.isEmpty()) {
@@ -439,6 +491,22 @@ class LinguaAiService(private val context: Context) {
             return AiServiceResult.Error("Session AI usage limit reached ($SESSION_USAGE_LIMIT requests). Please restart or try again later.")
         }
 
+        // Manual Groq / OpenRouter routes strictly through Cloudflare AI Gateway (never Gemini or paid models).
+        if (providerSelection.requiresCloudflareGateway) {
+            if (!gatewayClient.isEnabled()) {
+                return AiServiceResult.Error(
+                    "${providerSelection.label} requires a configured Cloudflare AI Gateway HTTPS Worker URL. Set CLOUDFLARE_AI_GATEWAY_BASE_URL after deploying the Worker, or switch to Automatic or Gemini."
+                )
+            }
+            return executeCloudflareGatewayTranslation(
+                cleanedText = cleaned,
+                direction = direction,
+                register = register,
+                contextHint = contextHint,
+                providerSelection = providerSelection
+            )
+        }
+
         val sourceName = if (direction == LanguageDirection.EN_TO_TL) "English" else "Filipino/Tagalog"
         val targetName = if (direction == LanguageDirection.EN_TO_TL) "Filipino/Tagalog" else "English"
         val prompt = buildString {
@@ -451,9 +519,10 @@ class LinguaAiService(private val context: Context) {
             appendLine(cleaned)
         }
 
+        sessionRequestCount.incrementAndGet()
         return try {
-            sessionRequestCount.incrementAndGet()
-            val (jsonStr, modelUsed) = runJsonWithFallback(primaryTranslationModel, fallbackTranslationModel, prompt)
+            val (jsonStr, modelUsed) = geminiTranslationRunner?.invoke(prompt)
+                ?: runJsonWithFallback(primaryTranslationModel, fallbackTranslationModel, prompt)
             val parsed = TranslationAccuracyEngine.parseAndValidate(jsonStr, cleaned)
             parsed.fold(
                 onSuccess = { AiServiceResult.Success(it, modelUsed) },
@@ -463,14 +532,93 @@ class LinguaAiService(private val context: Context) {
                 }
             )
         } catch (e: TimeoutCancellationException) {
-            Log.e(TAG, "Translation timed out", e)
-            AiServiceResult.Error("Translation request timed out. Please try again.")
+            currentCoroutineContext().ensureActive()
+            Log.w(TAG, "Gemini translation timed out.")
+            if (providerSelection == AiProviderSelection.AUTOMATIC && gatewayClient.isEnabled()) {
+                executeCloudflareFallbackAfterGeminiError(
+                    cleanedText = cleaned,
+                    direction = direction,
+                    register = register,
+                    contextHint = contextHint,
+                    fallbackReasonMessage = "Translation request timed out. Please try again."
+                )
+            } else {
+                AiServiceResult.Error("Translation request timed out. Please try again.")
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "AI translation failed", e)
+            Log.e(TAG, "Gemini AI translation failed", e)
             val (msg, offline) = classifyAiErrorMessage(e, "AI translation failed.")
-            AiServiceResult.Error(msg, isOffline = offline)
+            if (providerSelection == AiProviderSelection.AUTOMATIC &&
+                gatewayClient.isEnabled() &&
+                isEligibleForCloudflareFallback(e)
+            ) {
+                executeCloudflareFallbackAfterGeminiError(
+                    cleanedText = cleaned,
+                    direction = direction,
+                    register = register,
+                    contextHint = contextHint,
+                    fallbackReasonMessage = msg
+                )
+            } else {
+                AiServiceResult.Error(msg, isOffline = offline)
+            }
+        }
+    }
+
+    private suspend fun executeCloudflareFallbackAfterGeminiError(
+        cleanedText: String,
+        direction: LanguageDirection,
+        register: TranslationRegister,
+        contextHint: String,
+        fallbackReasonMessage: String
+    ): AiServiceResult<StructuredTranslationResult> {
+        if (!isOnline()) {
+            return AiServiceResult.Error(fallbackReasonMessage, isOffline = true)
+        }
+        Log.w(TAG, "Primary Gemini provider hit eligible quota/transient failure; falling back to Cloudflare AI Gateway (Groq -> OpenRouter free).")
+        return executeCloudflareGatewayTranslation(
+            cleanedText = cleanedText,
+            direction = direction,
+            register = register,
+            contextHint = contextHint,
+            providerSelection = AiProviderSelection.AUTOMATIC
+        )
+    }
+
+    private suspend fun executeCloudflareGatewayTranslation(
+        cleanedText: String,
+        direction: LanguageDirection,
+        register: TranslationRegister,
+        contextHint: String,
+        providerSelection: AiProviderSelection
+    ): AiServiceResult<StructuredTranslationResult> {
+        return when (val gatewayOutcome = gatewayClient.translate(
+            text = cleanedText,
+            direction = direction,
+            register = register,
+            contextHint = contextHint,
+            providerSelection = providerSelection
+        )) {
+            is GatewayTranslationOutcome.Success -> {
+                if (providerSelection.requiresCloudflareGateway) {
+                    sessionRequestCount.incrementAndGet()
+                }
+                AiServiceResult.Success(gatewayOutcome.result, gatewayOutcome.modelUsed)
+            }
+            is GatewayTranslationOutcome.Failure -> {
+                if (providerSelection.requiresCloudflareGateway &&
+                    gatewayOutcome.kind != GatewayFailureKind.AUTH_MISSING &&
+                    gatewayOutcome.kind != GatewayFailureKind.NOT_CONFIGURED
+                ) {
+                    sessionRequestCount.incrementAndGet()
+                }
+                AiServiceResult.Error(
+                    message = gatewayOutcome.userMessage,
+                    isOffline = gatewayOutcome.isOffline
+                )
+            }
         }
     }
 

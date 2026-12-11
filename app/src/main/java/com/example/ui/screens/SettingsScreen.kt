@@ -58,6 +58,7 @@ import com.example.data.database.entities.DownloadedDictionaryPackEntity
 import com.example.data.preferences.LanguageDirection
 import com.example.data.preferences.UserSettings
 import com.example.data.repository.GoogleSignInHelper
+import com.example.domain.ai.AiProviderSelection
 import com.example.domain.pronunciation.PronunciationState
 import com.example.ui.theme.FontSizeOption
 import com.example.ui.theme.LocalLinguaSemanticColors
@@ -87,6 +88,8 @@ fun SettingsScreen(
     onClearCache: () -> Unit,
     onSyncNow: () -> Unit,
     onOpenAppCheckSetup: () -> Unit = {},
+    isGatewayConfigured: Boolean = false,
+    onAiProviderChange: (AiProviderSelection) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -218,6 +221,51 @@ fun SettingsScreen(
                         Text(
                             text = "Device Voices: English ${if (pronunciationState.englishVoiceAvailable) "Ready" else "Unavailable"} • Filipino/Tagalog ${if (pronunciationState.filipinoVoiceAvailable) "Ready" else "Unavailable"}",
                             style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            // AI Provider Routing (Automatic vs Manual Gemini / Groq / OpenRouter)
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = MaterialTheme.shapes.large,
+                    border = BorderStroke(1.dp, semantic.divider)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text("AI Translation Provider", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = "Automatic uses Gemini Firebase AI Logic first and falls back to Cloudflare AI Gateway (Groq → OpenRouter free routes) on eligible quota or transient errors.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            AiProviderSelection.entries.forEach { option ->
+                                FilterChip(
+                                    selected = settings.aiProvider == option,
+                                    onClick = { onAiProviderChange(option) },
+                                    label = { Text(option.label) },
+                                    modifier = Modifier.testTag("settings_ai_provider_chip_${option.id}")
+                                )
+                            }
+                        }
+                        Text(
+                            text = "Active route: ${settings.aiProvider.shortDescription}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = if (isGatewayConfigured) {
+                                "Cloudflare AI Gateway: HTTPS Worker URL configured (requires Google Sign-In + App Check)."
+                            } else {
+                                "Cloudflare AI Gateway: Not enabled until CLOUDFLARE_AI_GATEWAY_BASE_URL is configured."
+                            },
+                            style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

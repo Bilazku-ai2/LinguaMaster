@@ -20,6 +20,28 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    val gatewayEnvProps = buildMap<String, String> {
+      listOf(file("${rootDir}/.env.example"), file("${rootDir}/.env"))
+        .filter { it.exists() }
+        .forEach { propFile ->
+          propFile.readLines().forEach { line ->
+            val trimmed = line.trim()
+            if (trimmed.isNotEmpty() && !trimmed.startsWith("#") && trimmed.contains("=")) {
+              val idx = trimmed.indexOf('=')
+              val key = trimmed.substring(0, idx).trim()
+              val value = trimmed.substring(idx + 1).trim().trim('"', '\'')
+              put(key, value)
+            }
+          }
+        }
+    }
+    val cloudflareGatewayBaseUrl = (
+      System.getenv("CLOUDFLARE_AI_GATEWAY_BASE_URL")?.takeIf { it.isNotBlank() }
+        ?: gatewayEnvProps["CLOUDFLARE_AI_GATEWAY_BASE_URL"]?.takeIf { it.isNotBlank() }
+        ?: ""
+      ).trim().trimEnd('/').replace("\\", "\\\\").replace("\"", "\\\"")
+    buildConfigField("String", "CLOUDFLARE_AI_GATEWAY_BASE_URL", "\"$cloudflareGatewayBaseUrl\"")
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -76,6 +98,7 @@ secrets {
   propertiesFileName = ".env"
   defaultPropertiesFileName = ".env.example"
   ignoreList.add("FIREBASE_APPCHECK_DEBUG_TOKEN")
+  ignoreList.add("CLOUDFLARE_AI_GATEWAY_BASE_URL")
 }
 
 googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }

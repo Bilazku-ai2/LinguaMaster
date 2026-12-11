@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.domain.ai.AiProviderSelection
 import com.example.ui.theme.FontSizeOption
 import com.example.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
@@ -29,7 +30,8 @@ data class UserSettings(
     val fontSizeOption: FontSizeOption = FontSizeOption.STANDARD,
     val defaultDirection: LanguageDirection = LanguageDirection.EN_TO_TL,
     val ttsSpeechRate: Float = 1.0f,
-    val lastCloudSyncAt: Long = 0L
+    val lastCloudSyncAt: Long = 0L,
+    val aiProvider: AiProviderSelection = AiProviderSelection.AUTOMATIC
 )
 
 class SettingsRepository(private val context: Context) {
@@ -40,6 +42,7 @@ class SettingsRepository(private val context: Context) {
         val DEFAULT_DIRECTION = stringPreferencesKey("default_direction")
         val TTS_SPEECH_RATE = floatPreferencesKey("tts_speech_rate")
         val LAST_CLOUD_SYNC = longPreferencesKey("last_cloud_sync")
+        val AI_PROVIDER = stringPreferencesKey("ai_provider")
     }
 
     val settingsFlow: Flow<UserSettings> = context.linguaDataStore.data.map { prefs ->
@@ -57,13 +60,17 @@ class SettingsRepository(private val context: Context) {
 
         val rate = (prefs[Keys.TTS_SPEECH_RATE] ?: 1.0f).coerceIn(0.6f, 1.5f)
         val syncAt = prefs[Keys.LAST_CLOUD_SYNC] ?: 0L
+        val aiProvider = prefs[Keys.AI_PROVIDER]?.let { raw ->
+            AiProviderSelection.entries.firstOrNull { it.name == raw || it.id == raw }
+        } ?: AiProviderSelection.AUTOMATIC
 
         UserSettings(
             themeMode = theme,
             fontSizeOption = fontSize,
             defaultDirection = direction,
             ttsSpeechRate = rate,
-            lastCloudSyncAt = syncAt
+            lastCloudSyncAt = syncAt,
+            aiProvider = aiProvider
         )
     }
 
@@ -85,5 +92,9 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setLastCloudSyncAt(timestampMs: Long) {
         context.linguaDataStore.edit { it[Keys.LAST_CLOUD_SYNC] = timestampMs }
+    }
+
+    suspend fun setAiProvider(provider: AiProviderSelection) {
+        context.linguaDataStore.edit { it[Keys.AI_PROVIDER] = provider.name }
     }
 }

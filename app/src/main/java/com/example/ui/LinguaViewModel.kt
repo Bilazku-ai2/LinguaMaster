@@ -16,6 +16,7 @@ import com.example.data.preferences.SettingsRepository
 import com.example.data.preferences.UserSettings
 import com.example.data.repository.CloudSyncRepository
 import com.example.data.repository.DictionaryRepository
+import com.example.domain.ai.AiProviderSelection
 import com.example.domain.ai.AiServiceResult
 import com.example.domain.ai.AppCheckDebugTokenManager
 import com.example.domain.ai.AppCheckSetupSnapshot
@@ -433,6 +434,9 @@ class LinguaViewModel(
         _translatorRegister.value = reg
     }
 
+    val isCloudflareGatewayConfigured: Boolean
+        get() = aiService.isCloudflareGatewayEnabled()
+
     fun translateText() {
         refreshConnectivity()
         viewModelScope.launch {
@@ -442,11 +446,13 @@ class LinguaViewModel(
             val inputSnapshot = _translatorInput.value
             val dirSnapshot = _translatorDirection.value
             val registerSnapshot = _translatorRegister.value
+            val providerSnapshot = settingsRepo.settingsFlow.first().aiProvider
             when (val res = aiService.translateContextual(
                 text = inputSnapshot,
                 direction = dirSnapshot,
                 register = registerSnapshot,
-                contextHint = _translatorContextHint.value
+                contextHint = _translatorContextHint.value,
+                providerSelection = providerSnapshot
             )) {
                 is AiServiceResult.Success -> {
                     val comparisons = dictionaryRepo.buildDictionaryComparison(inputSnapshot, dirSnapshot)
@@ -583,6 +589,12 @@ class LinguaViewModel(
         viewModelScope.launch {
             settingsRepo.setDefaultDirection(direction)
             _activeDirection.value = direction
+        }
+    }
+
+    fun setAiProviderSelection(selection: AiProviderSelection) {
+        viewModelScope.launch {
+            settingsRepo.setAiProvider(selection)
         }
     }
 
