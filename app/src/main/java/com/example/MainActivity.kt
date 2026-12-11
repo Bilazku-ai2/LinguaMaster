@@ -55,7 +55,6 @@ import androidx.navigation.compose.rememberNavController
 import com.example.data.preferences.SettingsRepository
 import com.example.data.repository.CloudSyncRepository
 import com.example.data.repository.DictionaryRepository
-import com.example.data.repository.GoogleSignInHelper.authStateFlow
 import com.example.domain.ai.AppCheckDebugTokenManager
 import com.example.domain.ai.LinguaAiService
 import com.example.domain.ai.configureAppCheck
@@ -73,8 +72,6 @@ import com.example.ui.screens.TranslatorScreen
 import com.example.ui.screens.VocabularyScreen
 import com.example.ui.theme.LinguaMasterTheme
 import com.example.ui.theme.LocalLinguaSemanticColors
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
 
 class MainActivity : ComponentActivity() {
 
@@ -159,8 +156,9 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
     val statusBanner by viewModel.statusBanner.collectAsStateWithLifecycle()
     val syncInProgress by viewModel.syncInProgress.collectAsStateWithLifecycle()
     val appCheckSetupState by viewModel.appCheckSetupState.collectAsStateWithLifecycle()
-    val currentUser by remember { Firebase.auth.authStateFlow() }
-        .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
+    val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
+    val signInInProgress by viewModel.signInInProgress.collectAsStateWithLifecycle()
+    val signInError by viewModel.signInError.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -520,7 +518,11 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                                 }
                             },
                             isGatewayConfigured = viewModel.isCloudflareGatewayConfigured,
-                            onAiProviderChange = viewModel::setAiProviderSelection
+                            onAiProviderChange = viewModel::setAiProviderSelection,
+                            signInInProgress = signInInProgress,
+                            signInError = signInError,
+                            onGoogleSignIn = { viewModel.startGoogleSignIn(context) },
+                            onGoogleSignOut = { viewModel.signOutGoogle(context) }
                         )
                     }
 

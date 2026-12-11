@@ -90,6 +90,10 @@ fun SettingsScreen(
     onOpenAppCheckSetup: () -> Unit = {},
     isGatewayConfigured: Boolean = false,
     onAiProviderChange: (AiProviderSelection) -> Unit = {},
+    signInInProgress: Boolean = false,
+    signInError: String? = null,
+    onGoogleSignIn: (() -> Unit)? = null,
+    onGoogleSignOut: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -97,8 +101,10 @@ fun SettingsScreen(
     val credentialManager = remember(context) { CredentialManager.create(context) }
     val semantic = LocalLinguaSemanticColors.current
 
-    var isSigningIn by remember { mutableStateOf(false) }
-    var authError by remember { mutableStateOf<String?>(null) }
+    var localSigningIn by remember { mutableStateOf(false) }
+    var localAuthError by remember { mutableStateOf<String?>(null) }
+    val isSigningIn = if (onGoogleSignIn != null) signInInProgress else localSigningIn
+    val authError = if (onGoogleSignIn != null) signInError else localAuthError
     var fileReadError by remember { mutableStateOf<String?>(null) }
 
     val openPackDocumentLauncher = rememberLauncherForActivityResult(
@@ -299,22 +305,29 @@ fun SettingsScreen(
                             )
                             Button(
                                 onClick = {
-                                    isSigningIn = true
-                                    authError = null
-                                    GoogleSignInHelper.onGoogleSignInClicked(
-                                        context = context,
-                                        credentialManager = credentialManager,
-                                        onAuthSuccess = {
-                                            isSigningIn = false
-                                            onSyncNow()
-                                        },
-                                        onAuthError = { msg ->
-                                            isSigningIn = false
-                                            authError = msg
-                                        },
-                                        scope = scope,
-                                        onAuthCancelled = { isSigningIn = false }
-                                    )
+                                    if (onGoogleSignIn != null) {
+                                        onGoogleSignIn()
+                                    } else {
+                                        localSigningIn = true
+                                        localAuthError = null
+                                        GoogleSignInHelper.onGoogleSignInClicked(
+                                            context = context,
+                                            credentialManager = credentialManager,
+                                            onAuthSuccess = {
+                                                localSigningIn = false
+                                                onSyncNow()
+                                            },
+                                            onAuthError = { msg ->
+                                                localSigningIn = false
+                                                localAuthError = msg
+                                            },
+                                            scope = scope,
+                                            onAuthCancelled = { msg ->
+                                                localSigningIn = false
+                                                localAuthError = msg
+                                            }
+                                        )
+                                    }
                                 },
                                 enabled = !isSigningIn,
                                 modifier = Modifier
@@ -337,13 +350,15 @@ fun SettingsScreen(
                                 Text(
                                     text = err,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.testTag("google_sign_in_error")
                                 )
                             }
                         } else {
                             Text(
                                 text = "Signed in as ${currentUser.email ?: currentUser.displayName ?: currentUser.uid}",
-                                style = MaterialTheme.typography.bodyMedium
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.testTag("signed_in_account_label")
                             )
                             if (settings.lastCloudSyncAt > 0L) {
                                 val dateStr = SimpleDateFormat("MMM d, h:mm a", Locale.getDefault())
@@ -365,8 +380,16 @@ fun SettingsScreen(
                                     Text(if (syncInProgress) "Syncing..." else "Sync Now")
                                 }
                                 OutlinedButton(
-                                    onClick = { GoogleSignInHelper.signOut(credentialManager, scope) },
-                                    modifier = Modifier.weight(1f)
+                                    onClick = {
+                                        if (onGoogleSignOut != null) {
+                                            onGoogleSignOut()
+                                        } else {
+                                            GoogleSignInHelper.signOut(credentialManager, scope)
+                                        }
+                                    },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .testTag("google_sign_out_button")
                                 ) {
                                     Text("Sign Out")
                                 }

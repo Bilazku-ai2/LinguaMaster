@@ -16,6 +16,10 @@ import com.example.data.preferences.SettingsRepository
 import com.example.data.preferences.UserSettings
 import com.example.data.repository.CloudSyncRepository
 import com.example.data.repository.DictionaryRepository
+import com.example.data.repository.GoogleSignInCoordinator
+import com.example.data.repository.GoogleSignInHelper
+import com.example.data.repository.GoogleSignInOutcome
+import com.example.data.repository.findActivity
 import com.example.domain.ai.AiProviderSelection
 import com.example.domain.ai.AiServiceResult
 import com.example.domain.ai.AppCheckDebugTokenManager
@@ -35,7 +39,10 @@ import com.example.domain.translation.TranslationRegister
 import com.example.ui.theme.FontSizeOption
 import com.example.ui.theme.ThemeMode
 import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -61,7 +68,8 @@ class LinguaViewModel(
     private val aiService: LinguaAiService,
     private val pronunciationManager: PronunciationManager,
     private val cloudSyncRepo: CloudSyncRepository,
-    private val appCheckDebugManager: AppCheckDebugTokenManager? = null
+    private val appCheckDebugManager: AppCheckDebugTokenManager? = null,
+    private val signInCoordinatorFactory: ((Context, () -> Unit) -> GoogleSignInCoordinator)? = null
 ) : ViewModel() {
 
     val userSettings: StateFlow<UserSettings> = settingsRepo.settingsFlow
@@ -217,12 +225,27 @@ class LinguaViewModel(
     private val _syncInProgress = MutableStateFlow(false)
     val syncInProgress: StateFlow<Boolean> = _syncInProgress.asStateFlow()
 
+    private val _currentUser = MutableStateFlow<FirebaseUser?>(null)
+    val currentUser: StateFlow<FirebaseUser?> = _currentUser.asStateFlow()
+
+    private val _signInInProgress = MutableStateFlow(false)
+    val signInInProgress: StateFlow<Boolean> = _signInInProgress.asStateFlow()
+
+    private val _signInError = MutableStateFlow<String?>(null)
+    val signInError: StateFlow<String?> = _signInError.asStateFlow()
+
+    private var registeredFirebaseAuth: FirebaseAuth? = null
+    private val authStateListener = FirebaseAuth.AuthStateListener { auth ->
+        _currentUser.value = auth.currentUser
+    }
+
     private val _appCheckSetupState = MutableStateFlow(
         appCheckDebugManager?.initialSnapshot() ?: AppCheckSetupSnapshot()
     )
     val appCheckSetupState: StateFlow<AppCheckSetupSnapshot> = _appCheckSetupState.asStateFlow()
 
     init {
+        attachAuthListenerIfAvailable()
         viewModelScope.launch {
             dictionaryRepo.ensureInitialized()
             val initialSettings = settingsRepo.settingsFlow.first()
@@ -241,9 +264,26 @@ class LinguaViewModel(
     fun attachApplicationContext(context: Context) {
         val appCtx = context.applicationContext
         _appContext.value = appCtx
+        attachAuthListenerIfAvailable()
         if (_availableBundledPacks.value.isEmpty()) {
             loadAvailableBundledPacks(appCtx)
         }
+    }
+
+    private fun attachAuthListenerIfAvailable() {
+        if (registeredFirebaseAuth != null) {
+            _currentUser.value = registeredFirebaseAuth?.currentUser
+            return
+        }
+        val auth = runCatching { Firebase.auth }.getOrNull() ?: return
+        auth.addAuthStateListener(authStateListener)
+        registeredFirebaseAuth = auth
+        _currentUser.value = auth.currentUser
+    }
+
+    fun refreshAuthState() {
+        val auth = registeredFirebaseAuth ?: runCatching { Firebase.auth }.getOrNull()
+        _currentUser.value = auth?.currentUser
     }
 
     fun loadAvailableBundledPacks(context: Context) {
@@ -608,10 +648,85 @@ class LinguaViewModel(
         }
     }
 
+    // Google Sign-In & Cloud Firestore Synchronization
+    fun startGoogleSignIn(context: Context) {
+        if (_signInInProgress.value) return
+        attachAuthListenerIfAvailable()
+        _signInInProgress.value = true
+        _signInError.value = null
+
+        val activity = context.findActivity()
+        val coordinator = signInCoordinatorFactory?.invoke(context) { refreshAuthState() }
+            ?: GoogleSignInHelper.createCoordinator(
+                context = context,
+                onStateRefreshRequested = { refreshAuthState() }
+            )
+
+        viewModelScope.launch {
+            try {
+                when (val outcome = coordinator.executeSignIn(activity)) {
+                    is GoogleSignInOutcome.Success -> {
+                        refreshAuthState()
+                        _signInError.value = null
+                        _signInInProgress.value = false
+                        val postSignInWarning = outcome.postSignInWarning
+                        if (postSignInWarning != null) {
+                            _statusBanner.value = postSignInWarning
+                            syncWithCloudInternal(preserveStatusBanner = true)
+                        } else {
+                            _statusBanner.value = "Signed in with Google."
+                            syncWithCloudInternal(preserveStatusBanner = false)
+                        }
+                    }
+                    is GoogleSignInOutcome.Cancelled -> {
+                        refreshAuthState()
+                        _signInInProgress.value = false
+                        _signInError.value = outcome.message
+                        _statusBanner.value = outcome.message
+                    }
+                    is GoogleSignInOutcome.Error -> {
+                        refreshAuthState()
+                        _signInInProgress.value = false
+                        _signInError.value = outcome.message
+                        _statusBanner.value = outcome.message
+                    }
+                }
+            } catch (e: CancellationException) {
+                _signInInProgress.value = false
+                throw e
+            } catch (e: Exception) {
+                refreshAuthState()
+                _signInInProgress.value = false
+                val fallbackMsg = e.localizedMessage?.takeIf { it.isNotBlank() }
+                    ?: "Google Sign-In failed (${e.javaClass.simpleName})."
+                _signInError.value = fallbackMsg
+                _statusBanner.value = fallbackMsg
+            }
+        }
+    }
+
+    fun signOutGoogle(context: Context) {
+        viewModelScope.launch {
+            GoogleSignInHelper.signOutSuspend(context)
+            refreshAuthState()
+            _signInError.value = null
+            _statusBanner.value = "Signed out of Google."
+        }
+    }
+
+    fun clearSignInError() {
+        _signInError.value = null
+    }
+
     // Cloud Firestore Sync (strictly gated behind authenticated Firebase user)
     fun syncWithCloudIfSignedIn() {
-        val currentUser = Firebase.auth.currentUser
-        if (currentUser == null || currentUser.uid.isBlank()) {
+        syncWithCloudInternal(preserveStatusBanner = false)
+    }
+
+    private fun syncWithCloudInternal(preserveStatusBanner: Boolean) {
+        val activeUser = registeredFirebaseAuth?.currentUser ?: runCatching { Firebase.auth.currentUser }.getOrNull()
+        _currentUser.value = activeUser
+        if (activeUser == null || activeUser.uid.isBlank()) {
             _statusBanner.value = "Sign in with Google first to sync Favorites and Vocabulary Progress."
             return
         }
@@ -620,10 +735,14 @@ class LinguaViewModel(
             cloudSyncRepo.syncLocalDataBidirectionally(dictionaryRepo).fold(
                 onSuccess = { count ->
                     settingsRepo.setLastCloudSyncAt(System.currentTimeMillis())
-                    _statusBanner.value = "Cloud sync complete ($count items synchronized)."
+                    if (!preserveStatusBanner) {
+                        _statusBanner.value = "Cloud sync complete ($count items synchronized)."
+                    }
                 },
                 onFailure = { err ->
-                    _statusBanner.value = "Cloud sync failed: ${err.localizedMessage ?: "Check connectivity"}"
+                    if (!preserveStatusBanner) {
+                        _statusBanner.value = "Cloud sync failed: ${err.localizedMessage ?: "Check connectivity"}"
+                    }
                 }
             )
             _syncInProgress.value = false
@@ -644,6 +763,8 @@ class LinguaViewModel(
 
     override fun onCleared() {
         super.onCleared()
+        registeredFirebaseAuth?.removeAuthStateListener(authStateListener)
+        registeredFirebaseAuth = null
         pronunciationManager.shutdown()
     }
 }
