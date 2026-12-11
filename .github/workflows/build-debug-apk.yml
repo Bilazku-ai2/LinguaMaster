@@ -8,6 +8,8 @@ on:
 jobs:
   build-debug-apk:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_AI_GATEWAY_BASE_URL: https://linguamaster-ai-gateway.jenerebvelasco2019.workers.dev
 
     steps:
       - name: Checkout repository
