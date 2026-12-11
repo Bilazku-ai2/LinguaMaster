@@ -61,6 +61,19 @@ jobs:
       - name: Build Debug APK (App Check Debug Provider enabled)
         run: ./gradlew :app:assembleDebug --no-daemon --console=plain
 
+      - name: Verify APK signing SHA-1 matches google-services.json
+        run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          APKSIGNER="$(find "$SDK_DIR/build-tools" -name apksigner | sort -V | tail -n 1)"
+          APK_SHA1="$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | sed -n 's/.*Signer #1 certificate SHA-1 digest: //p' | tr '[:upper:]' '[:lower:]')"
+          EXPECTED_HASHES="$(python3 -c "import json; d=json.load(open('app/google-services.json')); print(' '.join(c['android_info']['certificate_hash'].lower() for cli in d.get('client', []) for c in cli.get('oauth_client', []) if 'android_info' in c and 'certificate_hash' in c['android_info']))")"
+          echo "Built APK signing SHA-1: $APK_SHA1"
+          echo "Firebase google-services.json certificate_hash(es): $EXPECTED_HASHES"
+          if [ -z "$APK_SHA1" ] || ! echo " $EXPECTED_HASHES " | grep -q " $APK_SHA1 "; then
+            echo "::error::Built APK SHA-1 ($APK_SHA1) does not match app/google-services.json ($EXPECTED_HASHES). Google Sign-In will fail with GetCredentialCancellationException. Update or remove the DEBUG_KEYSTORE_BASE64 GitHub secret so the registered debug.keystore.base64 is used."
+            exit 1
+          fi
+
       - name: Upload Personal Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
