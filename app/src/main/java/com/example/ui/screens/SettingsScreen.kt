@@ -59,6 +59,7 @@ import com.example.data.preferences.LanguageDirection
 import com.example.data.preferences.UserSettings
 import com.example.data.repository.GoogleSignInHelper
 import com.example.domain.ai.AiProviderSelection
+import com.example.domain.ai.CloudflareGatewayConfig
 import com.example.domain.pronunciation.PronunciationState
 import com.example.ui.theme.FontSizeOption
 import com.example.ui.theme.LocalLinguaSemanticColors
@@ -88,7 +89,8 @@ fun SettingsScreen(
     onClearCache: () -> Unit,
     onSyncNow: () -> Unit,
     onOpenAppCheckSetup: () -> Unit = {},
-    isGatewayConfigured: Boolean = false,
+    isGatewayConfigured: Boolean = CloudflareGatewayConfig().isGatewayEnabled,
+    gatewayValidationError: String? = null,
     onAiProviderChange: (AiProviderSelection) -> Unit = {},
     signInInProgress: Boolean = false,
     signInError: String? = null,
@@ -265,14 +267,24 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary
                         )
+                        val effectiveGatewayError = gatewayValidationError ?: if (!isGatewayConfigured) {
+                            "Cloudflare AI Gateway URL is missing or invalid."
+                        } else {
+                            null
+                        }
                         Text(
-                            text = if (isGatewayConfigured) {
-                                "Cloudflare AI Gateway: HTTPS Worker URL configured (requires Google Sign-In + App Check)."
+                            text = if (effectiveGatewayError == null) {
+                                "Cloudflare AI Gateway: Ready via ${settings.cloudflareGatewayBaseUrl} (requires Google Sign-In + App Check)."
                             } else {
-                                "Cloudflare AI Gateway: Not enabled until CLOUDFLARE_AI_GATEWAY_BASE_URL is configured."
+                                "Cloudflare AI Gateway error: $effectiveGatewayError"
                             },
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (effectiveGatewayError == null) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.error
+                            },
+                            modifier = Modifier.testTag("settings_gateway_status")
                         )
                     }
                 }

@@ -248,6 +248,7 @@ class LinguaViewModel(
         attachAuthListenerIfAvailable()
         viewModelScope.launch {
             dictionaryRepo.ensureInitialized()
+            settingsRepo.ensureDefaultGatewayBaseUrl()
             val initialSettings = settingsRepo.settingsFlow.first()
             _activeDirection.value = initialSettings.defaultDirection
             _translatorDirection.value = initialSettings.defaultDirection
@@ -474,8 +475,11 @@ class LinguaViewModel(
         _translatorRegister.value = reg
     }
 
+    fun gatewayValidationError(baseUrl: String = userSettings.value.cloudflareGatewayBaseUrl): String? =
+        aiService.cloudflareGatewayValidationError(baseUrl)
+
     val isCloudflareGatewayConfigured: Boolean
-        get() = aiService.isCloudflareGatewayEnabled()
+        get() = gatewayValidationError() == null
 
     fun translateText() {
         refreshConnectivity()
@@ -486,13 +490,16 @@ class LinguaViewModel(
             val inputSnapshot = _translatorInput.value
             val dirSnapshot = _translatorDirection.value
             val registerSnapshot = _translatorRegister.value
-            val providerSnapshot = settingsRepo.settingsFlow.first().aiProvider
+            val settingsSnapshot = settingsRepo.settingsFlow.first()
+            val providerSnapshot = settingsSnapshot.aiProvider
+            val gatewayBaseUrlSnapshot = settingsSnapshot.cloudflareGatewayBaseUrl
             when (val res = aiService.translateContextual(
                 text = inputSnapshot,
                 direction = dirSnapshot,
                 register = registerSnapshot,
                 contextHint = _translatorContextHint.value,
-                providerSelection = providerSnapshot
+                providerSelection = providerSnapshot,
+                gatewayBaseUrlOverride = gatewayBaseUrlSnapshot
             )) {
                 is AiServiceResult.Success -> {
                     val comparisons = dictionaryRepo.buildDictionaryComparison(inputSnapshot, dirSnapshot)

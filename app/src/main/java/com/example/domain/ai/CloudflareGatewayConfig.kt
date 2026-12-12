@@ -65,17 +65,29 @@ enum class AiProviderSelection(
 /**
  * Configuration for the LinguaMaster Cloudflare AI Gateway client.
  *
- * Where to insert the deployed Cloudflare Worker URL later:
- * Set `CLOUDFLARE_AI_GATEWAY_BASE_URL=https://<your-worker>.<your-subdomain>.workers.dev`
- * in the project `.env` file (or the AI Studio Secrets panel / CI environment), using `.env.example`
- * as the template. Leave blank until a Worker is deployed; gateway requests stay disabled until
- * a valid HTTPS Worker base URL is configured.
+ * Defaults to [DEFAULT_BASE_URL] when [BuildConfig.CLOUDFLARE_AI_GATEWAY_BASE_URL] is blank,
+ * while still allowing explicit empty/invalid values passed to [CloudflareGatewayConfig] to
+ * surface clear validation errors during validation or testing.
  */
 data class CloudflareGatewayConfig(
-    val baseUrl: String = BuildConfig.CLOUDFLARE_AI_GATEWAY_BASE_URL,
+    val baseUrl: String = defaultBaseUrl(),
     val connectTimeoutMs: Int = 10_000,
-    val readTimeoutMs: Int = 25_000
+    val readTimeoutMs: Int = 40_000
 ) {
+    companion object {
+        const val DEFAULT_BASE_URL: String =
+            "https://linguamaster-ai-gateway.jenerebvelasco2019.workers.dev"
+
+        fun defaultBaseUrl(): String =
+            BuildConfig.CLOUDFLARE_AI_GATEWAY_BASE_URL.trim().ifBlank { DEFAULT_BASE_URL }
+    }
+
+    val validationResult: GatewayUrlValidationResult
+        get() = CloudflareGatewayUrlValidator.validate(baseUrl)
+
+    val validationErrorMessage: String?
+        get() = (validationResult as? GatewayUrlValidationResult.Invalid)?.reason
+
     val normalizedBaseUrl: String?
         get() = CloudflareGatewayUrlValidator.normalizeBaseUrl(baseUrl)
 
@@ -87,6 +99,16 @@ data class CloudflareGatewayConfig(
 
     val isGatewayEnabled: Boolean
         get() = translateEndpointUrl != null
+}
+
+sealed interface GatewayUrlValidationResult {
+    data class Valid(
+        val normalizedBaseUrl: String,
+        val translateEndpointUrl: String,
+        val healthEndpointUrl: String
+    ) : GatewayUrlValidationResult
+
+    data class Invalid(val reason: String) : GatewayUrlValidationResult
 }
 
 object CloudflareGatewayUrlValidator {
@@ -105,27 +127,46 @@ object CloudflareGatewayUrlValidator {
         ">"
     )
 
-    /**
-     * Validates that [rawBaseUrl] is a configured, non-placeholder HTTPS URL, strips any
-     * trailing slashes or endpoint suffixes, and returns the normalized base URL or `null`.
-     */
-    fun normalizeBaseUrl(rawBaseUrl: String): String? {
+    fun validate(rawBaseUrl: String): GatewayUrlValidationResult {
         val trimmed = rawBaseUrl.trim()
-        if (trimmed.isEmpty()) return null
+        if (trimmed.isEmpty()) {
+            return GatewayUrlValidationResult.Invalid(
+                "Cloudflare AI Gateway URL is missing."
+            )
+        }
 
         val lower = trimmed.lowercase()
         if (PLACEHOLDER_MARKERS.any { it in lower }) {
-            return null
+            return GatewayUrlValidationResult.Invalid(
+                "Cloudflare AI Gateway URL uses an unconfigured placeholder value."
+            )
         }
 
-        val uri = runCatching { URI(trimmed) }.getOrNull() ?: return null
+        val uri = runCatching { URI(trimmed) }.getOrNull()
+            ?: return GatewayUrlValidationResult.Invalid(
+                "Cloudflare AI Gateway URL is malformed. Use an HTTPS Worker base URL."
+            )
         if (!"https".equals(uri.scheme, ignoreCase = true)) {
-            return null
+            return GatewayUrlValidationResult.Invalid(
+                "Cloudflare AI Gateway URL must use HTTPS."
+            )
         }
         val host = uri.host?.trim().orEmpty()
-        if (host.isEmpty()) return null
-        if (uri.userInfo != null) return null
-        if (uri.query != null || uri.fragment != null) return null
+        if (host.isEmpty()) {
+            return GatewayUrlValidationResult.Invalid(
+                "Cloudflare AI Gateway URL must include a valid host name."
+            )
+        }
+        if (uri.userInfo != null) {
+            return GatewayUrlValidationResult.Invalid(
+                "Cloudflare AI Gateway URL must not contain embedded user credentials."
+            )
+        }
+        if (uri.query != null || uri.fragment != null) {
+            return GatewayUrlValidationResult.Invalid(
+                "Cloudflare AI Gateway URL must be a clean base URL without query parameters or fragments."
+            )
+        }
 
         val rawPath = uri.rawPath.orEmpty().trimEnd('/')
         val normalizedBasePath = when {
@@ -137,18 +178,30 @@ object CloudflareGatewayUrlValidator {
         }
 
         val portSegment = if (uri.port != -1 && uri.port != 443) ":${uri.port}" else ""
-        return "https://$host$portSegment$normalizedBasePath"
+        val normalizedBase = "https://$host$portSegment$normalizedBasePath"
+        return GatewayUrlValidationResult.Valid(
+            normalizedBaseUrl = normalizedBase,
+            translateEndpointUrl = "$normalizedBase$TRANSLATE_PATH",
+            healthEndpointUrl = "$normalizedBase$HEALTH_PATH"
+        )
     }
+
+    /**
+     * Validates that [rawBaseUrl] is a configured, non-placeholder HTTPS URL, strips any
+     * trailing slashes or endpoint suffixes, and returns the normalized base URL or `null`.
+     */
+    fun normalizeBaseUrl(rawBaseUrl: String): String? =
+        (validate(rawBaseUrl) as? GatewayUrlValidationResult.Valid)?.normalizedBaseUrl
 
     /**
      * Returns the normalized `POST /v1/translate` endpoint URL, or `null` if unconfigured or invalid.
      */
     fun resolveTranslateEndpointUrl(rawBaseUrl: String): String? =
-        normalizeBaseUrl(rawBaseUrl)?.let { "$it$TRANSLATE_PATH" }
+        (validate(rawBaseUrl) as? GatewayUrlValidationResult.Valid)?.translateEndpointUrl
 
     /**
      * Returns the normalized `GET /v1/health` endpoint URL, or `null` if unconfigured or invalid.
      */
     fun resolveHealthEndpointUrl(rawBaseUrl: String): String? =
-        normalizeBaseUrl(rawBaseUrl)?.let { "$it$HEALTH_PATH" }
+        (validate(rawBaseUrl) as? GatewayUrlValidationResult.Valid)?.healthEndpointUrl
 }

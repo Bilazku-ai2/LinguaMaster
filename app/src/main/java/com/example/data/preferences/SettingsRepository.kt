@@ -9,6 +9,9 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.domain.ai.AiProviderSelection
+import com.example.domain.ai.CloudflareGatewayConfig
+import com.example.domain.ai.CloudflareGatewayUrlValidator
+import com.example.domain.ai.GatewayUrlValidationResult
 import com.example.ui.theme.FontSizeOption
 import com.example.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
@@ -31,7 +34,8 @@ data class UserSettings(
     val defaultDirection: LanguageDirection = LanguageDirection.EN_TO_TL,
     val ttsSpeechRate: Float = 1.0f,
     val lastCloudSyncAt: Long = 0L,
-    val aiProvider: AiProviderSelection = AiProviderSelection.AUTOMATIC
+    val aiProvider: AiProviderSelection = AiProviderSelection.AUTOMATIC,
+    val cloudflareGatewayBaseUrl: String = CloudflareGatewayConfig.defaultBaseUrl()
 )
 
 class SettingsRepository(private val context: Context) {
@@ -43,6 +47,7 @@ class SettingsRepository(private val context: Context) {
         val TTS_SPEECH_RATE = floatPreferencesKey("tts_speech_rate")
         val LAST_CLOUD_SYNC = longPreferencesKey("last_cloud_sync")
         val AI_PROVIDER = stringPreferencesKey("ai_provider")
+        val CLOUDFLARE_GATEWAY_BASE_URL = stringPreferencesKey("cloudflare_gateway_base_url")
     }
 
     val settingsFlow: Flow<UserSettings> = context.linguaDataStore.data.map { prefs ->
@@ -64,14 +69,41 @@ class SettingsRepository(private val context: Context) {
             AiProviderSelection.entries.firstOrNull { it.name == raw || it.id == raw }
         } ?: AiProviderSelection.AUTOMATIC
 
+        val storedGatewayUrl = prefs[Keys.CLOUDFLARE_GATEWAY_BASE_URL]?.trim()
+        val resolvedGatewayUrl = storedGatewayUrl
+            ?.takeIf { it.isNotEmpty() }
+            ?: CloudflareGatewayConfig.defaultBaseUrl()
+
         UserSettings(
             themeMode = theme,
             fontSizeOption = fontSize,
             defaultDirection = direction,
             ttsSpeechRate = rate,
             lastCloudSyncAt = syncAt,
-            aiProvider = aiProvider
+            aiProvider = aiProvider,
+            cloudflareGatewayBaseUrl = resolvedGatewayUrl
         )
+    }
+
+    suspend fun ensureDefaultGatewayBaseUrl() {
+        val fallbackUrl = CloudflareGatewayUrlValidator.normalizeBaseUrl(CloudflareGatewayConfig.defaultBaseUrl())
+            ?: CloudflareGatewayConfig.DEFAULT_BASE_URL
+        context.linguaDataStore.edit { prefs ->
+            val current = prefs[Keys.CLOUDFLARE_GATEWAY_BASE_URL]?.trim().orEmpty()
+            if (current.isEmpty() || CloudflareGatewayUrlValidator.normalizeBaseUrl(current) == null) {
+                prefs[Keys.CLOUDFLARE_GATEWAY_BASE_URL] = fallbackUrl
+            }
+        }
+    }
+
+    suspend fun setCloudflareGatewayBaseUrl(rawUrl: String): GatewayUrlValidationResult {
+        val result = CloudflareGatewayUrlValidator.validate(rawUrl)
+        if (result is GatewayUrlValidationResult.Valid) {
+            context.linguaDataStore.edit { prefs ->
+                prefs[Keys.CLOUDFLARE_GATEWAY_BASE_URL] = result.normalizedBaseUrl
+            }
+        }
+        return result
     }
 
     suspend fun setThemeMode(mode: ThemeMode) {

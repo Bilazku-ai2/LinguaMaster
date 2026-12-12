@@ -15,6 +15,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.preferences.LanguageDirection
+import com.example.data.preferences.SettingsRepository
+import com.example.data.preferences.UserSettings
 import com.example.domain.ai.AiProviderSelection
 import com.example.domain.ai.AiProviderType
 import com.example.domain.ai.AiServiceResult
@@ -29,12 +31,14 @@ import com.example.domain.ai.GatewayFailureKind
 import com.example.domain.ai.GatewayHttpResponse
 import com.example.domain.ai.GatewayHttpTransport
 import com.example.domain.ai.GatewayTranslationOutcome
+import com.example.domain.ai.GatewayUrlValidationResult
 import com.example.domain.ai.LinguaAiService
 import com.example.domain.translation.TranslationRegister
 import com.example.ui.AsyncUiState
 import com.example.ui.screens.TranslatorScreen
 import com.example.ui.theme.LinguaMasterTheme
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -645,5 +649,284 @@ class CloudflareAiGatewayTest {
         assertEquals(AiProviderSelection.OPENROUTER, latestSelection)
         composeRule.onNodeWithTag("ai_provider_chip_gemini").performClick()
         assertEquals(AiProviderSelection.GEMINI, latestSelection)
+    }
+
+    @Test
+    fun `SettingsRepository persists deployed Cloudflare Worker URL by default and validates updates`() = runBlocking {
+        val expectedBaseUrl = "https://linguamaster-ai-gateway.jenerebvelasco2019.workers.dev"
+        val repo = SettingsRepository(context)
+
+        assertEquals(expectedBaseUrl, UserSettings().cloudflareGatewayBaseUrl)
+
+        repo.ensureDefaultGatewayBaseUrl()
+        val persisted = repo.settingsFlow.first()
+        assertEquals(expectedBaseUrl, persisted.cloudflareGatewayBaseUrl)
+
+        val invalidHttp = repo.setCloudflareGatewayBaseUrl("http://insecure.workers.dev")
+        assertTrue(invalidHttp is GatewayUrlValidationResult.Invalid)
+        assertTrue((invalidHttp as GatewayUrlValidationResult.Invalid).reason.contains("HTTPS"))
+
+        val invalidBlank = repo.setCloudflareGatewayBaseUrl("   ")
+        assertTrue(invalidBlank is GatewayUrlValidationResult.Invalid)
+        assertTrue((invalidBlank as GatewayUrlValidationResult.Invalid).reason.contains("missing", ignoreCase = true))
+
+        val validTrailing = repo.setCloudflareGatewayBaseUrl("$expectedBaseUrl/")
+        assertTrue(validTrailing is GatewayUrlValidationResult.Valid)
+        assertEquals(expectedBaseUrl, (validTrailing as GatewayUrlValidationResult.Valid).normalizedBaseUrl)
+        assertEquals(expectedBaseUrl, repo.settingsFlow.first().cloudflareGatewayBaseUrl)
+    }
+
+    @Test
+    fun `LinguaAiService routes Groq and OpenRouter through configured Worker URL and errors only on invalid override`() = runBlocking {
+        val deployedWorkerUrl = "https://linguamaster-ai-gateway.jenerebvelasco2019.workers.dev"
+        val transport = RecordingTransport { _, _, _ ->
+            GatewayHttpResponse(
+                statusCode = 200,
+                body = JSONObject().apply {
+                    put("model_used", "groq-free-via-worker")
+                    put("data", JSONObject(validStructuredTranslationJson))
+                }.toString()
+            )
+        }
+        val client = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = deployedWorkerUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("firebase-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success("appcheck-token")
+            },
+            httpTransport = transport
+        )
+        val service = LinguaAiService(context = context, gatewayClient = client)
+
+        val validGroq = service.translateContextual(
+            text = "Good morning",
+            direction = LanguageDirection.EN_TO_TL,
+            register = TranslationRegister.AUTO,
+            providerSelection = AiProviderSelection.GROQ,
+            gatewayBaseUrlOverride = "$deployedWorkerUrl/"
+        )
+        assertTrue(validGroq is AiServiceResult.Success)
+        assertEquals("$deployedWorkerUrl/v1/translate", transport.lastUrl)
+
+        val invalidOverride = service.translateContextual(
+            text = "Good morning",
+            direction = LanguageDirection.EN_TO_TL,
+            register = TranslationRegister.AUTO,
+            providerSelection = AiProviderSelection.OPENROUTER,
+            gatewayBaseUrlOverride = "http://invalid-worker.example.com"
+        )
+        assertTrue(invalidOverride is AiServiceResult.Error)
+        assertEquals(1, transport.callCount)
+    }
+
+    @Test
+    fun `TranslatorScreen hides gateway error when Worker URL is valid and shows it only when missing or invalid`() {
+        composeRule.setContent {
+            var provider by remember { mutableStateOf(AiProviderSelection.GROQ) }
+            var gatewayValid by remember { mutableStateOf(true) }
+            LinguaMasterTheme {
+                TranslatorScreen(
+                    inputText = "",
+                    contextHint = "",
+                    direction = LanguageDirection.EN_TO_TL,
+                    register = TranslationRegister.AUTO,
+                    translationState = AsyncUiState.Idle,
+                    isOnline = true,
+                    onInputChange = {},
+                    onContextHintChange = {},
+                    onFlipDirection = {},
+                    onRegisterChange = {},
+                    onTranslate = {},
+                    onSpeak = { _, _ -> },
+                    aiProvider = provider,
+                    isGatewayConfigured = gatewayValid,
+                    gatewayValidationError = if (gatewayValid) null else "Cloudflare AI Gateway URL is missing.",
+                    onAiProviderChange = {
+                        provider = it
+                        gatewayValid = it != AiProviderSelection.OPENROUTER
+                    }
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("translator_lazy_column")
+            .performScrollToNode(hasTestTag("ai_provider_chip_groq"))
+        composeRule.onNodeWithTag("translator_gateway_error").assertDoesNotExist()
+
+        composeRule.onNodeWithTag("ai_provider_chip_openrouter").performClick()
+        composeRule.onNodeWithTag("translator_lazy_column")
+            .performScrollToNode(hasTestTag("translator_gateway_error"))
+        composeRule.onNodeWithTag("translator_gateway_error").assertIsDisplayed()
+    }
+
+    @Test
+    fun `HTTP 429, 502, 503, and 504 are classified distinctly using allowlisted safe error fields without leaking traces`() = runBlocking {
+        var nextResponse = GatewayHttpResponse(statusCode = 429, body = "")
+        val transport = RecordingTransport { _, _, _ -> nextResponse }
+        val client = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("firebase-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success("appcheck-token")
+            },
+            httpTransport = transport
+        )
+
+        nextResponse = GatewayHttpResponse(
+            statusCode = 429,
+            body = """{"error":"UPSTREAM_RATE_LIMITED","provider":"groq","stage":"groq","retry_after":12,"secret_internal_trace":"leak"}"""
+        )
+        val err429 = client.translate("Good morning", LanguageDirection.EN_TO_TL, TranslationRegister.AUTO, providerSelection = AiProviderSelection.GROQ)
+            as GatewayTranslationOutcome.Failure
+        assertEquals(429, err429.httpStatus)
+        assertEquals("UPSTREAM_RATE_LIMITED", err429.errorCategory)
+        assertEquals("groq", err429.providerName)
+        assertTrue(err429.userMessage.contains("429"))
+        assertTrue(err429.userMessage.contains("12s"))
+        assertFalse(err429.userMessage.contains("leak"))
+
+        nextResponse = GatewayHttpResponse(
+            statusCode = 502,
+            body = """{"error":"ALL_PROVIDERS_FAILED","provider":"openrouter","upstream_status":502,"secret_internal_trace":"sk-secret"}"""
+        )
+        val err502 = client.translate("Good morning", LanguageDirection.EN_TO_TL, TranslationRegister.AUTO, providerSelection = AiProviderSelection.OPENROUTER)
+            as GatewayTranslationOutcome.Failure
+        assertEquals(502, err502.httpStatus)
+        assertEquals("ALL_PROVIDERS_FAILED", err502.errorCategory)
+        assertTrue(err502.userMessage.contains("502"))
+        assertTrue(err502.userMessage.contains("ALL_PROVIDERS_FAILED"))
+        assertFalse(err502.userMessage.contains("temporarily busy"))
+        assertFalse(err502.userMessage.contains("sk-secret"))
+
+        nextResponse = GatewayHttpResponse(
+            statusCode = 503,
+            body = """{"error":"PROVIDER_NOT_CONFIGURED","provider":"groq"}"""
+        )
+        val err503 = client.translate("Good morning", LanguageDirection.EN_TO_TL, TranslationRegister.AUTO, providerSelection = AiProviderSelection.GROQ)
+            as GatewayTranslationOutcome.Failure
+        assertEquals(503, err503.httpStatus)
+        assertEquals("PROVIDER_NOT_CONFIGURED", err503.errorCategory)
+        assertTrue(err503.userMessage.contains("not configured", ignoreCase = true))
+
+        nextResponse = GatewayHttpResponse(
+            statusCode = 504,
+            body = """{"error":"UPSTREAM_TIMEOUT","provider":"openrouter"}"""
+        )
+        val err504 = client.translate("Good morning", LanguageDirection.EN_TO_TL, TranslationRegister.AUTO, providerSelection = AiProviderSelection.OPENROUTER)
+            as GatewayTranslationOutcome.Failure
+        assertEquals(504, err504.httpStatus)
+        assertEquals("UPSTREAM_TIMEOUT", err504.errorCategory)
+        assertTrue(err504.userMessage.contains("504"))
+        assertTrue(err504.userMessage.contains("timed out", ignoreCase = true))
+    }
+
+    @Test
+    fun `CloudflareAiGatewayClient retries once with forceRefresh on stale 401 ID token or 403 App Check token`() = runBlocking {
+        val transport = RecordingTransport { _, headers, _ ->
+            when {
+                headers["Authorization"] == "Bearer stale-id-token" ->
+                    GatewayHttpResponse(statusCode = 401, body = """{"error":"AUTH_INVALID"}""")
+                headers["X-Firebase-AppCheck"] == "stale-ac-token" ->
+                    GatewayHttpResponse(statusCode = 403, body = """{"error":"APP_CHECK_INVALID"}""")
+                else -> GatewayHttpResponse(
+                    statusCode = 200,
+                    body = JSONObject().apply {
+                        put("model_used", "groq-free-via-cloudflare")
+                        put("data", JSONObject(validStructuredTranslationJson))
+                    }.toString()
+                )
+            }
+        }
+        val client = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success(if (forceRefresh) "fresh-id-token" else "stale-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success(if (forceRefresh) "fresh-ac-token" else "stale-ac-token")
+            },
+            httpTransport = transport
+        )
+
+        val outcome = client.translate(
+            text = "Good morning",
+            direction = LanguageDirection.EN_TO_TL,
+            register = TranslationRegister.AUTO,
+            providerSelection = AiProviderSelection.GROQ
+        )
+        assertTrue(outcome is GatewayTranslationOutcome.Success)
+        assertEquals("Bearer fresh-id-token", transport.lastHeaders["Authorization"])
+
+        val acRetryClient = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("fresh-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success(if (forceRefresh) "fresh-ac-token" else "stale-ac-token")
+            },
+            httpTransport = transport
+        )
+        val acOutcome = acRetryClient.translate(
+            text = "Good morning",
+            direction = LanguageDirection.EN_TO_TL,
+            register = TranslationRegister.AUTO,
+            providerSelection = AiProviderSelection.GROQ
+        )
+        assertTrue(acOutcome is GatewayTranslationOutcome.Success)
+        assertEquals("fresh-ac-token", transport.lastHeaders["X-Firebase-AppCheck"])
+    }
+
+    @Test
+    fun `Automatic mode fallback surfaces combined Gemini and Worker failure context cleanly`() = runBlocking {
+        val transport = RecordingTransport { _, _, _ ->
+            GatewayHttpResponse(
+                statusCode = 502,
+                body = """{"error":"ALL_PROVIDERS_FAILED","provider":"openrouter"}"""
+            )
+        }
+        val client = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("firebase-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success("appcheck-token")
+            },
+            httpTransport = transport
+        )
+        val service = LinguaAiService(
+            context = context,
+            gatewayClient = client,
+            geminiTranslationRunner = {
+                throw IllegalStateException("HTTP 429 RESOURCE_EXHAUSTED")
+            }
+        )
+
+        val result = service.translateContextual(
+            text = "Good morning",
+            direction = LanguageDirection.EN_TO_TL,
+            register = TranslationRegister.AUTO,
+            providerSelection = AiProviderSelection.AUTOMATIC
+        )
+        assertTrue(result is AiServiceResult.Error)
+        val errMsg = (result as AiServiceResult.Error).message
+        assertTrue(errMsg.contains("Gemini", ignoreCase = true))
+        assertTrue(errMsg.contains("502"))
+        assertTrue(errMsg.contains("ALL_PROVIDERS_FAILED"))
     }
 }

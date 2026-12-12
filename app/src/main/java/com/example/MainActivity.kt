@@ -56,6 +56,8 @@ import com.example.data.preferences.SettingsRepository
 import com.example.data.repository.CloudSyncRepository
 import com.example.data.repository.DictionaryRepository
 import com.example.domain.ai.AppCheckDebugTokenManager
+import com.example.domain.ai.CloudflareGatewayUrlValidator
+import com.example.domain.ai.GatewayUrlValidationResult
 import com.example.domain.ai.LinguaAiService
 import com.example.domain.ai.configureAppCheck
 import com.example.domain.pronunciation.PronunciationManager
@@ -159,6 +161,12 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
     val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
     val signInInProgress by viewModel.signInInProgress.collectAsStateWithLifecycle()
     val signInError by viewModel.signInError.collectAsStateWithLifecycle()
+
+    val gatewayValidation = remember(userSettings.cloudflareGatewayBaseUrl) {
+        CloudflareGatewayUrlValidator.validate(userSettings.cloudflareGatewayBaseUrl)
+    }
+    val isGatewayConfigured = gatewayValidation is GatewayUrlValidationResult.Valid
+    val gatewayValidationError = (gatewayValidation as? GatewayUrlValidationResult.Invalid)?.reason
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -409,7 +417,8 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                                 navController.navigateToDestination(LinguaDestination.DICTIONARY)
                             },
                             aiProvider = userSettings.aiProvider,
-                            isGatewayConfigured = viewModel.isCloudflareGatewayConfigured,
+                            isGatewayConfigured = isGatewayConfigured,
+                            gatewayValidationError = gatewayValidationError,
                             onAiProviderChange = viewModel::setAiProviderSelection
                         )
                     }
@@ -517,7 +526,8 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                                     launchSingleTop = true
                                 }
                             },
-                            isGatewayConfigured = viewModel.isCloudflareGatewayConfigured,
+                            isGatewayConfigured = isGatewayConfigured,
+                            gatewayValidationError = gatewayValidationError,
                             onAiProviderChange = viewModel::setAiProviderSelection,
                             signInInProgress = signInInProgress,
                             signInError = signInError,

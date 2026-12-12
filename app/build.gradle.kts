@@ -39,7 +39,7 @@ android {
     val cloudflareGatewayBaseUrl = (
       System.getenv("CLOUDFLARE_AI_GATEWAY_BASE_URL")?.takeIf { it.isNotBlank() }
         ?: gatewayEnvProps["CLOUDFLARE_AI_GATEWAY_BASE_URL"]?.takeIf { it.isNotBlank() }
-        ?: ""
+        ?: "https://linguamaster-ai-gateway.jenerebvelasco2019.workers.dev"
       ).trim().trimEnd('/').replace("\\", "\\\\").replace("\"", "\\\"")
     buildConfigField("String", "CLOUDFLARE_AI_GATEWAY_BASE_URL", "\"$cloudflareGatewayBaseUrl\"")
   }

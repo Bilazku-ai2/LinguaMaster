@@ -65,6 +65,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.data.preferences.LanguageDirection
 import com.example.domain.ai.AiProviderSelection
+import com.example.domain.ai.CloudflareGatewayConfig
 import com.example.domain.search.DictionaryWordComparison
 import com.example.domain.translation.StructuredTranslationResult
 import com.example.domain.translation.TranslationRegister
@@ -96,7 +97,8 @@ fun TranslatorScreen(
     onToggleSaved: (Long, Boolean) -> Unit = { _, _ -> },
     onOpenDictionaryEntry: (String) -> Unit = {},
     aiProvider: AiProviderSelection = AiProviderSelection.AUTOMATIC,
-    isGatewayConfigured: Boolean = false,
+    isGatewayConfigured: Boolean = CloudflareGatewayConfig().isGatewayEnabled,
+    gatewayValidationError: String? = null,
     onAiProviderChange: (AiProviderSelection) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -315,11 +317,17 @@ fun TranslatorScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        if (aiProvider.requiresCloudflareGateway && !isGatewayConfigured) {
+                        val effectiveGatewayError = gatewayValidationError ?: if (!isGatewayConfigured) {
+                            "Cloudflare AI Gateway URL is missing or invalid."
+                        } else {
+                            null
+                        }
+                        if (aiProvider.requiresCloudflareGateway && effectiveGatewayError != null) {
                             Text(
-                                text = "Cloudflare Worker URL is not configured yet (CLOUDFLARE_AI_GATEWAY_BASE_URL is blank). Requests will wait until the Worker is deployed.",
+                                text = effectiveGatewayError,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.error
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.testTag("translator_gateway_error")
                             )
                         }
                     }
