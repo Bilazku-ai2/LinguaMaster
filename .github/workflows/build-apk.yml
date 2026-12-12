@@ -84,36 +84,52 @@ jobs:
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Verify APK signing SHA-1 matches google-services.json
+        shell: bash
         run: |
+          set -euo pipefail
           SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          APKSIGNER="$(find "$SDK_DIR/build-tools" -name apksigner | sort -V | tail -n 1)"
+          APKSIGNER="$(find "$SDK_DIR/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           if [ -z "$APKSIGNER" ] || [ ! -x "$APKSIGNER" ]; then
             echo "::error::apksigner binary not found under $SDK_DIR/build-tools"
             exit 1
           fi
 
-          # apksigner may emit certificate details on stderr on some SDK versions.
-          # Capture both streams so the SHA-1 parser works consistently.
-          APK_CERT_OUTPUT="$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk 2>&1)" || {
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "::error::Debug APK not found: $APK_PATH"
+            exit 1
+          fi
+
+          APK_CERT_OUTPUT="$("$APKSIGNER" verify --print-certs "$APK_PATH" 2>&1)" || {
             echo "::error::apksigner could not verify the generated debug APK."
-            printf '%s\\n' "$APK_CERT_OUTPUT"
+            printf '%s\n' "$APK_CERT_OUTPUT"
             exit 1
           }
-          APK_SHA1="$(printf '%s\\n' "$APK_CERT_OUTPUT" | sed -E 's/\\x1B\\[[0-9;]*[[:alpha:]]//g' | sed -nE 's/.*certificate SHA-1 digest:[[:space:]]*([0-9A-Fa-f:]+).*/\\1/ip' | tr -d ':' | tr '[:upper:]' '[:lower:]' | head -n 1)"
+
+          # Extract the SHA-1 line without sed back-reference escaping.
+          APK_SHA1="$(printf '%s\n' "$APK_CERT_OUTPUT" | awk '/Signer #1 certificate SHA-1 digest:/ {
+            sub(/^.*Signer #1 certificate SHA-1 digest:[[:space:]]*/, "")
+            gsub(/:/, "")
+            print tolower($0)
+            exit
+          }')"
+
           EXPECTED_HASHES="$(python3 -c "import json; d=json.load(open('app/google-services.json')); print(' '.join(c['android_info']['certificate_hash'].strip().replace(':','').lower() for cli in d.get('client', []) for c in cli.get('oauth_client', []) if 'android_info' in c and 'certificate_hash' in c['android_info']))")"
 
           echo "Built APK signing SHA-1: ${APK_SHA1:-NOT_FOUND}"
           echo "Firebase google-services.json certificate_hash(es): $EXPECTED_HASHES"
+
           if [ -z "$APK_SHA1" ]; then
             echo "::error::Could not extract the APK signing SHA-1. apksigner output follows:"
-            printf '%s\\n' "$APK_CERT_OUTPUT"
-            exit 1
-          fi
-          if ! echo " $EXPECTED_HASHES " | grep -qi " $APK_SHA1 "; then
-            echo "::error::Built APK SHA-1 ($APK_SHA1) does not match app/google-services.json ($EXPECTED_HASHES). Google Sign-In will fail with GetCredentialCancellationException."
+            printf '%s\n' "$APK_CERT_OUTPUT"
             exit 1
           fi
 
+          if ! grep -qiE "(^|[[:space:]])$APK_SHA1([[:space:]]|$)" <<< "$EXPECTED_HASHES"; then
+            echo "::error::Built APK SHA-1 ($APK_SHA1) does not match app/google-services.json ($EXPECTED_HASHES)."
+            exit 1
+          fi
+          echo "APK signing SHA-1 matches Firebase configuration."
       - name: Upload debug APK
         if: success()
         uses: actions/upload-artifact@v4
