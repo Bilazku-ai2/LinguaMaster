@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.preferences.LanguageDirection
+import com.example.domain.ai.AiProviderSelection
 import com.example.domain.pronunciation.PronunciationState
 import com.example.ui.theme.LocalLinguaSemanticColors
 
@@ -351,5 +352,65 @@ fun EditorialEmptyState(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AiProviderModeCard(
+    aiProvider: AiProviderSelection,
+    isGatewayConfigured: Boolean,
+    gatewayValidationError: String?,
+    onAiProviderChange: (AiProviderSelection) -> Unit,
+    modifier: Modifier = Modifier,
+    cardTestTag: String = "ai_provider_mode_card",
+    gatewayErrorTestTag: String = "gateway_validation_error"
+) {
+    val semantic = LocalLinguaSemanticColors.current
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag(cardTestTag),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, semantic.divider)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = "AI Provider Mode",
+                style = MaterialTheme.typography.titleSmall
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AiProviderSelection.entries.forEach { option ->
+                    FilterChip(
+                        selected = aiProvider == option,
+                        onClick = { onAiProviderChange(option) },
+                        label = { Text(option.label) },
+                        modifier = Modifier.testTag("ai_provider_chip_${option.id}")
+                    )
+                }
+            }
+            Text(
+                text = aiProvider.shortDescription,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            val effectiveGatewayError = gatewayValidationError ?: if (!isGatewayConfigured) {
+                "Cloudflare AI Gateway URL is missing or invalid."
+            } else {
+                null
+            }
+            if (aiProvider.requiresCloudflareGateway && effectiveGatewayError != null) {
+                Text(
+                    text = effectiveGatewayError,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.testTag(gatewayErrorTestTag)
+                )
+            }
+        }
     }
 }

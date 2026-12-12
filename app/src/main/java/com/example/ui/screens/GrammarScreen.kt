@@ -18,13 +18,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.OfflineBolt
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -41,19 +41,22 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.domain.ai.AiProviderSelection
+import com.example.domain.ai.CloudflareGatewayConfig
 import com.example.domain.grammar.GrammarCheckResult
 import com.example.domain.grammar.GrammarLanguage
 import com.example.domain.grammar.IssueSeverity
 import com.example.ui.AsyncUiState
 import com.example.ui.components.AccuracyDisclaimerBanner
+import com.example.ui.components.AiProviderModeCard
 import com.example.ui.components.OnlineStatusBadge
 import com.example.ui.components.SourceProvenanceBadge
 import com.example.ui.theme.LocalLinguaSemanticColors
@@ -70,35 +73,25 @@ fun GrammarScreen(
     onInspectWithAi: () -> Unit,
     onRunOfflineCheck: () -> Unit,
     onSpeak: (String, String) -> Unit,
+    aiProvider: AiProviderSelection = AiProviderSelection.AUTOMATIC,
+    isGatewayConfigured: Boolean = CloudflareGatewayConfig().isGatewayEnabled,
+    gatewayValidationError: String? = null,
+    onAiProviderChange: (AiProviderSelection) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val semantic = LocalLinguaSemanticColors.current
-
-    val sampleSentences = remember(language) {
-        if (language == GrammarLanguage.ENGLISH) {
-            listOf(
-                "She go to the library every morning to study.",
-                "He bought a umbrella before the heavy rain started.",
-                "The committee has submitted its final report."
-            )
-        } else {
-            listOf(
-                "Tumakbo siya ng mabilis papunta sa paaralan.",
-                "Kamusta ka na, tara kain tayo sa bahay!",
-                "Nag-aaral nang mabuti ang mga mag-aaral para sa pagsusulit."
-            )
-        }
-    }
+    val listState = rememberLazyListState()
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 760.dp),
+                .widthIn(max = 760.dp)
+                .testTag("grammar_lazy_column"),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item {
+            item(key = "grammar_header") {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -120,7 +113,7 @@ fun GrammarScreen(
                 }
             }
 
-            item {
+            item(key = "grammar_language") {
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     GrammarLanguage.entries.forEachIndexed { idx, lang ->
                         SegmentedButton(
@@ -138,7 +131,7 @@ fun GrammarScreen(
                 }
             }
 
-            item {
+            item(key = "grammar_rules_info") {
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     shape = MaterialTheme.shapes.small
@@ -156,7 +149,7 @@ fun GrammarScreen(
                 }
             }
 
-            item {
+            item(key = "grammar_input") {
                 OutlinedTextField(
                     value = inputSentence,
                     onValueChange = onInputChange,
@@ -184,23 +177,18 @@ fun GrammarScreen(
                 )
             }
 
-            item {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    sampleSentences.forEach { sample ->
-                        AssistChip(
-                            onClick = { onInputChange(sample) },
-                            label = {
-                                Text(
-                                    sample.take(38) + if (sample.length > 38) "…" else "",
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            }
-                        )
-                    }
-                }
+            item(key = "grammar_ai_provider") {
+                AiProviderModeCard(
+                    aiProvider = aiProvider,
+                    isGatewayConfigured = isGatewayConfigured,
+                    gatewayValidationError = gatewayValidationError,
+                    onAiProviderChange = onAiProviderChange,
+                    cardTestTag = "grammar_ai_provider_card",
+                    gatewayErrorTestTag = "grammar_gateway_error"
+                )
             }
 
-            item {
+            item(key = "grammar_actions") {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -221,11 +209,20 @@ fun GrammarScreen(
                                 strokeWidth = 2.dp
                             )
                             Spacer(Modifier.width(8.dp))
-                            Text("Analyzing...")
+                            Text(
+                                text = "Analyzing...",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         } else {
                             Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("AI Grammar Check", textAlign = TextAlign.Center)
+                            Text(
+                                text = "AI Grammar Check",
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
 
@@ -239,14 +236,19 @@ fun GrammarScreen(
                     ) {
                         Icon(Icons.Filled.OfflineBolt, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Offline Rules", textAlign = TextAlign.Center)
+                        Text(
+                            text = "Offline Rules",
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
 
             when (grammarState) {
                 is AsyncUiState.Error -> {
-                    item {
+                    item(key = "grammar_error") {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                             shape = MaterialTheme.shapes.medium
@@ -262,7 +264,7 @@ fun GrammarScreen(
                 }
 
                 is AsyncUiState.Success -> {
-                    item {
+                    item(key = "grammar_success") {
                         GrammarResultCard(
                             result = grammarState.data,
                             note = grammarState.note,
@@ -274,10 +276,10 @@ fun GrammarScreen(
                 else -> Unit
             }
 
-            item {
+            item(key = "grammar_disclaimer") {
                 AccuracyDisclaimerBanner()
             }
-            item { Spacer(Modifier.height(12.dp)) }
+            item(key = "grammar_bottom_spacer") { Spacer(Modifier.height(12.dp)) }
         }
     }
 }

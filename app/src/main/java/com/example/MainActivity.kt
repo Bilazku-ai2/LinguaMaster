@@ -433,7 +433,11 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                             onInputChange = viewModel::updateGrammarInput,
                             onInspectWithAi = viewModel::inspectGrammarWithAi,
                             onRunOfflineCheck = viewModel::runOfflineGrammarCheck,
-                            onSpeak = viewModel::speak
+                            onSpeak = viewModel::speak,
+                            aiProvider = userSettings.aiProvider,
+                            isGatewayConfigured = isGatewayConfigured,
+                            gatewayValidationError = gatewayValidationError,
+                            onAiProviderChange = viewModel::setAiProviderSelection
                         )
                     }
 

@@ -40,10 +40,10 @@ jobs:
 
           KEYTOOL_OUT="$(keytool -J-Duser.language=en -list -v -keystore debug.keystore -storepass android -alias androiddebugkey)"
           KEYSTORE_SHA1="$(printf '%s\n' "$KEYTOOL_OUT" | sed -n 's/^[[:space:]]*SHA1:[[:space:]]*//p' | tr -d ':' | tr '[:upper:]' '[:lower:]' | head -n 1)"
-          EXPECTED_HASHES="$(python3 -c "import json; d=json.load(open('app/google-services.json')); print(' '.join(c['android_info']['certificate_hash'].strip().replace(':','').lower() for cli in d.get('client', []) for c in cli.get('oauth_client', []) if 'android_info' in c and 'certificate_hash' in c['android_info']))")"
-          echo "Validated keystore SHA-1: ${KEYSTORE_SHA1:-NOT_FOUND}"
-          if [ -z "$KEYSTORE_SHA1" ] || ! echo " $EXPECTED_HASHES " | grep -qi " $KEYSTORE_SHA1 "; then
-            echo "::error::Prepared debug.keystore SHA-1 does not match app/google-services.json."
+          EXPECTED_HASHES="$(python3 -c "import json; d=json.load(open('app/google-services.json')); print(' '.join(c['android_info']['certificate_hash'].strip().lower() for cli in d.get('client', []) for c in cli.get('oauth_client', []) if 'android_info' in c and 'certificate_hash' in c['android_info']))")"
+          echo "Validated keystore SHA-1: $KEYSTORE_SHA1"
+          if [ -z "$KEYSTORE_SHA1" ] || ! echo " $EXPECTED_HASHES " | grep -q " $KEYSTORE_SHA1 "; then
+            echo "::error::Prepared debug.keystore SHA-1 ($KEYSTORE_SHA1) does not match app/google-services.json ($EXPECTED_HASHES)."
             exit 1
           fi
 
@@ -64,29 +64,20 @@ jobs:
 
       - name: Verify APK signing SHA-1 matches google-services.json
         run: |
-          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
-          if [ ! -s "$APK_PATH" ]; then
-            echo "::error::Debug APK was not created."
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          APKSIGNER="$(find "$SDK_DIR/build-tools" -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ] || [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner binary not found under $SDK_DIR/build-tools"
             exit 1
           fi
-          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          if [ -z "$APKSIGNER" ]; then
-            echo "::error::Android SDK apksigner was not found."
+          APK_SHA1="$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | sed -n 's/.*Signer #1 certificate SHA-1 digest: //p' | tr -d ':' | tr '[:upper:]' '[:lower:]' | head -n 1)"
+          EXPECTED_HASHES="$(python3 -c "import json; d=json.load(open('app/google-services.json')); print(' '.join(c['android_info']['certificate_hash'].strip().lower() for cli in d.get('client', []) for c in cli.get('oauth_client', []) if 'android_info' in c and 'certificate_hash' in c['android_info']))")"
+          echo "Built APK signing SHA-1: $APK_SHA1"
+          echo "Firebase google-services.json certificate_hash(es): $EXPECTED_HASHES"
+          if [ -z "$APK_SHA1" ] || ! echo " $EXPECTED_HASHES " | grep -q " $APK_SHA1 "; then
+            echo "::error::Built APK SHA-1 ($APK_SHA1) does not match app/google-services.json ($EXPECTED_HASHES). Google Sign-In will fail with GetCredentialCancellationException. Update or remove the DEBUG_KEYSTORE_BASE64 GitHub secret so the registered debug.keystore.base64 is used."
             exit 1
           fi
-          APK_CERT="$("$APKSIGNER" verify --print-certs "$APK_PATH")"
-          APK_SHA1="$(printf '%s\n' "$APK_CERT" | awk -F': ' '/certificate SHA-1 digest:/ {print tolower($NF); exit}' | tr -d ':[:space:]')"
-          EXPECTED_HASHES="$(python3 -c "import json; d=json.load(open('app/google-services.json')); print(' '.join(c['android_info']['certificate_hash'].strip().replace(':','').lower() for cli in d.get('client', []) for c in cli.get('oauth_client', []) if 'android_info' in c and 'certificate_hash' in c['android_info']))")"
-          echo "Built APK signing SHA-1: ${APK_SHA1:-NOT_FOUND}"
-          if [ -z "$APK_SHA1" ] || ! echo " $EXPECTED_HASHES " | grep -qi " $APK_SHA1 "; then
-            echo "::error::Built APK signing certificate does not match any Android certificate registered in app/google-services.json."
-            echo "apksigner output (certificate fingerprints only):"
-            printf '%s\n' "$APK_CERT"
-            echo "Registered Android certificate SHA-1 values:"
-            printf '%s\n' "$EXPECTED_HASHES"
-            exit 1
-          fi
-          echo "APK signing certificate matches Firebase registration."
 
       - name: Upload Personal Debug APK Artifact
         if: success()

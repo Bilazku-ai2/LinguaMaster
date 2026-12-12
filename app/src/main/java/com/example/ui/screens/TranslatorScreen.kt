@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -33,7 +34,6 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -62,6 +62,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.preferences.LanguageDirection
 import com.example.domain.ai.AiProviderSelection
@@ -71,6 +72,7 @@ import com.example.domain.translation.StructuredTranslationResult
 import com.example.domain.translation.TranslationRegister
 import com.example.ui.AsyncUiState
 import com.example.ui.components.AccuracyDisclaimerBanner
+import com.example.ui.components.AiProviderModeCard
 import com.example.ui.components.DirectionSwitchBar
 import com.example.ui.components.OnlineStatusBadge
 import com.example.ui.components.SourceProvenanceBadge
@@ -102,26 +104,11 @@ fun TranslatorScreen(
     onAiProviderChange: (AiProviderSelection) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val semantic = LocalLinguaSemanticColors.current
-
-    val samplePrompts = remember(direction) {
-        if (direction == LanguageDirection.EN_TO_TL) {
-            listOf(
-                "Could you please explain this calmly so everyone understands?",
-                "Break a leg on your presentation tomorrow!",
-                "I will visit my grandmother in the province next week."
-            )
-        } else {
-            listOf(
-                "Kumakain na po ba kayo ng hapunan kasama ng pamilya?",
-                "Bayanihan ang nagpapatibay sa aming komunidad.",
-                "Ingat ka sa biyahe at mag-text ka pagdating mo."
-            )
-        }
-    }
+    val listState = rememberLazyListState()
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .widthIn(max = 760.dp)
@@ -129,7 +116,7 @@ fun TranslatorScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item {
+            item(key = "translator_header") {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -151,7 +138,7 @@ fun TranslatorScreen(
                 }
             }
 
-            item {
+            item(key = "translator_direction") {
                 DirectionSwitchBar(
                     direction = direction,
                     onFlip = onFlipDirection,
@@ -159,7 +146,7 @@ fun TranslatorScreen(
                 )
             }
 
-            item {
+            item(key = "translator_register") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TranslationRegister.entries.forEach { option ->
                         FilterChip(
@@ -171,7 +158,7 @@ fun TranslatorScreen(
                 }
             }
 
-            item {
+            item(key = "translator_input") {
                 OutlinedTextField(
                     value = inputText,
                     onValueChange = onInputChange,
@@ -199,34 +186,31 @@ fun TranslatorScreen(
                 )
             }
 
-            item {
+            item(key = "translator_context") {
                 OutlinedTextField(
                     value = contextHint,
                     onValueChange = onContextHintChange,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("translator_context_input"),
                     label = { Text("Optional context (e.g., speaking to an elder, business email)") },
                     singleLine = true,
                     shape = MaterialTheme.shapes.small
                 )
             }
 
-            item {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    samplePrompts.forEach { sample ->
-                        AssistChip(
-                            onClick = { onInputChange(sample) },
-                            label = {
-                                Text(
-                                    sample.take(36) + if (sample.length > 36) "…" else "",
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            }
-                        )
-                    }
-                }
+            item(key = "translator_ai_provider") {
+                AiProviderModeCard(
+                    aiProvider = aiProvider,
+                    isGatewayConfigured = isGatewayConfigured,
+                    gatewayValidationError = gatewayValidationError,
+                    onAiProviderChange = onAiProviderChange,
+                    cardTestTag = "translator_ai_provider_card",
+                    gatewayErrorTestTag = "translator_gateway_error"
+                )
             }
 
-            item {
+            item(key = "translator_submit") {
                 Button(
                     onClick = onTranslate,
                     enabled = translationState !is AsyncUiState.Loading,
@@ -242,18 +226,26 @@ fun TranslatorScreen(
                             strokeWidth = 2.dp
                         )
                         Spacer(Modifier.width(10.dp))
-                        Text("Running 6-Stage Verification...")
+                        Text(
+                            text = "Running 6-Stage Verification...",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     } else {
                         Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Translate with Context Analysis")
+                        Text(
+                            text = "Translate with Context Analysis",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
             }
 
             when (translationState) {
                 is AsyncUiState.Error -> {
-                    item {
+                    item(key = "translator_error") {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                             shape = MaterialTheme.shapes.medium
@@ -269,7 +261,7 @@ fun TranslatorScreen(
                 }
 
                 is AsyncUiState.Success -> {
-                    item {
+                    item(key = "translator_success") {
                         TranslationResultCard(
                             result = translationState.data,
                             modelNote = translationState.note,
@@ -288,56 +280,10 @@ fun TranslatorScreen(
                 else -> Unit
             }
 
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    shape = MaterialTheme.shapes.medium,
-                    border = BorderStroke(1.dp, semantic.divider)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = "AI Provider Mode",
-                            style = MaterialTheme.typography.titleSmall
-                        )
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            AiProviderSelection.entries.forEach { option ->
-                                FilterChip(
-                                    selected = aiProvider == option,
-                                    onClick = { onAiProviderChange(option) },
-                                    label = { Text(option.label) },
-                                    modifier = Modifier.testTag("ai_provider_chip_${option.id}")
-                                )
-                            }
-                        }
-                        Text(
-                            text = aiProvider.shortDescription,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        val effectiveGatewayError = gatewayValidationError ?: if (!isGatewayConfigured) {
-                            "Cloudflare AI Gateway URL is missing or invalid."
-                        } else {
-                            null
-                        }
-                        if (aiProvider.requiresCloudflareGateway && effectiveGatewayError != null) {
-                            Text(
-                                text = effectiveGatewayError,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.testTag("translator_gateway_error")
-                            )
-                        }
-                    }
-                }
-            }
-
-            item {
+            item(key = "translator_disclaimer") {
                 AccuracyDisclaimerBanner()
             }
-            item { Spacer(Modifier.height(12.dp)) }
+            item(key = "translator_bottom_spacer") { Spacer(Modifier.height(12.dp)) }
         }
     }
 }

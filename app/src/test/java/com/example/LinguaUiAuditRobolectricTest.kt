@@ -5,12 +5,17 @@ import android.content.Context
 import android.content.pm.PackageManager
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.ViewModel
@@ -177,6 +182,15 @@ class LinguaUiAuditRobolectricTest {
 
         // Toggle favorite
         composeRule.onNodeWithTag("entry_favorite_toggle").performClick()
+        composeRule.waitUntil(timeoutMillis = 3000L) {
+            runCatching {
+                composeRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss)).assertExists()
+                true
+            }.getOrDefault(false)
+        }
+        composeRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss))
+            .performSemanticsAction(SemanticsActions.Dismiss)
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("entry_detail_back").performClick()
 
         // Switch direction to TL -> EN and search "malasakit"
@@ -214,18 +228,32 @@ class LinguaUiAuditRobolectricTest {
         // 3. Translator screen
         composeRule.onNodeWithTag("nav_tab_translator").performClick()
         composeRule.onNodeWithTag("translator_input").assertIsDisplayed()
-        composeRule.onNodeWithTag("translate_submit_button").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("translator_lazy_column")
+            .performScrollToNode(hasTestTag("translate_submit_button"))
+        composeRule.onNodeWithTag("translate_submit_button").assertIsDisplayed()
 
         // 4. Grammar screen (EN & FIL offline check)
         composeRule.onNodeWithTag("nav_tab_grammar").performClick()
         composeRule.onNodeWithTag("grammar_input").performTextInput("She go to market")
-        composeRule.onNodeWithTag("grammar_offline_check_btn").performScrollTo().performClick()
-        composeRule.onNodeWithTag("grammar_corrected_sentence").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("grammar_lazy_column")
+            .performScrollToNode(hasTestTag("grammar_offline_check_btn"))
+        composeRule.onNodeWithTag("grammar_offline_check_btn").performClick()
+        composeRule.onNodeWithTag("grammar_lazy_column")
+            .performScrollToNode(hasTestTag("grammar_corrected_sentence"))
+        composeRule.onNodeWithTag("grammar_corrected_sentence").assertIsDisplayed()
 
+        composeRule.onNodeWithTag("grammar_lazy_column")
+            .performScrollToNode(hasTestTag("grammar_lang_tl"))
         composeRule.onNodeWithTag("grammar_lang_tl").performClick()
+        composeRule.onNodeWithTag("grammar_lazy_column")
+            .performScrollToNode(hasTestTag("grammar_input"))
         composeRule.onNodeWithTag("grammar_input").performTextReplacement("Tumakbo siya ng mabilis")
-        composeRule.onNodeWithTag("grammar_offline_check_btn").performScrollTo().performClick()
-        composeRule.onNodeWithTag("grammar_corrected_sentence").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("grammar_lazy_column")
+            .performScrollToNode(hasTestTag("grammar_offline_check_btn"))
+        composeRule.onNodeWithTag("grammar_offline_check_btn").performClick()
+        composeRule.onNodeWithTag("grammar_lazy_column")
+            .performScrollToNode(hasTestTag("grammar_corrected_sentence"))
+        composeRule.onNodeWithTag("grammar_corrected_sentence").assertIsDisplayed()
 
         // 5. Vocabulary screen tabs
         composeRule.onNodeWithTag("nav_tab_vocabulary").performClick()
