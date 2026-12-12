@@ -107,8 +107,8 @@ jobs:
           }
 
           # Extract the SHA-1 line without sed back-reference escaping.
-          APK_SHA1="$(printf '%s\n' "$APK_CERT_OUTPUT" | awk '/Signer #1 certificate SHA-1 digest:/ {
-            sub(/^.*Signer #1 certificate SHA-1 digest:[[:space:]]*/, "")
+          APK_SHA1="$(printf '%s\n' "$APK_CERT_OUTPUT" | awk '/certificate SHA-1 digest:/ {
+            sub(/^.*certificate SHA-1 digest:[[:space:]]*/, "")
             gsub(/:/, "")
             print tolower($0)
             exit
