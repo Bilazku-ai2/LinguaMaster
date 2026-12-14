@@ -503,40 +503,47 @@ class CloudflareAiGatewayClient(
             val elapsed = (System.currentTimeMillis() - startedAt).coerceAtLeast(0L)
             if (response.statusCode !in 200..299) {
                 val failure = handleHttpResponse(response, sentence, providerSelection.preferredWorkerProvider, elapsed)
-                return when (failure) {
+                when (failure) {
                     is GatewayTranslationOutcome.Failure -> GatewayGrammarOutcome.Failure(
                         kind = failure.kind, userMessage = failure.userMessage, isOffline = failure.isOffline,
                         httpStatus = failure.httpStatus, errorCategory = failure.errorCategory,
                         safeErrorCode = failure.safeErrorCode, providerName = failure.providerName
                     )
                     is GatewayTranslationOutcome.Success -> GatewayGrammarOutcome.Failure(
-                        GatewayFailureKind.CLIENT_ERROR, "Unexpected translation response for grammar request.",
+                        GatewayFailureKind.CLIENT_ERROR, "Unexpected response for grammar request.",
                         httpStatus = response.statusCode, errorCategory = "UNEXPECTED_RESPONSE"
                     )
                 }
-            }
-            val root = runCatching { JSONObject(response.body) }.getOrNull()
-                ?: return GatewayGrammarOutcome.Failure(
-                    GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned invalid JSON.",
-                    httpStatus = response.statusCode, errorCategory = "INVALID_JSON"
-                )
-            val data = root.optJSONObject("data") ?: root.optJSONObject("result")
-                ?: return GatewayGrammarOutcome.Failure(
-                    GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned an incomplete response.",
-                    httpStatus = response.statusCode, errorCategory = "MISSING_DATA"
-                )
-            val model = listOf(root.optString("model_used", ""), root.optString("provider", ""))
-                .firstOrNull { it.isNotBlank() } ?: DEFAULT_MODEL_LABEL
-            GrammarRuleEngine.parseAiGrammarJson(data.toString(), language, sentence.trim()).fold(
-                onSuccess = { GatewayGrammarOutcome.Success(it, model) },
-                onFailure = {
-                    logWarn("stage=grammar_response_parse status=failed category=SCHEMA_VALIDATION_FAILED exception=${it.javaClass.simpleName}")
+            } else {
+                val root = runCatching { JSONObject(response.body) }.getOrNull()
+                if (root == null) {
                     GatewayGrammarOutcome.Failure(
-                        GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned an incomplete grammar response.",
-                        httpStatus = response.statusCode, errorCategory = "SCHEMA_VALIDATION_FAILED"
+                        GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned invalid JSON.",
+                        httpStatus = response.statusCode, errorCategory = "INVALID_JSON"
                     )
+                } else {
+                    val data = root.optJSONObject("data") ?: root.optJSONObject("result")
+                    if (data == null) {
+                        GatewayGrammarOutcome.Failure(
+                            GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned an incomplete response.",
+                            httpStatus = response.statusCode, errorCategory = "MISSING_DATA"
+                        )
+                    } else {
+                        val model = listOf(root.optString("model_used", ""), root.optString("provider", ""))
+                            .firstOrNull { it.isNotBlank() } ?: DEFAULT_MODEL_LABEL
+                        GrammarRuleEngine.parseAiGrammarJson(data.toString(), language, sentence.trim()).fold(
+                            onSuccess = { GatewayGrammarOutcome.Success(it, model) },
+                            onFailure = {
+                                logWarn("stage=grammar_response_parse status=failed category=SCHEMA_VALIDATION_FAILED exception=${it.javaClass.simpleName}")
+                                GatewayGrammarOutcome.Failure(
+                                    GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned an incomplete grammar response.",
+                                    httpStatus = response.statusCode, errorCategory = "SCHEMA_VALIDATION_FAILED"
+                                )
+                            }
+                        )
+                    }
                 }
-            )
+            }
         } catch (e: TimeoutCancellationException) {
             GatewayGrammarOutcome.Failure(GatewayFailureKind.TRANSIENT_FAILURE, "Grammar gateway timed out. Please try again.", errorCategory = "CLIENT_TIMEOUT")
         } catch (e: CancellationException) {
