@@ -33,6 +33,8 @@ import com.example.domain.ai.GatewayHttpTransport
 import com.example.domain.ai.GatewayTranslationOutcome
 import com.example.domain.ai.GatewayUrlValidationResult
 import com.example.domain.ai.LinguaAiService
+import com.example.domain.grammar.GrammarLanguage
+import com.example.domain.ai.GatewayGrammarOutcome
 import com.example.domain.translation.TranslationRegister
 import com.example.ui.AsyncUiState
 import com.example.ui.screens.TranslatorScreen
@@ -929,4 +931,132 @@ class CloudflareAiGatewayTest {
         assertTrue(errMsg.contains("502"))
         assertTrue(errMsg.contains("ALL_PROVIDERS_FAILED"))
     }
+
+    private val validGrammarGatewayBody = """
+        {
+          "model_used": "groq:free-model",
+          "provider": "groq",
+          "data": {
+            "original_sentence": "She go to school.",
+            "corrected_sentence": "She goes to school.",
+            "is_grammatically_correct": false,
+            "register_label": "Standard",
+            "findings": [{
+              "category": "Subject-verb agreement",
+              "severity": "grammar_error",
+              "problematic_segment": "She go",
+              "explanation": "A third-person singular subject requires goes.",
+              "suggestion": "She goes"
+            }],
+            "suggested_improvement": "She goes to school.",
+            "other_language_translation": "Pumapasok siya sa paaralan.",
+            "reference_sources": ["Standard English grammar"]
+          }
+        }
+    """.trimIndent()
+
+    private fun grammarGatewayClient(transport: RecordingTransport): CloudflareAiGatewayClient =
+        CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("firebase-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success("appcheck-token")
+            },
+            httpTransport = transport
+        )
+
+    @Test
+    fun `Grammar Checker manual Groq and OpenRouter use grammar Worker route and never invoke Gemini`() = runBlocking {
+        listOf(AiProviderSelection.GROQ, AiProviderSelection.OPENROUTER).forEach { selection ->
+            var geminiCalls = 0
+            val transport = RecordingTransport { _, _, body ->
+                val request = JSONObject(body)
+                val expectedProvider = if (selection == AiProviderSelection.GROQ) "groq" else "openrouter"
+                assertEquals("manual", request.getString("routing_mode"))
+                assertEquals(expectedProvider, request.getString("preferred_provider"))
+                assertEquals(expectedProvider, request.getJSONArray("provider_chain").getString(0))
+                assertEquals(1, request.getJSONArray("provider_chain").length())
+                assertTrue(request.getBoolean("free_models_only"))
+                GatewayHttpResponse(statusCode = 200, body = validGrammarGatewayBody.replace("\"groq:free-model\"", "\"$expectedProvider:free-model\"").replace("\"groq\"", "\"$expectedProvider\""))
+            }
+            val service = LinguaAiService(
+                context = context,
+                gatewayClient = grammarGatewayClient(transport),
+                geminiGrammarRunner = { _ ->
+                    geminiCalls++
+                    error("Gemini must not run for manual Worker provider selection.")
+                }
+            )
+            val result = service.checkGrammar(
+                sentence = "She go to school.",
+                language = GrammarLanguage.ENGLISH,
+                providerSelection = selection
+            )
+            assertTrue("Expected successful grammar result for $selection, got $result", result is AiServiceResult.Success)
+            assertEquals(0, geminiCalls)
+            assertEquals("$validWorkerBaseUrl/v1/grammar", transport.lastUrl)
+            assertEquals(1, transport.callCount)
+        }
+    }
+
+    @Test
+    fun `Grammar Checker Automatic falls back to Worker after eligible Gemini quota failure`() = runBlocking {
+        val transport = RecordingTransport { _, _, body ->
+            val request = JSONObject(body)
+            assertEquals("automatic", request.getString("routing_mode"))
+            assertEquals("auto", request.getString("preferred_provider"))
+            assertEquals("groq", request.getJSONArray("provider_chain").getString(0))
+            assertEquals("openrouter", request.getJSONArray("provider_chain").getString(1))
+            GatewayHttpResponse(statusCode = 200, body = validGrammarGatewayBody)
+        }
+        var geminiCalls = 0
+        val service = LinguaAiService(
+            context = context,
+            gatewayClient = grammarGatewayClient(transport),
+            geminiGrammarRunner = {
+                geminiCalls++
+                throw IllegalStateException("HTTP 429 RESOURCE_EXHAUSTED")
+            }
+        )
+        val result = service.checkGrammar(
+            sentence = "She go to school.",
+            language = GrammarLanguage.ENGLISH,
+            providerSelection = AiProviderSelection.AUTOMATIC
+        )
+        assertTrue(result is AiServiceResult.Success)
+        assertEquals(1, geminiCalls)
+        assertEquals(1, transport.callCount)
+        assertEquals("$validWorkerBaseUrl/v1/grammar", transport.lastUrl)
+    }
+
+    @Test
+    fun `Grammar Checker Gemini mode stays on Gemini and never calls Worker`() = runBlocking {
+        val transport = RecordingTransport { _, _, _ ->
+            error("Worker must not be called in manual Gemini mode.")
+        }
+        var geminiCalls = 0
+        val grammarJson = JSONObject(validGrammarGatewayBody).getJSONObject("data").toString()
+        val service = LinguaAiService(
+            context = context,
+            gatewayClient = grammarGatewayClient(transport),
+            geminiGrammarRunner = {
+                geminiCalls++
+                grammarJson to "gemini-test"
+            }
+        )
+        val result = service.checkGrammar(
+            sentence = "She go to school.",
+            language = GrammarLanguage.ENGLISH,
+            providerSelection = AiProviderSelection.GEMINI
+        )
+        assertTrue(result is AiServiceResult.Success)
+        assertEquals(1, geminiCalls)
+        assertEquals(0, transport.callCount)
+    }
+
+
 }
