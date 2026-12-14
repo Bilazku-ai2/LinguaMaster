@@ -1,47 +1,26 @@
-name: LinguaMaster Android APK
+name: Build Personal Debug APK
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
-
-permissions:
-  contents: read
+  push:
+    branches: [ main, master ]
 
 jobs:
-  build:
-    name: Test and build debug APK
+  build-debug-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
     env:
       CLOUDFLARE_AI_GATEWAY_BASE_URL: ${{ vars.CLOUDFLARE_AI_GATEWAY_BASE_URL || secrets.CLOUDFLARE_AI_GATEWAY_BASE_URL || 'https://linguamaster-ai-gateway.jenerebvelasco2019.workers.dev' }}
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
-
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
-
-      - name: Set up Gradle 9.3.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
+          cache: gradle
 
       - name: Prepare debug keystore
         env:
@@ -77,34 +56,117 @@ jobs:
             printf '\nCLOUDFLARE_AI_GATEWAY_BASE_URL=%s\n' "$CLOUDFLARE_AI_GATEWAY_BASE_URL" >> .env
           fi
 
-      - name: Run unit tests
-        run: gradle --no-daemon :app:testDebugUnitTest
+      - name: Run unit & Robolectric tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --console=plain
 
-      - name: Build debug APK
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Build Debug APK (App Check Debug Provider enabled)
+        run: ./gradlew :app:assembleDebug --no-daemon --console=plain
 
       - name: Verify APK signing SHA-1 matches google-services.json
         run: |
-          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          APKSIGNER="$(find "$SDK_DIR/build-tools" -name apksigner | sort -V | tail -n 1)"
-          if [ -z "$APKSIGNER" ] || [ ! -x "$APKSIGNER" ]; then
-            echo "::error::apksigner binary not found under $SDK_DIR/build-tools"
-            exit 1
-          fi
-          APK_SHA1="$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | sed -n 's/.*Signer #1 certificate SHA-1 digest: //p' | tr -d ':' | tr '[:upper:]' '[:lower:]' | head -n 1)"
-          EXPECTED_HASHES="$(python3 -c "import json; d=json.load(open('app/google-services.json')); print(' '.join(c['android_info']['certificate_hash'].strip().lower() for cli in d.get('client', []) for c in cli.get('oauth_client', []) if 'android_info' in c and 'certificate_hash' in c['android_info']))")"
-          echo "Built APK signing SHA-1: $APK_SHA1"
-          echo "Firebase google-services.json certificate_hash(es): $EXPECTED_HASHES"
-          if [ -z "$APK_SHA1" ] || ! echo " $EXPECTED_HASHES " | grep -q " $APK_SHA1 "; then
-            echo "::error::Built APK SHA-1 ($APK_SHA1) does not match app/google-services.json ($EXPECTED_HASHES). Google Sign-In will fail with GetCredentialCancellationException."
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -s "$APK_PATH" ]; then
+            echo "::error::Built debug APK not found or empty at $APK_PATH"
+            find app/build/outputs/apk -maxdepth 4 -type f 2>/dev/null || true
             exit 1
           fi
 
-      - name: Upload debug APK
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          APKSIGNER=""
+          if [ -n "$SDK_DIR" ] && [ -d "$SDK_DIR/build-tools" ]; then
+            APKSIGNER="$(find "$SDK_DIR/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          fi
+          if [ -z "$APKSIGNER" ] && command -v apksigner >/dev/null 2>&1; then
+            APKSIGNER="$(command -v apksigner)"
+          fi
+          if [ -z "$APKSIGNER" ] || [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner binary not found under ${SDK_DIR:-<unset>}/build-tools or PATH"
+            exit 1
+          fi
+
+          set +e
+          APKSIGNER_OUT="$("$APKSIGNER" verify --print-certs "$APK_PATH" 2>&1)"
+          APKSIGNER_STATUS=$?
+          set -e
+
+          echo "apksigner binary: $APKSIGNER"
+          echo "apksigner verify output:"
+          printf '%s\n' "$APKSIGNER_OUT"
+
+          if [ "$APKSIGNER_STATUS" -ne 0 ]; then
+            echo "::error::APK signature verification failed (apksigner exited with status $APKSIGNER_STATUS). The APK may be unsigned or improperly signed."
+            exit 1
+          fi
+
+          export APKSIGNER_OUT
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+
+          apksigner_out = os.environ.get("APKSIGNER_OUT", "")
+          sha1_line_re = re.compile(
+              r"(?i)\bsha-?1(?:\s+digest)?\s*[:=]\s*([0-9a-f]{40}|(?:[0-9a-f]{2}[:\s]){19}[0-9a-f]{2})\b"
+          )
+
+          candidates = []
+          fallback_candidates = []
+          for raw_line in apksigner_out.splitlines():
+              line = raw_line.strip()
+              if not line:
+                  continue
+              match = sha1_line_re.search(line)
+              if not match:
+                  continue
+              digest = re.sub(r"[:\s]", "", match.group(1)).lower()
+              if not re.fullmatch(r"[0-9a-f]{40}", digest):
+                  continue
+              lower_line = line.lower()
+              if "source stamp" in lower_line:
+                  continue
+              if "signer" in lower_line or "certificate" in lower_line:
+                  candidates.append(digest)
+              else:
+                  fallback_candidates.append(digest)
+
+          apk_sha1 = (candidates or fallback_candidates or [""])[0]
+
+          with open("app/google-services.json", "r", encoding="utf-8") as f:
+              gs = json.load(f)
+
+          expected_hashes = []
+          for client in gs.get("client", []):
+              for oauth in client.get("oauth_client", []):
+                  cert_hash = oauth.get("android_info", {}).get("certificate_hash", "")
+                  norm = re.sub(r"[:\s]", "", str(cert_hash)).lower()
+                  if re.fullmatch(r"[0-9a-f]{40}", norm) and norm not in expected_hashes:
+                      expected_hashes.append(norm)
+
+          print(f"Built APK signing SHA-1: {apk_sha1}")
+          print(f"Firebase google-services.json certificate_hash(es): {' '.join(expected_hashes)}")
+
+          if not apk_sha1:
+              print("::error::Failed to extract a SHA-1 signing certificate digest from apksigner output.")
+              sys.exit(1)
+
+          if not expected_hashes:
+              print("::error::No registered SHA-1 certificate_hash entries found in app/google-services.json.")
+              sys.exit(1)
+
+          if apk_sha1 not in expected_hashes:
+              print(
+                  f"::error::Built APK SHA-1 ({apk_sha1}) does not match app/google-services.json ({' '.join(expected_hashes)}). "
+                  "Google Sign-In will fail with GetCredentialCancellationException. Update or remove the DEBUG_KEYSTORE_BASE64 GitHub secret so the registered debug.keystore.base64 is used."
+              )
+              sys.exit(1)
+          PY
+
+      - name: Upload Personal Debug APK Artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: LinguaMaster-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: LinguaMaster-personal-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
           if-no-files-found: error
-          retention-days: 14
