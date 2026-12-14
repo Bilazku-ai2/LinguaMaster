@@ -537,13 +537,7 @@ class LinguaViewModel(
         refreshConnectivity()
         viewModelScope.launch {
             _grammarState.value = AsyncUiState.Loading
-            val settingsSnapshot = settingsRepo.settingsFlow.first()
-            when (val res = aiService.checkGrammar(
-                sentence = _grammarInput.value,
-                language = _grammarLanguage.value,
-                providerSelection = settingsSnapshot.aiProvider,
-                gatewayBaseUrlOverride = settingsSnapshot.cloudflareGatewayBaseUrl
-            )) {
+            when (val res = aiService.checkGrammar(_grammarInput.value, _grammarLanguage.value)) {
                 is AiServiceResult.Success -> {
                     _grammarState.value = AsyncUiState.Success(
                         res.data,

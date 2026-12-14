@@ -94,9 +94,6 @@ data class CloudflareGatewayConfig(
     val translateEndpointUrl: String?
         get() = CloudflareGatewayUrlValidator.resolveTranslateEndpointUrl(baseUrl)
 
-    val grammarEndpointUrl: String?
-        get() = normalizedBaseUrl?.let { "$it/v1/grammar" }
-
     val healthEndpointUrl: String?
         get() = CloudflareGatewayUrlValidator.resolveHealthEndpointUrl(baseUrl)
 
