@@ -503,7 +503,7 @@ class CloudflareAiGatewayClient(
             val elapsed = (System.currentTimeMillis() - startedAt).coerceAtLeast(0L)
             if (response.statusCode !in 200..299) {
                 val failure = handleHttpResponse(response, sentence, providerSelection.preferredWorkerProvider, elapsed)
-                return@try when (failure) {
+                return when (failure) {
                     is GatewayTranslationOutcome.Failure -> GatewayGrammarOutcome.Failure(
                         kind = failure.kind, userMessage = failure.userMessage, isOffline = failure.isOffline,
                         httpStatus = failure.httpStatus, errorCategory = failure.errorCategory,
@@ -516,12 +516,12 @@ class CloudflareAiGatewayClient(
                 }
             }
             val root = runCatching { JSONObject(response.body) }.getOrNull()
-                ?: return@try GatewayGrammarOutcome.Failure(
+                ?: return GatewayGrammarOutcome.Failure(
                     GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned invalid JSON.",
                     httpStatus = response.statusCode, errorCategory = "INVALID_JSON"
                 )
             val data = root.optJSONObject("data") ?: root.optJSONObject("result")
-                ?: return@try GatewayGrammarOutcome.Failure(
+                ?: return GatewayGrammarOutcome.Failure(
                     GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned an incomplete response.",
                     httpStatus = response.statusCode, errorCategory = "MISSING_DATA"
                 )
