@@ -3,6 +3,9 @@ package com.example.domain.ai
 import android.content.Context
 import android.util.Log
 import com.example.data.preferences.LanguageDirection
+import com.example.domain.grammar.GrammarCheckResult
+import com.example.domain.grammar.GrammarLanguage
+import com.example.domain.grammar.GrammarRuleEngine
 import com.example.domain.translation.StructuredTranslationResult
 import com.example.domain.translation.TranslationAccuracyEngine
 import com.example.domain.translation.TranslationRegister
@@ -155,6 +158,19 @@ internal data class SafeGatewayErrorInfo(
     val retryAfterSeconds: Int? = null,
     val upstreamStatus: Int? = null
 )
+
+sealed interface GatewayGrammarOutcome {
+    data class Success(val result: GrammarCheckResult, val modelUsed: String) : GatewayGrammarOutcome
+    data class Failure(
+        val kind: GatewayFailureKind,
+        val userMessage: String,
+        val isOffline: Boolean = false,
+        val httpStatus: Int? = null,
+        val errorCategory: String = kind.name,
+        val safeErrorCode: String? = null,
+        val providerName: String? = null
+    ) : GatewayGrammarOutcome
+}
 
 sealed interface GatewayTranslationOutcome {
     data class Success(
@@ -416,6 +432,134 @@ class CloudflareAiGatewayClient(
         }
     }
 
+
+    suspend fun checkGrammar(
+        sentence: String,
+        language: GrammarLanguage,
+        providerSelection: AiProviderSelection = AiProviderSelection.AUTOMATIC,
+        baseUrlOverride: String? = null
+    ): GatewayGrammarOutcome {
+        if (!providerSelection.requiresCloudflareGateway && providerSelection != AiProviderSelection.AUTOMATIC) {
+            return GatewayGrammarOutcome.Failure(
+                GatewayFailureKind.CLIENT_ERROR,
+                "Gemini requests run through Firebase AI Logic rather than Cloudflare AI Gateway.",
+                errorCategory = "INVALID_PROVIDER_ROUTE"
+            )
+        }
+        val activeConfig = effectiveConfig(baseUrlOverride)
+        val validation = activeConfig.validationResult
+        val endpointUrl = when (validation) {
+            is GatewayUrlValidationResult.Valid -> "${validation.normalizedBaseUrl}/v1/grammar"
+            is GatewayUrlValidationResult.Invalid -> return GatewayGrammarOutcome.Failure(
+                GatewayFailureKind.NOT_CONFIGURED, validation.reason, errorCategory = "NOT_CONFIGURED"
+            )
+        }
+        val authResult = authTokenProvider.getIdToken(forceRefresh = false)
+        var idToken = when (authResult) {
+            is FirebaseIdTokenResult.Success -> authResult.idToken
+            is FirebaseIdTokenResult.NotSignedIn -> return GatewayGrammarOutcome.Failure(
+                GatewayFailureKind.AUTH_MISSING, authResult.message, errorCategory = "AUTH_MISSING"
+            )
+            is FirebaseIdTokenResult.Failure -> return GatewayGrammarOutcome.Failure(
+                GatewayFailureKind.AUTH_TOKEN_FAILED, authResult.message, errorCategory = "AUTH_TOKEN_FAILED"
+            )
+        }
+        val appCheckResult = appCheckTokenProvider.getAppCheckToken(forceRefresh = false)
+        var appCheckToken = when (appCheckResult) {
+            is GatewayAppCheckTokenResult.Success -> appCheckResult.token
+            is GatewayAppCheckTokenResult.Failure -> return GatewayGrammarOutcome.Failure(
+                GatewayFailureKind.APP_CHECK_FAILED, appCheckResult.message, errorCategory = "APP_CHECK_FAILED"
+            )
+        }
+        val requestBody = buildGrammarRequestJson(sentence, language, providerSelection)
+        val timeoutMs = (activeConfig.connectTimeoutMs.toLong() + activeConfig.readTimeoutMs.toLong()).coerceAtLeast(5000L)
+        val startedAt = System.currentTimeMillis()
+        return try {
+            suspend fun dispatch(token: String, appToken: String) = dispatchTranslatePost(
+                endpointUrl = endpointUrl,
+                firebaseIdToken = token,
+                appCheckToken = appToken,
+                requestBody = requestBody,
+                activeConfig = activeConfig,
+                totalTimeoutMs = timeoutMs,
+                providerSelection = providerSelection,
+                endpointPath = "/v1/grammar"
+            )
+            var response = dispatch(idToken, appCheckToken)
+            if (response.statusCode == 401) {
+                val refreshed = (authTokenProvider.getIdToken(forceRefresh = true) as? FirebaseIdTokenResult.Success)?.idToken
+                if (!refreshed.isNullOrBlank() && refreshed != idToken) {
+                    idToken = refreshed
+                    response = dispatch(idToken, appCheckToken)
+                }
+            }
+            if (response.statusCode == 403) {
+                val refreshed = (appCheckTokenProvider.getAppCheckToken(forceRefresh = true) as? GatewayAppCheckTokenResult.Success)?.token
+                if (!refreshed.isNullOrBlank() && refreshed != appCheckToken) {
+                    appCheckToken = refreshed
+                    response = dispatch(idToken, appCheckToken)
+                }
+            }
+            val elapsed = (System.currentTimeMillis() - startedAt).coerceAtLeast(0L)
+            if (response.statusCode !in 200..299) {
+                val failure = handleHttpResponse(response, sentence, providerSelection.preferredWorkerProvider, elapsed)
+                return@try when (failure) {
+                    is GatewayTranslationOutcome.Failure -> GatewayGrammarOutcome.Failure(
+                        kind = failure.kind, userMessage = failure.userMessage, isOffline = failure.isOffline,
+                        httpStatus = failure.httpStatus, errorCategory = failure.errorCategory,
+                        safeErrorCode = failure.safeErrorCode, providerName = failure.providerName
+                    )
+                    is GatewayTranslationOutcome.Success -> GatewayGrammarOutcome.Failure(
+                        GatewayFailureKind.CLIENT_ERROR, "Unexpected translation response for grammar request.",
+                        httpStatus = response.statusCode, errorCategory = "UNEXPECTED_RESPONSE"
+                    )
+                }
+            }
+            val root = runCatching { JSONObject(response.body) }.getOrNull()
+                ?: return@try GatewayGrammarOutcome.Failure(
+                    GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned invalid JSON.",
+                    httpStatus = response.statusCode, errorCategory = "INVALID_JSON"
+                )
+            val data = root.optJSONObject("data") ?: root.optJSONObject("result")
+                ?: return@try GatewayGrammarOutcome.Failure(
+                    GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned an incomplete response.",
+                    httpStatus = response.statusCode, errorCategory = "MISSING_DATA"
+                )
+            val model = listOf(root.optString("model_used", ""), root.optString("provider", ""))
+                .firstOrNull { it.isNotBlank() } ?: DEFAULT_MODEL_LABEL
+            GrammarRuleEngine.parseAiGrammarJson(data.toString(), language, sentence.trim()).fold(
+                onSuccess = { GatewayGrammarOutcome.Success(it, model) },
+                onFailure = {
+                    logWarn("stage=grammar_response_parse status=failed category=SCHEMA_VALIDATION_FAILED exception=${it.javaClass.simpleName}")
+                    GatewayGrammarOutcome.Failure(
+                        GatewayFailureKind.CLIENT_ERROR, "Grammar gateway returned an incomplete grammar response.",
+                        httpStatus = response.statusCode, errorCategory = "SCHEMA_VALIDATION_FAILED"
+                    )
+                }
+            )
+        } catch (e: TimeoutCancellationException) {
+            GatewayGrammarOutcome.Failure(GatewayFailureKind.TRANSIENT_FAILURE, "Grammar gateway timed out. Please try again.", errorCategory = "CLIENT_TIMEOUT")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logWarn("stage=grammar_transport status=failed exception=${e.javaClass.simpleName}")
+            GatewayGrammarOutcome.Failure(GatewayFailureKind.TRANSIENT_FAILURE, "Unable to reach the grammar gateway. Check your connection and try again.", errorCategory = "NETWORK_OR_CLIENT_ERROR")
+        }
+    }
+
+    internal fun buildGrammarRequestJson(
+        sentence: String,
+        language: GrammarLanguage,
+        providerSelection: AiProviderSelection
+    ): String = JSONObject().apply {
+        put("text", sentence.trim())
+        put("language", language.code)
+        put("routing_mode", providerSelection.routingModePayload ?: "automatic")
+        put("preferred_provider", providerSelection.preferredWorkerProvider ?: "auto")
+        put("provider_chain", JSONArray(providerSelection.workerProviderChain))
+        put("free_models_only", true)
+    }.toString()
+
     private suspend fun dispatchTranslatePost(
         endpointUrl: String,
         firebaseIdToken: String,
@@ -423,7 +567,8 @@ class CloudflareAiGatewayClient(
         requestBody: String,
         activeConfig: CloudflareGatewayConfig,
         totalTimeoutMs: Long,
-        providerSelection: AiProviderSelection
+        providerSelection: AiProviderSelection,
+        endpointPath: String = "/v1/translate"
     ): GatewayHttpResponse {
         val headers = mapOf(
             "Authorization" to "Bearer $firebaseIdToken",
@@ -432,7 +577,7 @@ class CloudflareAiGatewayClient(
         )
         val chainLabel = providerSelection.workerProviderChain.joinToString(",")
         logInfo(
-            "stage=http_dispatch method=POST path=/v1/translate mode=${providerSelection.id} chain=$chainLabel timeoutMs=$totalTimeoutMs"
+            "stage=http_dispatch method=POST path=$endpointPath mode=${providerSelection.id} chain=$chainLabel timeoutMs=$totalTimeoutMs"
         )
         return withTimeout(totalTimeoutMs) {
             httpTransport.postJson(
