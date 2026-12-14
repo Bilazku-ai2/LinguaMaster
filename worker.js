@@ -40,17 +40,19 @@ function errorResponse(status, code, diagnostic = null) {
     payload.upstream_status = diagnostic.upstreamStatus;
     payload.upstream_code = diagnostic.upstreamCode;
     payload.stage = diagnostic.stage;
+    payload.error_name = diagnostic.errorName || null;
   }
   return json(payload, status);
 }
 
-function logProviderFailure(provider, status, code, stage) {
-  // Never log prompts, translations, API keys, tokens, headers, or raw bodies.
-  console.warn(JSON.stringify({
+function logProviderFailure(provider, status, code, stage, errorName = null) {
+  // Never log prompts, translations, API keys, tokens, headers, raw bodies, or raw error messages.
+  console.error(JSON.stringify({
     event: "provider_failure",
     provider,
     upstream_status: Number.isInteger(status) ? status : null,
     upstream_code: sanitizeCode(code),
+    error_name: sanitizeCode(errorName || "UNKNOWN"),
     stage
   }));
 }
@@ -687,8 +689,14 @@ async function callProvider(provider, body, env, deadline) {
       error?.name === "TimeoutError" || error?.name === "AbortError"
         ? "UPSTREAM_TIMEOUT"
         : "UPSTREAM_NETWORK_ERROR";
-    logProviderFailure(provider, null, code, "fetch");
-    throw new Error(code);
+    logProviderFailure(provider, null, code, "fetch", error?.name);
+    const failure = new Error(code);
+    failure.provider = provider;
+    failure.upstreamStatus = null;
+    failure.upstreamCode = code;
+    failure.errorName = sanitizeCode(error?.name || "UNKNOWN");
+    failure.stage = "fetch";
+    throw failure;
   }
 
   if (!response.ok) {
@@ -730,8 +738,14 @@ async function callProvider(provider, body, env, deadline) {
     const code = error?.message === "UPSTREAM_RESPONSE_TOO_LARGE"
       ? "UPSTREAM_BAD_OUTPUT"
       : "UPSTREAM_BAD_OUTPUT";
-    logProviderFailure(provider, response.status, code, "response_parse");
-    throw new Error(code);
+    logProviderFailure(provider, response.status, code, "response_parse", error?.name);
+    const failure = new Error(code);
+    failure.provider = provider;
+    failure.upstreamStatus = response.status;
+    failure.upstreamCode = code;
+    failure.errorName = sanitizeCode(error?.name || "UNKNOWN");
+    failure.stage = "response_parse";
+    throw failure;
   }
 
   const content = raw?.choices?.[0]?.message?.content;
@@ -743,13 +757,32 @@ async function callProvider(provider, body, env, deadline) {
     const finishReason = sanitizeCode(
       raw?.choices?.[0]?.finish_reason || "NO_FINISH_REASON"
     );
-    logProviderFailure(provider, response.status, finishReason, "content_parse");
-    throw new Error("UPSTREAM_BAD_OUTPUT");
+    logProviderFailure(provider, response.status, finishReason, "content_parse", "SyntaxError");
+    const failure = new Error("UPSTREAM_BAD_OUTPUT");
+    failure.provider = provider;
+    failure.upstreamStatus = response.status;
+    failure.upstreamCode = finishReason;
+    failure.errorName = "SYNTAXERROR";
+    failure.stage = "content_parse";
+    throw failure;
   }
 
-  const data = body.task === "grammar"
-    ? validateGrammar(parsed, body.text.trim())
-    : validateTranslation(parsed, body.text.trim(), body);
+  let data;
+  try {
+    data = body.task === "grammar"
+      ? validateGrammar(parsed, body.text.trim())
+      : validateTranslation(parsed, body.text.trim(), body);
+  } catch (error) {
+    const code = sanitizeCode(error?.message || "UPSTREAM_BAD_OUTPUT");
+    logProviderFailure(provider, response.status, code, "output_validation", error?.name);
+    const failure = new Error(code);
+    failure.provider = provider;
+    failure.upstreamStatus = response.status;
+    failure.upstreamCode = code;
+    failure.errorName = sanitizeCode(error?.name || "UNKNOWN");
+    failure.stage = "output_validation";
+    throw failure;
+  }
 
   return {
     provider,
@@ -804,7 +837,8 @@ async function translate(body, env) {
           provider: error.provider,
           upstreamStatus: error.upstreamStatus ?? null,
           upstreamCode: error.upstreamCode ?? code,
-          stage: error.stage ?? "unknown"
+          stage: error.stage ?? "unknown",
+          errorName: error.errorName ?? "UNKNOWN"
         };
       }
 
@@ -846,7 +880,7 @@ async function grammar(body, env) {
       const code = error?.message || "UPSTREAM_UNAVAILABLE";
       if (code === "PROVIDER_NOT_CONFIGURED") { lastError = code; if (body.routing_mode === "automatic") continue; break; }
       configuredProviders++; lastError = code;
-      if (error?.provider) lastDiagnostic = { provider: error.provider, upstreamStatus: error.upstreamStatus ?? null, upstreamCode: error.upstreamCode ?? code, stage: error.stage ?? "unknown" };
+      if (error?.provider) lastDiagnostic = { provider: error.provider, upstreamStatus: error.upstreamStatus ?? null, upstreamCode: error.upstreamCode ?? code, stage: error.stage ?? "unknown", errorName: error.errorName ?? "UNKNOWN" };
       if (!isRetryableProviderError(code) || body.routing_mode === "manual") break;
     }
   }
