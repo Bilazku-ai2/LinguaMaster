@@ -46,7 +46,8 @@ sealed interface AiServiceResult<out T> {
 class LinguaAiService(
     private val context: Context,
     private val gatewayClient: CloudflareAiGatewayClient = CloudflareAiGatewayClient(context),
-    private val geminiTranslationRunner: (suspend (String) -> Pair<String, String>)? = null
+    private val geminiTranslationRunner: (suspend (String) -> Pair<String, String>)? = null,
+    private val geminiGrammarRunner: (suspend (String) -> Pair<String, String>)? = null
 ) {
 
     companion object {
@@ -695,23 +696,25 @@ class LinguaAiService(
 
     suspend fun checkGrammar(
         sentence: String,
-        language: GrammarLanguage
+        language: GrammarLanguage,
+        providerSelection: AiProviderSelection = AiProviderSelection.AUTOMATIC,
+        gatewayBaseUrlOverride: String? = null
     ): AiServiceResult<GrammarCheckResult> {
         val cleaned = sentence.trim()
-        if (cleaned.isEmpty()) {
-            return AiServiceResult.Error("Please enter a sentence to inspect.")
-        }
-        if (cleaned.length > MAX_INPUT_CHARS) {
-            return AiServiceResult.Error("Input exceeds $MAX_INPUT_CHARS characters.")
-        }
-        if (!isOnline()) {
-            return AiServiceResult.Error(
-                "Offline: full AI grammar check requires internet access. Run Offline Rule Pre-Check below instead.",
-                isOffline = true
+        if (cleaned.isEmpty()) return AiServiceResult.Error("Please enter a sentence to inspect.")
+        if (cleaned.length > MAX_INPUT_CHARS) return AiServiceResult.Error("Input exceeds $MAX_INPUT_CHARS characters.")
+        if (!isOnline()) return AiServiceResult.Error(
+            "Offline: full AI grammar check requires internet access. Run Offline Rule Pre-Check below instead.",
+            isOffline = true
+        )
+        if (sessionRequestCount.get() >= SESSION_USAGE_LIMIT) return AiServiceResult.Error("Session AI usage limit reached.")
+
+        val gatewayEnabled = gatewayClient.isEnabled(gatewayBaseUrlOverride)
+        if (providerSelection.requiresCloudflareGateway) {
+            if (!gatewayEnabled) return AiServiceResult.Error(
+                gatewayClient.validationError(gatewayBaseUrlOverride) ?: "Cloudflare Worker is not configured."
             )
-        }
-        if (sessionRequestCount.get() >= SESSION_USAGE_LIMIT) {
-            return AiServiceResult.Error("Session AI usage limit reached.")
+            return executeCloudflareGrammar(cleaned, language, providerSelection, gatewayBaseUrlOverride)
         }
 
         val targetOther = if (language == GrammarLanguage.ENGLISH) "Filipino/Tagalog" else "English"
@@ -723,26 +726,58 @@ class LinguaAiService(
             $cleaned
         """.trimIndent()
 
+        sessionRequestCount.incrementAndGet()
         return try {
-            sessionRequestCount.incrementAndGet()
-            val (jsonStr, modelUsed) = runJsonWithFallback(primaryGrammarModel, fallbackGrammarModel, prompt)
+            val (jsonStr, modelUsed) = geminiGrammarRunner?.invoke(prompt)
+                ?: runJsonWithFallback(primaryGrammarModel, fallbackGrammarModel, prompt)
             val parsed = GrammarRuleEngine.parseAiGrammarJson(jsonStr, language, cleaned)
             parsed.fold(
                 onSuccess = { AiServiceResult.Success(it, modelUsed) },
-                onFailure = { err ->
-                    Log.e(TAG, "Grammar JSON validation failed", err)
-                    AiServiceResult.Error("AI returned invalid grammar response: ${err.localizedMessage}")
+                onFailure = {
+                    Log.w(TAG, "stage=grammar_json status=failed category=SCHEMA_VALIDATION_FAILED")
+                    AiServiceResult.Error("AI returned an invalid grammar response.")
                 }
             )
         } catch (e: TimeoutCancellationException) {
-            Log.e(TAG, "Grammar check timed out", e)
-            AiServiceResult.Error("Grammar check timed out. Please try again.")
+            currentCoroutineContext().ensureActive()
+            if (providerSelection == AiProviderSelection.AUTOMATIC && gatewayEnabled) {
+                executeCloudflareGrammar(cleaned, language, AiProviderSelection.AUTOMATIC, gatewayBaseUrlOverride)
+            } else {
+                Log.w(TAG, "stage=grammar_gemini status=timeout mode=${providerSelection.id}")
+                AiServiceResult.Error("Grammar check timed out. Please try again.")
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "AI grammar check failed", e)
-            val (msg, offline) = classifyAiErrorMessage(e, "Grammar check failed.")
-            AiServiceResult.Error(msg, isOffline = offline)
+            if (providerSelection == AiProviderSelection.AUTOMATIC &&
+                gatewayEnabled && isEligibleForCloudflareFallback(e)
+            ) {
+                executeCloudflareGrammar(cleaned, language, AiProviderSelection.AUTOMATIC, gatewayBaseUrlOverride)
+            } else {
+                Log.w(TAG, "stage=grammar_gemini status=failed exception=${e.javaClass.simpleName} mode=${providerSelection.id}")
+                val (msg, offline) = classifyAiErrorMessage(e, "Grammar check failed.")
+                AiServiceResult.Error(msg, isOffline = offline)
+            }
+        }
+    }
+
+    private suspend fun executeCloudflareGrammar(
+        sentence: String,
+        language: GrammarLanguage,
+        providerSelection: AiProviderSelection,
+        gatewayBaseUrlOverride: String?
+    ): AiServiceResult<GrammarCheckResult> {
+        return when (val outcome = gatewayClient.checkGrammar(
+            sentence = sentence,
+            language = language,
+            providerSelection = providerSelection,
+            baseUrlOverride = gatewayBaseUrlOverride
+        )) {
+            is GatewayGrammarOutcome.Success -> AiServiceResult.Success(outcome.result, outcome.modelUsed)
+            is GatewayGrammarOutcome.Failure -> {
+                Log.w(TAG, "stage=grammar_gateway status=failed category=${outcome.errorCategory} httpStatus=${outcome.httpStatus ?: -1} provider=${outcome.providerName ?: "none"}")
+                AiServiceResult.Error(outcome.userMessage, isOffline = outcome.isOffline)
+            }
         }
     }
 
