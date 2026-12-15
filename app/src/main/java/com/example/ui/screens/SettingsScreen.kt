@@ -588,7 +588,7 @@ fun SettingsScreen(
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(Modifier.width(8.dp))
-                                        Text("Firebase App Check Setup")
+                                        Text("Firebase App Check Diagnostics")
                                     }
                                 } else {
                                     Text(

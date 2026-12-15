@@ -71,7 +71,8 @@ import com.example.ui.theme.LocalLinguaSemanticColors
 @Composable
 fun FirebaseAppCheckSetupScreen(
     snapshot: AppCheckSetupSnapshot,
-    onRefreshToken: () -> Unit,
+    onRetrieveCurrentToken: () -> Unit,
+    onTestConnection: () -> Unit,
     onCopySuccessMessage: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -83,18 +84,20 @@ fun FirebaseAppCheckSetupScreen(
         mutableStateOf(false)
     }
     var copiedThisSession by remember(snapshot.debugToken) { mutableStateOf(false) }
+    var savedTokenInput by remember(snapshot.isDebugBuild) { mutableStateOf("") }
 
     BackHandler(onBack = onBack)
 
     LaunchedEffect(Unit) {
-        onRefreshToken()
+        onRetrieveCurrentToken()
     }
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 760.dp),
+                .widthIn(max = 760.dp)
+                .testTag("app_check_diagnostics_list"),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -119,12 +122,17 @@ fun FirebaseAppCheckSetupScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Firebase App Check Setup",
+                            text = "Firebase App Check Diagnostics",
                             style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("app_check_diagnostics_title")
                         )
                         Text(
-                            text = "Personal Debug APK • ${snapshot.applicationId}",
+                            text = if (snapshot.isDebugBuild) {
+                                "Debug Build • ${snapshot.applicationId}"
+                            } else {
+                                "Release Build • ${snapshot.applicationId}"
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -171,7 +179,7 @@ fun FirebaseAppCheckSetupScreen(
                 }
             }
 
-            // Status Overview Card
+            // Diagnostics Overview Card
             item {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -194,7 +202,7 @@ fun FirebaseAppCheckSetupScreen(
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary
                             )
-                            Text("App Check & Provider Status", style = MaterialTheme.typography.titleMedium)
+                            Text("App Check Diagnostics Overview", style = MaterialTheme.typography.titleMedium)
                         }
 
                         StatusRow(
@@ -203,23 +211,41 @@ fun FirebaseAppCheckSetupScreen(
                             tag = "app_check_overall_status"
                         )
 
-                        val debugInitText = when (snapshot.debugProviderStatus) {
-                            DebugProviderInitStatus.INITIALIZED -> "Initialized (${snapshot.providerName})"
-                            DebugProviderInitStatus.NOT_INITIALIZED -> "Not Initialized"
-                            DebugProviderInitStatus.DISABLED_IN_RELEASE -> "Disabled in Release Build"
-                            DebugProviderInitStatus.ERROR -> "Initialization Error"
+                        val providerText = when (snapshot.debugProviderStatus) {
+                            DebugProviderInitStatus.INITIALIZED -> "${snapshot.providerName} (Initialized)"
+                            DebugProviderInitStatus.NOT_INITIALIZED -> "${snapshot.providerName} (Not Initialized)"
+                            DebugProviderInitStatus.DISABLED_IN_RELEASE -> "${snapshot.providerName} (Release Mode)"
+                            DebugProviderInitStatus.ERROR -> "${snapshot.providerName} (Initialization Error)"
                         }
                         StatusRow(
-                            label = "Debug Provider",
-                            value = debugInitText,
+                            label = "Current App Check Provider",
+                            value = providerText,
                             tag = "app_check_provider_status"
+                        )
+
+                        StatusRow(
+                            label = "Firebase Project ID",
+                            value = snapshot.projectId,
+                            tag = "app_check_project_id"
+                        )
+
+                        StatusRow(
+                            label = "Application ID",
+                            value = snapshot.applicationId,
+                            tag = "app_check_application_id"
+                        )
+
+                        StatusRow(
+                            label = "Current Debug Token Status",
+                            value = snapshot.tokenOriginStatus,
+                            tag = "app_check_token_status"
                         )
 
                         HorizontalDivider(color = semantic.divider)
 
                         val (regBadgeText, regContainer, regContent) = when (snapshot.registrationStatus) {
                             DeviceRegistrationStatus.CHECKING -> Triple(
-                                "Checking Firebase registration...",
+                                "Pending check...",
                                 MaterialTheme.colorScheme.secondaryContainer,
                                 MaterialTheme.colorScheme.onSecondaryContainer
                             )
@@ -245,7 +271,7 @@ fun FirebaseAppCheckSetupScreen(
                             )
                         }
 
-                        Text("Device Registration Status", style = MaterialTheme.typography.labelLarge)
+                        Text("Firebase Console Registration", style = MaterialTheme.typography.labelLarge)
                         Surface(
                             color = regContainer,
                             shape = MaterialTheme.shapes.small,
@@ -284,20 +310,11 @@ fun FirebaseAppCheckSetupScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-
-                        HorizontalDivider(color = semantic.divider)
-
-                        Text(
-                            text = "Project: ${snapshot.projectId} • Package: ${snapshot.applicationId}\n" +
-                                "Play Integrity Mandatory: No (Direct Debug APK Workflow)",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                     }
                 }
             }
 
-            // Debug Secret Token Card (Strictly Debug-Only)
+            // Operation 1: Retrieve, Show/Hide, and Copy Current Debug Token (Strictly Debug-Only)
             item {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -311,7 +328,7 @@ fun FirebaseAppCheckSetupScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("Firebase SDK Debug Token", style = MaterialTheme.typography.titleMedium)
+                        Text("Retrieve Current Debug Token", style = MaterialTheme.typography.titleMedium)
 
                         Text(
                             text = snapshot.sdkMechanismExplanation,
@@ -340,7 +357,7 @@ fun FirebaseAppCheckSetupScreen(
                                         tint = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        text = "Debug Provider and Debug Tokens are strictly disabled in release builds and cannot be viewed or copied.",
+                                        text = "Debug Provider and Debug Tokens are strictly disabled in release builds and cannot be viewed, restored, or copied.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -363,9 +380,9 @@ fun FirebaseAppCheckSetupScreen(
                                         ) {
                                             Text(
                                                 text = if (tokenRevealed) {
-                                                    "SDK-Persisted Debug Secret (Never share publicly):"
+                                                    "Active SDK Debug Secret (Never share publicly):"
                                                 } else {
-                                                    "SDK-Persisted Debug Secret is ready (masked for privacy):"
+                                                    "Active SDK Debug Secret is available (masked for privacy):"
                                                 },
                                                 style = MaterialTheme.typography.labelMedium,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -411,13 +428,7 @@ fun FirebaseAppCheckSetupScreen(
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                                 Spacer(Modifier.width(8.dp))
-                                                Text(
-                                                    if (tokenRevealed) {
-                                                        "Hide Debug Token"
-                                                    } else {
-                                                        "I Understand Warning — Reveal Token"
-                                                    }
-                                                )
+                                                Text(if (tokenRevealed) "Hide Debug Token" else "Show Debug Token")
                                             }
                                         }
                                     }
@@ -444,7 +455,7 @@ fun FirebaseAppCheckSetupScreen(
                                             )
                                             Text(
                                                 text = snapshot.errorMessage
-                                                    ?: "Debug token is not yet available from the SDK store. Tap Refresh / Retrieve Token.",
+                                                    ?: "Debug token is not yet available. Tap Retrieve Current Token.",
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onErrorContainer
                                             )
@@ -487,19 +498,19 @@ fun FirebaseAppCheckSetupScreen(
                                 }
 
                                 OutlinedButton(
-                                    onClick = onRefreshToken,
+                                    onClick = onRetrieveCurrentToken,
                                     enabled = !snapshot.isLoading,
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
-                                        .testTag("refresh_debug_token_btn")
+                                        .testTag("retrieve_debug_token_btn")
                                 ) {
-                                    if (snapshot.isLoading) {
+                                    if (snapshot.isLoading && !snapshot.isTestingConnection) {
                                         CircularProgressIndicator(
                                             modifier = Modifier.size(18.dp),
                                             strokeWidth = 2.dp
                                         )
                                         Spacer(Modifier.width(8.dp))
-                                        Text("Checking...")
+                                        Text("Retrieving...")
                                     } else {
                                         Icon(
                                             imageVector = Icons.Filled.Refresh,
@@ -507,7 +518,7 @@ fun FirebaseAppCheckSetupScreen(
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(Modifier.width(6.dp))
-                                        Text("Refresh / Retrieve Token")
+                                        Text("Retrieve Current Token")
                                     }
                                 }
                             }
@@ -516,42 +527,31 @@ fun FirebaseAppCheckSetupScreen(
                 }
             }
 
-            // Step-by-Step Firebase Console Instructions
+            // Operation 2: Restore Existing Debug Token (Debug-Only; honest SDK limitation & UUID compare)
+            if (snapshot.isDebugBuild &&
+                snapshot.tokenReadState != DebugTokenReadState.UNAVAILABLE_IN_RELEASE
+            ) {
+                item {
+                    RestoreExistingDebugTokenCard(
+                        snapshot = snapshot,
+                        savedTokenInput = savedTokenInput,
+                        onSavedTokenInputChange = { savedTokenInput = it }
+                    )
+                }
+            }
+
+            // Operation 3: Test Firebase App Check Connection
+            item {
+                AppCheckConnectionTestCard(
+                    snapshot = snapshot,
+                    onTestConnection = onTestConnection
+                )
+            }
+
+            // Clear Instructions
             if (snapshot.isDebugBuild) {
                 item {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        shape = MaterialTheme.shapes.large,
-                        border = BorderStroke(1.dp, semantic.divider),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("app_check_instructions_card")
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                text = "Registering This Device in Firebase Console",
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                            val steps = listOf(
-                                "1. Tap Refresh / Retrieve Token above so Firebase's Debug Provider generates/loads its real device secret and tests server verification.",
-                                "2. Tap Copy Debug Token (copies only the secret token; do not register any App Check JWT).",
-                                "3. On your phone's browser, open Firebase Console → Project '${snapshot.projectId}' → Build → App Check → Apps.",
-                                "4. Select the Android app '${snapshot.applicationId}', open ⋮ (More) → Manage debug tokens → Add debug token.",
-                                "5. Paste your copied debug token, label the device (e.g. 'Personal Phone Debug'), and tap Save.",
-                                "6. Return to LinguaMaster and tap Refresh / Retrieve Token. Registration stays 'Not Yet Registered' until you complete Firebase Console registration above (propagation can take up to 30 seconds)."
-                            )
-                            steps.forEach { step ->
-                                Text(
-                                    text = step,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
+                    AppCheckDiagnosticsInstructionsCard(snapshot = snapshot)
                 }
             }
 

@@ -755,7 +755,6 @@ async function callProvider(provider, body, env, deadline) {
     throw failure;
   }
 
-
   if (
     response.type === "opaqueredirect" ||
     (response.status >= 300 && response.status <= 399)
@@ -780,6 +779,7 @@ async function callProvider(provider, body, env, deadline) {
     failure.stage = "http_response";
     throw failure;
   }
+
   if (!response.ok) {
     const status = response.status;
     let errorText = "";

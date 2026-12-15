@@ -220,4 +220,72 @@ class AppCheckRobolectricTest {
         assertTrue(message.contains("App Check", ignoreCase = true))
         assertTrue(message.contains("Manage debug tokens"))
     }
+
+    @Test
+    fun `retrieveCurrentToken and testAppCheckConnection are separated and redact secrets in errors`() = runBlocking {
+        configureAppCheck(context, intent = null)
+        val persistedSecret = "11112222-3333-4444-5555-666677778888"
+        context.getSharedPreferences(
+            "$APP_CHECK_DEBUG_STORE_PREFIX$persistenceKey",
+            Context.MODE_PRIVATE
+        ).edit().putString(APP_CHECK_DEBUG_SECRET_KEY, persistedSecret).commit()
+
+        val observedForceFlags = mutableListOf<Boolean>()
+        val manager = AppCheckDebugTokenManager(
+            context = context,
+            isDebugBuild = true,
+            exchangeChecker = { force ->
+                observedForceFlags.add(force)
+                if (force) {
+                    AppCheckExchangeOutcome.RejectedOrUnregistered(
+                        "HTTP 403 for token $persistedSecret"
+                    )
+                } else {
+                    AppCheckExchangeOutcome.Registered
+                }
+            }
+        )
+
+        val retrieved = manager.retrieveCurrentToken()
+        assertEquals(listOf(false), observedForceFlags)
+        assertFalse(retrieved.supportsRuntimeTokenRestore)
+        assertEquals(persistedSecret, retrieved.debugToken)
+        assertTrue(retrieved.tokenOriginStatus.contains("Not Restored"))
+
+        val tested = manager.testAppCheckConnection()
+        assertEquals(listOf(false, true), observedForceFlags)
+        assertEquals(DeviceRegistrationStatus.NOT_REGISTERED, tested.registrationStatus)
+        assertFalse(
+            "Error detail must never expose active Debug Token",
+            tested.registrationDetail.contains(persistedSecret, ignoreCase = true)
+        )
+        assertTrue(tested.registrationDetail.contains("[REDACTED]"))
+    }
+
+    @Test
+    fun `compareSavedTokenWithActive validates UUID format and detects match vs mismatch without modifying SDK store`() {
+        val activeUuid = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+        val differentUuid = "99999999-8888-7777-6666-555555555555"
+
+        assertEquals(
+            com.example.domain.ai.SavedTokenComparison.Blank,
+            AppCheckDebugTokenManager.compareSavedTokenWithActive("   ", activeUuid)
+        )
+        assertEquals(
+            com.example.domain.ai.SavedTokenComparison.InvalidUuidFormat,
+            AppCheckDebugTokenManager.compareSavedTokenWithActive("not-a-uuid", activeUuid)
+        )
+        assertEquals(
+            com.example.domain.ai.SavedTokenComparison.ActiveTokenUnavailable,
+            AppCheckDebugTokenManager.compareSavedTokenWithActive(activeUuid, null)
+        )
+        assertEquals(
+            com.example.domain.ai.SavedTokenComparison.MatchesActiveToken,
+            AppCheckDebugTokenManager.compareSavedTokenWithActive("  $activeUuid  ", activeUuid)
+        )
+        assertEquals(
+            com.example.domain.ai.SavedTokenComparison.DiffersFromActiveToken,
+            AppCheckDebugTokenManager.compareSavedTokenWithActive(differentUuid, activeUuid)
+        )
+    }
 }

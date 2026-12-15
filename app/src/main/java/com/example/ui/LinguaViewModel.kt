@@ -756,9 +756,34 @@ class LinguaViewModel(
         }
     }
 
+    fun retrieveAppCheckDebugToken(context: Context) {
+        val manager = appCheckDebugManager ?: AppCheckDebugTokenManager(context.applicationContext)
+        _appCheckSetupState.value = _appCheckSetupState.value.copy(
+            isLoading = true,
+            isTestingConnection = false
+        )
+        viewModelScope.launch {
+            _appCheckSetupState.value = manager.retrieveCurrentToken()
+        }
+    }
+
+    fun testAppCheckConnection(context: Context) {
+        val manager = appCheckDebugManager ?: AppCheckDebugTokenManager(context.applicationContext)
+        _appCheckSetupState.value = _appCheckSetupState.value.copy(
+            isLoading = true,
+            isTestingConnection = true
+        )
+        viewModelScope.launch {
+            _appCheckSetupState.value = manager.testAppCheckConnection()
+        }
+    }
+
     fun refreshAppCheckSetup(context: Context, forceRefresh: Boolean = true) {
         val manager = appCheckDebugManager ?: AppCheckDebugTokenManager(context.applicationContext)
-        _appCheckSetupState.value = _appCheckSetupState.value.copy(isLoading = true)
+        _appCheckSetupState.value = _appCheckSetupState.value.copy(
+            isLoading = true,
+            isTestingConnection = forceRefresh
+        )
         viewModelScope.launch {
             _appCheckSetupState.value = manager.refreshDebugSetup(forceRefresh)
         }

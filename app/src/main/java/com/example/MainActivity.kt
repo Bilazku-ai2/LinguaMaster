@@ -543,8 +543,11 @@ internal fun LinguaMasterApp(viewModel: LinguaViewModel) {
                     composable(LinguaDestination.APP_CHECK_SETUP.route) {
                         FirebaseAppCheckSetupScreen(
                             snapshot = appCheckSetupState,
-                            onRefreshToken = {
-                                viewModel.refreshAppCheckSetup(context, forceRefresh = true)
+                            onRetrieveCurrentToken = {
+                                viewModel.retrieveAppCheckDebugToken(context)
+                            },
+                            onTestConnection = {
+                                viewModel.testAppCheckConnection(context)
                             },
                             onCopySuccessMessage = viewModel::postStatusBanner,
                             onBack = { navController.popBackStack() }
