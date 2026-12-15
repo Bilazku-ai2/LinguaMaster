@@ -153,7 +153,9 @@ internal data class SafeGatewayErrorInfo(
     val provider: String? = null,
     val stage: String? = null,
     val retryAfterSeconds: Int? = null,
-    val upstreamStatus: Int? = null
+    val upstreamStatus: Int? = null,
+    val upstreamCode: String? = null,
+    val errorName: String? = null
 )
 
 sealed interface GatewayTranslationOutcome {
@@ -202,7 +204,7 @@ class CloudflareAiGatewayClient(
     companion object {
         private const val TAG = "CloudflareGateway"
         internal const val DEFAULT_MODEL_LABEL = "Cloudflare AI Gateway"
-        private val SAFE_CODE_REGEX = Regex("^[A-Z0-9_.-]{2,64}$")
+        private val SAFE_CODE_REGEX = Regex("^[A-Z0-9_.-]{2,80}$")
         private val SAFE_STAGE_REGEX = Regex("^[a-z0-9_-]{2,32}$")
         private val ALLOWED_PROVIDERS = setOf(
             "groq", "openrouter", "auto", "cloudflare", "firebase", "gemini"
@@ -468,48 +470,96 @@ class CloudflareAiGatewayClient(
         }.toString()
     }
 
+    private fun JSONObject?.optNonNullString(vararg keys: String): String? {
+        if (this == null) return null
+        for (key in keys) {
+            if (!has(key) || isNull(key)) continue
+            val raw = opt(key) as? String ?: continue
+            val trimmed = raw.trim()
+            if (trimmed.isNotEmpty() && !trimmed.equals("null", ignoreCase = true)) {
+                return trimmed
+            }
+        }
+        return null
+    }
+
+    private fun JSONObject?.optValidHttpStatus(vararg keys: String): Int? {
+        if (this == null) return null
+        for (key in keys) {
+            if (!has(key) || isNull(key)) continue
+            val raw: Any? = opt(key)
+            val parsed = when (raw) {
+                null -> null
+                is Int -> raw
+                is Long -> raw.takeIf { it in 100L..599L }?.toInt()
+                is Number -> raw.toDouble().takeIf { it % 1.0 == 0.0 && it in 100.0..599.0 }?.toInt()
+                is String -> raw.trim().toIntOrNull()
+                else -> null
+            }
+            if (parsed != null && parsed in 100..599) {
+                return parsed
+            }
+        }
+        return null
+    }
+
+    private fun JSONObject?.optRetryAfterSeconds(vararg keys: String): Int? {
+        if (this == null) return null
+        for (key in keys) {
+            if (!has(key) || isNull(key)) continue
+            val raw: Any? = opt(key)
+            val parsed = when (raw) {
+                null -> null
+                is Int -> raw
+                is Long -> raw.takeIf { it in 1L..3600L }?.toInt()
+                is Number -> raw.toDouble().takeIf { it % 1.0 == 0.0 && it in 1.0..3600.0 }?.toInt()
+                is String -> raw.trim().toIntOrNull()
+                else -> null
+            }
+            if (parsed != null && parsed in 1..3600) {
+                return parsed
+            }
+        }
+        return null
+    }
+
     internal fun parseSafeErrorInfo(response: GatewayHttpResponse): SafeGatewayErrorInfo {
         val trimmed = response.body.trim()
         val obj = if (trimmed.startsWith("{")) runCatching { JSONObject(trimmed) }.getOrNull() else null
-        val rawCode = listOf(
-            obj?.optString("error", "") ?: "",
-            obj?.optString("code", "") ?: ""
-        ).firstOrNull { it.isNotBlank() }?.trim()?.uppercase()
-        val safeCode = rawCode?.takeIf { SAFE_CODE_REGEX.matches(it) }
 
-        val rawProvider = listOf(
-            obj?.optString("provider", "") ?: "",
-            obj?.optString("upstream_provider", "") ?: ""
-        ).firstOrNull { it.isNotBlank() }?.trim()?.lowercase()
-        val safeProvider = rawProvider?.takeIf { it in ALLOWED_PROVIDERS }
+        val safeCode = obj.optNonNullString("error", "code")
+            ?.uppercase()
+            ?.takeIf { SAFE_CODE_REGEX.matches(it) }
 
-        val rawStage = listOf(
-            obj?.optString("stage", "") ?: "",
-            obj?.optString("step", "") ?: ""
-        ).firstOrNull { it.isNotBlank() }?.trim()?.lowercase()
-        val safeStage = rawStage?.takeIf { SAFE_STAGE_REGEX.matches(it) }
+        val safeProvider = obj.optNonNullString("provider", "upstream_provider")
+            ?.lowercase()
+            ?.takeIf { it in ALLOWED_PROVIDERS }
 
-        val jsonRetryAfter = listOf("retry_after", "retry_after_seconds", "retryAfter")
-            .asSequence()
-            .mapNotNull { key ->
-                obj?.optInt(key, -1)?.takeIf { it in 1..3600 }
-            }
-            .firstOrNull()
-        val retryAfter = response.retryAfterSeconds ?: jsonRetryAfter
+        val safeStage = obj.optNonNullString("stage", "step")
+            ?.lowercase()
+            ?.takeIf { SAFE_STAGE_REGEX.matches(it) }
 
-        val upstreamStatus = listOf("upstream_status", "upstreamStatus")
-            .asSequence()
-            .mapNotNull { key ->
-                obj?.optInt(key, -1)?.takeIf { it in 100..599 }
-            }
-            .firstOrNull()
+        val retryAfter = response.retryAfterSeconds
+            ?: obj.optRetryAfterSeconds("retry_after", "retry_after_seconds", "retryAfter")
+
+        val upstreamStatus = obj.optValidHttpStatus("upstream_status", "upstreamStatus")
+
+        val safeUpstreamCode = obj.optNonNullString("upstream_code", "upstreamCode")
+            ?.uppercase()
+            ?.takeIf { SAFE_CODE_REGEX.matches(it) }
+
+        val safeErrorName = obj.optNonNullString("error_name", "errorName")
+            ?.uppercase()
+            ?.takeIf { SAFE_CODE_REGEX.matches(it) }
 
         return SafeGatewayErrorInfo(
             errorCode = safeCode,
             provider = safeProvider,
             stage = safeStage,
             retryAfterSeconds = retryAfter,
-            upstreamStatus = upstreamStatus
+            upstreamStatus = upstreamStatus,
+            upstreamCode = safeUpstreamCode,
+            errorName = safeErrorName
         )
     }
 
@@ -533,10 +583,12 @@ class CloudflareAiGatewayClient(
         val detailParts = buildList {
             effectiveProvider?.let { add(it) }
             info.errorCode?.let { add(it) }
-            info.upstreamStatus?.let { add("upstream $it") }
+            info.upstreamStatus?.let { add("upstream=$it") }
+            info.upstreamCode?.takeIf { it != info.errorCode }?.let { add("code=$it") }
+            info.stage?.let { add("stage=$it") }
+            info.errorName?.let { add("error=$it") }
         }
-        val detailSuffix = if (detailParts.isNotEmpty()) " • ${detailParts.joinToString(" / ")}" else ""
-        val codeSuffix = info.errorCode?.let { " / $it" } ?: ""
+        val detailSuffix = if (detailParts.isNotEmpty()) " • ${detailParts.joinToString(" • ")}" else ""
 
         return when (response.statusCode) {
             401 -> {
@@ -570,11 +622,11 @@ class CloudflareAiGatewayClient(
             400, 404, 422 -> {
                 val category = info.errorCode ?: "CLIENT_ERROR"
                 logWarn(
-                    "stage=http_response status=${response.statusCode} category=$category workerStage=${info.stage ?: "validation"} durationMs=$elapsedMs"
+                    "stage=http_response status=${response.statusCode} category=$category workerStage=${info.stage ?: "validation"} upstreamCode=${info.upstreamCode ?: "none"} errorName=${info.errorName ?: "none"} durationMs=$elapsedMs"
                 )
                 GatewayTranslationOutcome.Failure(
                     kind = GatewayFailureKind.CLIENT_ERROR,
-                    userMessage = "The translation request could not be processed (HTTP ${response.statusCode}$codeSuffix). Please review your input and try again.",
+                    userMessage = "The translation request could not be processed (HTTP ${response.statusCode}$detailSuffix). Please review your input and try again.",
                     httpStatus = response.statusCode,
                     errorCategory = category,
                     safeErrorCode = info.errorCode,
@@ -584,13 +636,13 @@ class CloudflareAiGatewayClient(
             429 -> {
                 val category = info.errorCode ?: "RATE_LIMITED"
                 logWarn(
-                    "stage=http_response status=429 category=$category provider=${effectiveProvider ?: "gateway"} retryAfter=${info.retryAfterSeconds ?: -1} upstreamStatus=${info.upstreamStatus ?: -1} durationMs=$elapsedMs"
+                    "stage=http_response status=429 category=$category provider=${effectiveProvider ?: "gateway"} retryAfter=${info.retryAfterSeconds ?: -1} upstreamStatus=${info.upstreamStatus ?: -1} upstreamCode=${info.upstreamCode ?: "none"} errorName=${info.errorName ?: "none"} durationMs=$elapsedMs"
                 )
                 val waitText = info.retryAfterSeconds?.let { " Please wait ${it}s and try again" }
                     ?: " Please try again shortly"
                 GatewayTranslationOutcome.Failure(
                     kind = GatewayFailureKind.TRANSIENT_FAILURE,
-                    userMessage = "$targetLabel rate limit reached (HTTP 429$codeSuffix).$waitText, or switch AI provider.",
+                    userMessage = "$targetLabel rate limit reached (HTTP 429$detailSuffix).$waitText, or switch AI provider.",
                     httpStatus = 429,
                     errorCategory = category,
                     safeErrorCode = info.errorCode,
@@ -600,7 +652,7 @@ class CloudflareAiGatewayClient(
             502 -> {
                 val category = info.errorCode ?: "UPSTREAM_BAD_GATEWAY"
                 logWarn(
-                    "stage=http_response status=502 category=$category provider=${effectiveProvider ?: "upstream"} workerStage=${info.stage ?: "upstream"} upstreamStatus=${info.upstreamStatus ?: -1} durationMs=$elapsedMs"
+                    "stage=http_response status=502 category=$category provider=${effectiveProvider ?: "upstream"} workerStage=${info.stage ?: "upstream"} upstreamStatus=${info.upstreamStatus ?: -1} upstreamCode=${info.upstreamCode ?: "none"} errorName=${info.errorName ?: "none"} durationMs=$elapsedMs"
                 )
                 GatewayTranslationOutcome.Failure(
                     kind = GatewayFailureKind.TRANSIENT_FAILURE,
@@ -614,7 +666,7 @@ class CloudflareAiGatewayClient(
             503 -> {
                 val category = info.errorCode ?: "SERVICE_UNAVAILABLE"
                 logWarn(
-                    "stage=http_response status=503 category=$category provider=${effectiveProvider ?: "gateway"} workerStage=${info.stage ?: "upstream"} upstreamStatus=${info.upstreamStatus ?: -1} durationMs=$elapsedMs"
+                    "stage=http_response status=503 category=$category provider=${effectiveProvider ?: "gateway"} workerStage=${info.stage ?: "upstream"} upstreamStatus=${info.upstreamStatus ?: -1} upstreamCode=${info.upstreamCode ?: "none"} errorName=${info.errorName ?: "none"} durationMs=$elapsedMs"
                 )
                 val isConfigGap = info.errorCode?.let {
                     "NOT_CONFIGURED" in it || "UNCONFIGURED" in it || "MISSING" in it
@@ -636,7 +688,7 @@ class CloudflareAiGatewayClient(
             504 -> {
                 val category = info.errorCode ?: "GATEWAY_TIMEOUT"
                 logWarn(
-                    "stage=http_response status=504 category=$category provider=${effectiveProvider ?: "upstream"} workerStage=${info.stage ?: "upstream"} durationMs=$elapsedMs"
+                    "stage=http_response status=504 category=$category provider=${effectiveProvider ?: "upstream"} workerStage=${info.stage ?: "upstream"} upstreamStatus=${info.upstreamStatus ?: -1} upstreamCode=${info.upstreamCode ?: "none"} errorName=${info.errorName ?: "none"} durationMs=$elapsedMs"
                 )
                 GatewayTranslationOutcome.Failure(
                     kind = GatewayFailureKind.TRANSIENT_FAILURE,
@@ -650,7 +702,7 @@ class CloudflareAiGatewayClient(
             in 500..599 -> {
                 val category = info.errorCode ?: "SERVER_ERROR"
                 logWarn(
-                    "stage=http_response status=${response.statusCode} category=$category provider=${effectiveProvider ?: "gateway"} durationMs=$elapsedMs"
+                    "stage=http_response status=${response.statusCode} category=$category provider=${effectiveProvider ?: "gateway"} workerStage=${info.stage ?: "upstream"} upstreamCode=${info.upstreamCode ?: "none"} errorName=${info.errorName ?: "none"} durationMs=$elapsedMs"
                 )
                 GatewayTranslationOutcome.Failure(
                     kind = GatewayFailureKind.TRANSIENT_FAILURE,
@@ -668,7 +720,7 @@ class CloudflareAiGatewayClient(
                 )
                 GatewayTranslationOutcome.Failure(
                     kind = GatewayFailureKind.CLIENT_ERROR,
-                    userMessage = "AI translation gateway returned an unexpected response (HTTP ${response.statusCode}$codeSuffix).",
+                    userMessage = "AI translation gateway returned an unexpected response (HTTP ${response.statusCode}$detailSuffix).",
                     httpStatus = response.statusCode,
                     errorCategory = category,
                     safeErrorCode = info.errorCode,

@@ -9,8 +9,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
@@ -33,6 +35,7 @@ import com.example.domain.ai.GatewayHttpTransport
 import com.example.domain.ai.GatewayTranslationOutcome
 import com.example.domain.ai.GatewayUrlValidationResult
 import com.example.domain.ai.LinguaAiService
+import com.example.domain.ai.SafeGatewayErrorInfo
 import com.example.domain.translation.TranslationRegister
 import com.example.ui.AsyncUiState
 import com.example.ui.screens.TranslatorScreen
@@ -929,4 +932,219 @@ class CloudflareAiGatewayTest {
         assertTrue(errMsg.contains("502"))
         assertTrue(errMsg.contains("ALL_PROVIDERS_FAILED"))
     }
+
+    @Test
+    fun `parseSafeErrorInfo and 502 message surface safe Worker diagnostic fields without leaking sensitive data`() = runBlocking {
+        val transport = RecordingTransport { _, _, _ ->
+            GatewayHttpResponse(
+                statusCode = 502,
+                body = """
+                    {
+                      "error": "PROVIDER_NETWORK_ERROR",
+                      "provider": "groq",
+                      "upstream_status": null,
+                      "upstream_code": "UPSTREAM_NETWORK_ERROR",
+                      "stage": "fetch",
+                      "error_name": "TYPEERROR",
+                      "prompt": "do not leak user prompt",
+                      "raw_body": "sk-secret-key"
+                    }
+                """.trimIndent()
+            )
+        }
+        val client = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("firebase-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success("appcheck-token")
+            },
+            httpTransport = transport
+        )
+
+        val outcome = client.translate(
+            text = "Good morning",
+            direction = LanguageDirection.EN_TO_TL,
+            register = TranslationRegister.AUTO,
+            providerSelection = AiProviderSelection.GROQ
+        ) as GatewayTranslationOutcome.Failure
+
+        assertEquals(502, outcome.httpStatus)
+        assertEquals("groq", outcome.providerName)
+        assertTrue(
+            outcome.userMessage.contains(
+                "HTTP 502 • groq • PROVIDER_NETWORK_ERROR • code=UPSTREAM_NETWORK_ERROR • stage=fetch • error=TYPEERROR"
+            )
+        )
+        assertFalse(outcome.userMessage.contains("upstream="))
+        assertFalse(outcome.userMessage.contains("do not leak"))
+        assertFalse(outcome.userMessage.contains("sk-secret-key"))
+
+        val infoWithUpstreamStatus = client.parseSafeErrorInfo(
+            GatewayHttpResponse(
+                statusCode = 502,
+                body = """{"error":"PROVIDER_BAD_OUTPUT","provider":"openrouter","upstream_status":200,"upstream_code":"LENGTH","stage":"content_parse","error_name":"SyntaxError"}"""
+            )
+        )
+        assertEquals("PROVIDER_BAD_OUTPUT", infoWithUpstreamStatus.errorCode)
+        assertEquals("openrouter", infoWithUpstreamStatus.provider)
+        assertEquals(200, infoWithUpstreamStatus.upstreamStatus)
+        assertEquals("LENGTH", infoWithUpstreamStatus.upstreamCode)
+        assertEquals("content_parse", infoWithUpstreamStatus.stage)
+        assertEquals("SYNTAXERROR", infoWithUpstreamStatus.errorName)
+    }
+
+    @Test
+    fun `parseSafeErrorInfo ignores missing, null, or malformed diagnostic fields safely`() = runBlocking {
+        val client = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("firebase-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success("appcheck-token")
+            },
+            httpTransport = RecordingTransport { _, _, _ ->
+                GatewayHttpResponse(
+                    statusCode = 502,
+                    body = """
+                        {
+                          "error": "PROVIDER_NETWORK_ERROR",
+                          "provider": "unknown-provider",
+                          "upstream_status": 999,
+                          "upstream_code": "Bearer secret-token-leak",
+                          "stage": "bad stage <script>",
+                          "error_name": null
+                        }
+                    """.trimIndent()
+                )
+            }
+        )
+
+        val malformed = client.parseSafeErrorInfo(
+            GatewayHttpResponse(
+                statusCode = 502,
+                body = """
+                    {
+                      "error": "PROVIDER_NETWORK_ERROR",
+                      "provider": "unknown-provider",
+                      "upstream_status": 999,
+                      "upstream_code": "Bearer secret-token-leak",
+                      "stage": "bad stage <script>",
+                      "error_name": null
+                    }
+                """.trimIndent()
+            )
+        )
+        assertEquals("PROVIDER_NETWORK_ERROR", malformed.errorCode)
+        assertEquals(null, malformed.provider)
+        assertEquals(null, malformed.upstreamStatus)
+        assertEquals(null, malformed.upstreamCode)
+        assertEquals(null, malformed.stage)
+        assertEquals(null, malformed.errorName)
+
+        val outOfRangeStatus = client.parseSafeErrorInfo(
+            GatewayHttpResponse(
+                statusCode = 502,
+                body = """{"error":"PROVIDER_NETWORK_ERROR","upstream_status":99,"error_name":"TypeError: raw stack trace"}"""
+            )
+        )
+        assertEquals(null, outOfRangeStatus.upstreamStatus)
+        assertEquals(null, outOfRangeStatus.errorName)
+
+        val plainText = client.parseSafeErrorInfo(
+            GatewayHttpResponse(statusCode = 502, body = "<html>raw upstream proxy body secret=123</html>")
+        )
+        assertEquals(SafeGatewayErrorInfo(), plainText)
+
+        val outcome = client.translate(
+            text = "Good morning",
+            direction = LanguageDirection.EN_TO_TL,
+            register = TranslationRegister.AUTO,
+            providerSelection = AiProviderSelection.GROQ
+        ) as GatewayTranslationOutcome.Failure
+        assertFalse(outcome.userMessage.contains("secret-token-leak"))
+        assertFalse(outcome.userMessage.contains("<script>"))
+        assertFalse(outcome.userMessage.contains("999"))
+        assertFalse(outcome.userMessage.contains("null", ignoreCase = true))
+    }
+
+    @Test
+    fun `Translation HTTP 502 PROVIDER_NETWORK_ERROR propagates all safe diagnostic fields to TranslatorScreen`() {
+        val transport = RecordingTransport { _, _, _ ->
+            GatewayHttpResponse(
+                statusCode = 502,
+                body = """
+                    {
+                      "error": "PROVIDER_NETWORK_ERROR",
+                      "provider": "groq",
+                      "upstream_status": 502,
+                      "upstream_code": "UPSTREAM_NETWORK_ERROR",
+                      "stage": "fetch",
+                      "error_name": "TYPEERROR"
+                    }
+                """.trimIndent()
+            )
+        }
+        val client = CloudflareAiGatewayClient(
+            config = CloudflareGatewayConfig(baseUrl = validWorkerBaseUrl),
+            authTokenProvider = object : FirebaseAuthTokenProvider {
+                override suspend fun getIdToken(forceRefresh: Boolean): FirebaseIdTokenResult =
+                    FirebaseIdTokenResult.Success("firebase-id-token")
+            },
+            appCheckTokenProvider = object : AppCheckTokenProvider {
+                override suspend fun getAppCheckToken(forceRefresh: Boolean): GatewayAppCheckTokenResult =
+                    GatewayAppCheckTokenResult.Success("appcheck-token")
+            },
+            httpTransport = transport
+        )
+        val service = LinguaAiService(context = context, gatewayClient = client)
+
+        val result = runBlocking {
+            service.translateContextual(
+                text = "Good morning",
+                direction = LanguageDirection.EN_TO_TL,
+                register = TranslationRegister.AUTO,
+                providerSelection = AiProviderSelection.GROQ
+            )
+        }
+        assertTrue(result is AiServiceResult.Error)
+        val errorMessage = (result as AiServiceResult.Error).message
+        val expectedSnippet =
+            "HTTP 502 • groq • PROVIDER_NETWORK_ERROR • upstream=502 • code=UPSTREAM_NETWORK_ERROR • stage=fetch • error=TYPEERROR"
+        assertTrue("Expected diagnostic fields in: $errorMessage", errorMessage.contains(expectedSnippet))
+
+        composeRule.setContent {
+            LinguaMasterTheme {
+                TranslatorScreen(
+                    inputText = "Good morning",
+                    contextHint = "",
+                    direction = LanguageDirection.EN_TO_TL,
+                    register = TranslationRegister.AUTO,
+                    translationState = AsyncUiState.Error(errorMessage),
+                    isOnline = true,
+                    onInputChange = {},
+                    onContextHintChange = {},
+                    onFlipDirection = {},
+                    onRegisterChange = {},
+                    onTranslate = {},
+                    onSpeak = { _, _ -> },
+                    aiProvider = AiProviderSelection.GROQ,
+                    isGatewayConfigured = true,
+                    onAiProviderChange = {}
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("translator_lazy_column")
+            .performScrollToNode(hasText(expectedSnippet, substring = true))
+        composeRule.onNodeWithText(expectedSnippet, substring = true).assertIsDisplayed()
+    }
 }
+
+
