@@ -735,7 +735,7 @@ async function callProvider(provider, body, env, deadline) {
       headers,
       body: JSON.stringify(requestBody),
       signal: timeoutSignal,
-      redirect: "error"
+      redirect: "manual"
     });
   } catch (error) {
     const timedOut = isTimeoutError(error, timeoutSignal);
@@ -755,6 +755,31 @@ async function callProvider(provider, body, env, deadline) {
     throw failure;
   }
 
+
+  if (
+    response.type === "opaqueredirect" ||
+    (response.status >= 300 && response.status <= 399)
+  ) {
+    const redirectStatus =
+      response.status >= 300 && response.status <= 399 ? response.status : null;
+    try {
+      await response.body?.cancel?.();
+    } catch {}
+    logProviderFailure(
+      provider,
+      redirectStatus,
+      "UPSTREAM_REDIRECT_REJECTED",
+      "http_response",
+      "REDIRECT_REJECTED"
+    );
+    const failure = new Error("UPSTREAM_NETWORK_ERROR");
+    failure.provider = provider;
+    failure.upstreamStatus = redirectStatus;
+    failure.upstreamCode = "UPSTREAM_REDIRECT_REJECTED";
+    failure.errorName = "REDIRECT_REJECTED";
+    failure.stage = "http_response";
+    throw failure;
+  }
   if (!response.ok) {
     const status = response.status;
     let errorText = "";
